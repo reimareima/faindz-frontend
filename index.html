@@ -9779,9 +9779,9 @@ async function renderShareCard(fmt) {
   x.fillText(cap, W - M - x.measureText(cap).width, top - (story ? 60 : 48));
   // images
   let y = top;
-  const total = story ? 1440 : 1010;
+  const total = story ? 1360 : 1010;
   if (bImg) {
-    const bH = story ? 560 : Math.round((total - gap) / 2), aH = total - gap - bH;
+    const bH = story ? 520 : Math.round((total - gap) / 2), aH = total - gap - bH;
     shareCover(x, bImg, M, y, IW, bH, R);
     sharePill(x, t('share.before'), M + 22, y + 22, 'rgba(20,18,16,.62)', story ? 24 : 22);
     y += bH + gap;
