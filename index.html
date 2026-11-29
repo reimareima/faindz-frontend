@@ -5067,6 +5067,31 @@ html, body { overflow-x: clip; }
 
 /* Phones v2: after image only, the product cards right under it as a swipe row,
    "Noch etwas ändern?" and "Look speichern" after the products */
+/* Share your look */
+.viz-share { display: none; justify-content: center; margin-top: 14px; }
+#visualization:has(#vizAfter) .viz-share { display: flex; }
+.viz-share-btn { display: inline-flex; align-items: center; gap: 9px; padding: 11px 22px; border-radius: 999px; border: 1px solid rgba(26,26,26,.14); background: #fff; color: #1a1a1a; font: 600 14px/1 'Inter', system-ui, sans-serif; letter-spacing: .01em; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.04); transition: transform .15s ease, box-shadow .2s ease; }
+.viz-share-btn svg { color: #e91e63; }
+.viz-share-btn:active { transform: scale(.97); }
+@media (hover: hover) { .viz-share-btn:hover { box-shadow: 0 6px 18px rgba(0,0,0,.08); } }
+@media (max-width: 768px) { .viz-share { margin-top: 12px; } .viz-share-btn { width: 100%; justify-content: center; padding: 13px 20px; } }
+.share-sheet { position: fixed; inset: 0; z-index: 10001; display: flex; align-items: flex-end; justify-content: center; background: rgba(20,18,16,.5); animation: gisFade .18s ease; }
+.share-panel { background: #fbf8f4; width: 100%; max-width: 440px; border-radius: 22px 22px 0 0; padding: 16px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px rgba(0,0,0,.2); display: flex; flex-direction: column; gap: 14px; max-height: 94vh; max-height: 94dvh; }
+@media (min-width: 769px) { .share-sheet { align-items: center; } .share-panel { border-radius: 22px; } }
+.share-top { display: flex; align-items: center; justify-content: space-between; }
+.share-title { font: 400 22px/1.2 'Fraunces', Georgia, serif; color: #1a1a1a; margin: 0; }
+.share-close { border: 0; background: transparent; font-size: 28px; line-height: 1; color: #6b625a; cursor: pointer; padding: 2px 8px; }
+.share-seg { display: flex; background: #ece6de; border-radius: 999px; padding: 3px; align-self: center; }
+.share-seg button { border: 0; background: transparent; padding: 8px 20px; border-radius: 999px; font: 600 13px/1 'Inter', sans-serif; color: #6b625a; cursor: pointer; }
+.share-seg button.is-on { background: #fff; color: #1a1a1a; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.share-preview { display: flex; justify-content: center; align-items: center; min-height: 240px; flex: 1 1 auto; overflow: hidden; }
+.share-preview img { max-width: 100%; max-height: 56vh; max-height: 56dvh; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.18); display: block; }
+.share-wait { font: 13px/1.4 'Inter', sans-serif; color: #9a8f84; }
+.share-actions { display: flex; gap: 10px; }
+.share-actions button { flex: 1; border-radius: 999px; padding: 14px; font: 600 15px/1 'Inter', sans-serif; cursor: pointer; border: 0; }
+.share-primary { background: #e91e63; color: #fff; }
+.share-secondary { background: #fff; color: #1a1a1a; box-shadow: inset 0 0 0 1px rgba(26,26,26,.14); }
+.share-actions button:disabled { opacity: .45; cursor: default; }
 .swipe-head { display: none; }
 @media (max-width: 768px) {
   .visualization .viz-grid > .viz-side:first-child { display: none; }
@@ -5381,6 +5406,14 @@ html, body { overflow-x: clip; }
           <div class="viz-label" data-i18n="results.viz.after">After</div>
           <div id="vizAfterContainer"></div>
         </div>
+      </div>
+
+      <!-- Share your look: Story (9:16) or Post (4:5) picture for the share sheet -->
+      <div class="viz-share">
+        <button type="button" class="viz-share-btn" id="shareLookBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          <span data-i18n="share.btn">Share your look</span>
+        </button>
       </div>
 
       <!-- Version thumbnails: Vorher · V1 · V2 · ... -->
@@ -6787,6 +6820,20 @@ const I18N = {
     'shop.partnerHint': 'Partner link (ad): if you buy here, Faindz may earn a commission. The price stays the same for you.',
     'results.viz.before': 'Before',
     'results.viz.after': 'After · AI image',
+    'share.btn': 'Share your look',
+    'share.title': 'Share your look',
+    'share.story': 'Story',
+    'share.post': 'Post',
+    'share.share': 'Share',
+    'share.save': 'Save image',
+    'share.close': 'Close',
+    'share.making': 'Creating your picture …',
+    'share.failed': 'The picture could not be created.',
+    'share.text': 'My room, redesigned with Faindz ✨ faindz.de',
+    'share.before': 'Before',
+    'share.after': 'After',
+    'share.tagline': 'Your room, redesigned',
+    'share.fallbackLine': 'My room, redesigned.',
     'results.viz.title': 'Before · After',
     'results.viz.disclaimer': 'A vision, not a copy — shows how your space could feel with the curation, not the exact products.',
     'results.viz.savedMeta': '✓ Saved',
@@ -7036,6 +7083,20 @@ const I18N = {
     'shop.partnerHint': 'Partner-Link (Werbung): Kaufst du hier ein, erhält Faindz ggf. eine Provision. Für dich bleibt der Preis gleich.',
     'results.viz.before': 'Vorher',
     'results.viz.after': 'Nachher · KI-Bild',
+    'share.btn': 'Look teilen',
+    'share.title': 'Teile deinen Look',
+    'share.story': 'Story',
+    'share.post': 'Post',
+    'share.share': 'Teilen',
+    'share.save': 'Bild speichern',
+    'share.close': 'Schließen',
+    'share.making': 'Bild wird erstellt …',
+    'share.failed': 'Das Bild konnte nicht erstellt werden.',
+    'share.text': 'Mein Raum, neu gestaltet mit Faindz ✨ faindz.de',
+    'share.before': 'Vorher',
+    'share.after': 'Nachher',
+    'share.tagline': 'Dein Raum, neu gestaltet',
+    'share.fallbackLine': 'Mein Raum, neu gestaltet.',
     'results.viz.title': 'Vorher · Nachher',
     'results.viz.disclaimer': 'Eine Vision, keine Kopie. So könnte sich dein Space anfühlen, die exakten Produkte zeigt das Bild nicht.',
     'results.viz.savedMeta': '✓ Gespeichert',
@@ -9629,6 +9690,200 @@ function stopLoading() {
   // Remove button-morph state
   if (analyzeBtn) analyzeBtn.classList.remove('is-working');
 }
+
+// ─── SHARE YOUR LOOK ───────────────────────────────────────────────
+// Inspired by Wrapped / Strava: the user's own room is the hero, the
+// brand stays quiet. One tap gives a Story (9:16) or Post (4:5) picture
+// with before/after, the style line and faindz.de, straight into the
+// phone's share sheet (Instagram, WhatsApp, ...). Desktop: download.
+const SHARE_FMT = { story: [1080, 1920], post: [1080, 1350] };
+let shareFormat = 'story';
+let shareCache = {};
+let shareKey = '';
+
+function shareLoadImg(src) {
+  return new Promise((resolve, reject) => {
+    if (!src) return reject(new Error('no image'));
+    const load = (u, cors, retry) => {
+      const im = new Image();
+      if (cors) im.crossOrigin = 'anonymous';
+      im.onload = () => resolve(im);
+      im.onerror = () => retry ? retry() : reject(new Error('image failed'));
+      im.src = u;
+    };
+    const remote = /^https?:/i.test(src) && !src.startsWith(location.origin);
+    load(src, remote, remote ? () => fetch(src).then(r => r.blob()).then(b => load(URL.createObjectURL(b), false)).catch(reject) : null);
+  });
+}
+function shareRound(x, X, Y, W, H, r) {
+  x.beginPath();
+  x.moveTo(X + r, Y); x.arcTo(X + W, Y, X + W, Y + H, r); x.arcTo(X + W, Y + H, X, Y + H, r);
+  x.arcTo(X, Y + H, X, Y, r); x.arcTo(X, Y, X + W, Y, r); x.closePath();
+}
+function shareCover(x, img, X, Y, W, H, r) {
+  const s = Math.max(W / img.width, H / img.height);
+  const w = img.width * s, h = img.height * s;
+  x.save(); shareRound(x, X, Y, W, H, r); x.clip();
+  x.drawImage(img, X + (W - w) / 2, Y + (H - h) / 2, w, h);
+  x.restore();
+}
+function sharePill(x, text, X, Y, bg, fs) {
+  x.font = `600 ${fs}px Inter, system-ui, sans-serif`;
+  const w = x.measureText(text).width + fs * 1.3, h = fs * 1.9;
+  x.fillStyle = bg; shareRound(x, X, Y, w, h, h / 2); x.fill();
+  x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.fillText(text, X + fs * 0.65, Y + h / 2 + 1);
+}
+function shareWrap(x, text, maxW, maxLines) {
+  const words = String(text).split(/\s+/).filter(Boolean), lines = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (x.measureText(test).width <= maxW || !line) line = test;
+    else { lines.push(line); line = w; }
+  }
+  if (line) lines.push(line);
+  if (lines.length > maxLines) {
+    const keep = lines.slice(0, maxLines);
+    let last = keep[maxLines - 1];
+    while (last && x.measureText(last + ' …').width > maxW) last = last.replace(/\s*\S+$/, '');
+    keep[maxLines - 1] = last + ' …';
+    return keep;
+  }
+  return lines;
+}
+async function renderShareCard(fmt) {
+  const [W, H] = SHARE_FMT[fmt];
+  const story = fmt === 'story';
+  const v = visionVersions[activeVersionIndex] || visionVersions[visionVersions.length - 1];
+  const afterSrc = (v && v.imageUrl) || ((document.getElementById('vizAfter') || {}).src);
+  const beforeEl = document.getElementById('vizBefore');
+  const [bImg, aImg] = await Promise.all([
+    shareLoadImg(beforeEl && beforeEl.src).catch(() => null),
+    shareLoadImg(afterSrc)
+  ]);
+  try {
+    await Promise.all(['400 60px Fraunces', 'italic 400 60px Fraunces', '600 24px Inter', '500 24px Inter'].map(f => document.fonts.load(f)));
+  } catch (e) {}
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  x.fillStyle = '#f5f0e9'; x.fillRect(0, 0, W, H);
+  const M = 56, IW = W - 2 * M, gap = 18, R = 26;
+  const top = story ? 176 : 124;
+  // header: wordmark left, small caption right
+  x.fillStyle = '#1a1a1a'; x.textBaseline = 'alphabetic';
+  x.font = `400 ${story ? 58 : 48}px Fraunces, Georgia, serif`;
+  x.fillText('Faindz', M, top - (story ? 52 : 40));
+  x.font = `600 ${story ? 22 : 20}px Inter, system-ui, sans-serif`;
+  x.fillStyle = '#8a7f74';
+  const cap = (t('share.before') + '  ·  ' + t('share.after')).toUpperCase();
+  x.fillText(cap, W - M - x.measureText(cap).width, top - (story ? 60 : 48));
+  // images
+  let y = top;
+  const total = story ? 1440 : 1010;
+  if (bImg) {
+    const bH = story ? 560 : Math.round((total - gap) / 2), aH = total - gap - bH;
+    shareCover(x, bImg, M, y, IW, bH, R);
+    sharePill(x, t('share.before'), M + 22, y + 22, 'rgba(20,18,16,.62)', story ? 24 : 22);
+    y += bH + gap;
+    shareCover(x, aImg, M, y, IW, aH, R);
+    sharePill(x, t('share.after'), M + 22, y + 22, '#e91e63', story ? 24 : 22);
+    y += aH;
+  } else {
+    shareCover(x, aImg, M, y, IW, total, R);
+    sharePill(x, t('share.after'), M + 22, y + 22, '#e91e63', story ? 24 : 22);
+    y += total;
+  }
+  // style line
+  const style = ((currentLookData && currentLookData.style_identified) || '').trim();
+  const line = style ? style.replace(/[.\s]+$/, '') : t('share.fallbackLine');
+  const fs = story ? 56 : 44;
+  x.fillStyle = '#1a1a1a';
+  x.font = `italic 400 ${fs}px Fraunces, Georgia, serif`;
+  const lines = shareWrap(x, line, IW, story ? 2 : 1);
+  let ly = y + (story ? 104 : 78);
+  lines.forEach(l => { x.fillText(l, M, ly); ly += fs * 1.18; });
+  // footer: faindz.de + tagline
+  const fy = H - (story ? 92 : 56);
+  x.fillStyle = '#e91e63';
+  x.beginPath(); x.arc(M + 8, fy - 10, 8, 0, Math.PI * 2); x.fill();
+  x.font = `600 ${story ? 32 : 28}px Inter, system-ui, sans-serif`;
+  x.fillText('faindz.de', M + 28, fy);
+  x.fillStyle = '#8a7f74';
+  x.font = `500 ${story ? 26 : 23}px Inter, system-ui, sans-serif`;
+  const tag = t('share.tagline');
+  x.fillText(tag, W - M - x.measureText(tag).width, fy);
+  return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('toBlob')), 'image/jpeg', 0.92));
+}
+function getShareCard(fmt) {
+  if (shareCache[fmt]) return Promise.resolve(shareCache[fmt]);
+  if (!shareCache['_' + fmt]) {
+    shareCache['_' + fmt] = renderShareCard(fmt)
+      .then(blob => (shareCache[fmt] = { blob, url: URL.createObjectURL(blob) }))
+      .catch(e => { delete shareCache['_' + fmt]; throw e; });
+  }
+  return shareCache['_' + fmt];
+}
+function shareDownload(card, fmt) {
+  const a = document.createElement('a');
+  a.href = card.url; a.download = `faindz-look-${fmt}.jpg`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function openShareSheet() {
+  if (!visionVersions.length) return;
+  const v = visionVersions[activeVersionIndex] || {};
+  const key = activeVersionIndex + '|' + (v.imageUrl || '').slice(-64) + '|' + currentLang;
+  if (key !== shareKey) {
+    Object.values(shareCache).forEach(o => { if (o && o.url) URL.revokeObjectURL(o.url); });
+    shareCache = {}; shareKey = key;
+  }
+  const canShare = !!(navigator.share && navigator.canShare);
+  const el = document.createElement('div');
+  el.className = 'share-sheet';
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+  el.innerHTML = `<div class="share-panel">
+    <div class="share-top"><h3 class="share-title">${escapeHtml(t('share.title'))}</h3><button type="button" class="share-close" aria-label="${escapeHtml(t('share.close'))}">×</button></div>
+    <div class="share-seg"><button type="button" data-f="story">${escapeHtml(t('share.story'))}</button><button type="button" data-f="post">${escapeHtml(t('share.post'))}</button></div>
+    <div class="share-preview"><span class="share-wait">${escapeHtml(t('share.making'))}</span></div>
+    <div class="share-actions">${canShare
+      ? `<button type="button" class="share-secondary" data-a="save" disabled>${escapeHtml(t('share.save'))}</button><button type="button" class="share-primary" data-a="share" disabled>${escapeHtml(t('share.share'))}</button>`
+      : `<button type="button" class="share-primary" data-a="save" disabled>${escapeHtml(t('share.save'))}</button>`}</div>
+  </div>`;
+  document.body.appendChild(el);
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  const close = () => { el.remove(); document.removeEventListener('keydown', onKey); };
+  document.addEventListener('keydown', onKey);
+  el.addEventListener('click', e => { if (e.target === el) close(); });
+  el.querySelector('.share-close').onclick = close;
+  const prev = el.querySelector('.share-preview');
+  const btns = el.querySelectorAll('.share-actions button');
+  const show = fmt => {
+    shareFormat = fmt;
+    el.querySelectorAll('.share-seg button').forEach(b => b.classList.toggle('is-on', b.dataset.f === fmt));
+    btns.forEach(b => { b.disabled = true; });
+    if (!shareCache[fmt]) prev.innerHTML = `<span class="share-wait">${escapeHtml(t('share.making'))}</span>`;
+    getShareCard(fmt).then(card => {
+      if (shareFormat !== fmt || !el.isConnected) return;
+      prev.innerHTML = `<img src="${card.url}" alt="">`;
+      btns.forEach(b => { b.disabled = false; });
+    }).catch(e => {
+      console.warn('share card failed', e);
+      if (el.isConnected) prev.innerHTML = `<span class="share-wait">${escapeHtml(t('share.failed'))}</span>`;
+    });
+  };
+  el.querySelectorAll('.share-seg button').forEach(b => { b.onclick = () => show(b.dataset.f); });
+  el.querySelector('[data-a="save"]').onclick = () => { const c = shareCache[shareFormat]; if (c) shareDownload(c, shareFormat); };
+  const sb = el.querySelector('[data-a="share"]');
+  if (sb) sb.onclick = async () => {
+    const c = shareCache[shareFormat]; if (!c) return;
+    const file = new File([c.blob], `faindz-look-${shareFormat}.jpg`, { type: 'image/jpeg' });
+    if (!navigator.canShare({ files: [file] })) return shareDownload(c, shareFormat);
+    try { await navigator.share({ files: [file], text: t('share.text') }); }
+    catch (e) { if (e && e.name !== 'AbortError') shareDownload(c, shareFormat); }
+  };
+  show(shareFormat);
+  getShareCard(shareFormat === 'story' ? 'post' : 'story').catch(() => {});
+}
+document.getElementById('shareLookBtn')?.addEventListener('click', openShareSheet);
 
 analyzeBtn.addEventListener('click', analyzeRoom);
 
