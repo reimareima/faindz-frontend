@@ -9779,7 +9779,7 @@ async function renderShareCard(fmt) {
   x.fillText(cap, W - M - x.measureText(cap).width, top - (story ? 60 : 48));
   // images
   let y = top;
-  const total = story ? 1360 : 1010;
+  const total = story ? 1360 : 950;
   if (bImg) {
     const bH = story ? 520 : Math.round((total - gap) / 2), aH = total - gap - bH;
     shareCover(x, bImg, M, y, IW, bH, R);
@@ -9796,11 +9796,11 @@ async function renderShareCard(fmt) {
   // style line
   const style = ((currentLookData && currentLookData.style_identified) || '').trim();
   const line = style ? style.replace(/[.\s]+$/, '') : t('share.fallbackLine');
-  const fs = story ? 56 : 44;
+  const fs = story ? 56 : 42;
   x.fillStyle = '#1a1a1a';
   x.font = `italic 400 ${fs}px Fraunces, Georgia, serif`;
-  const lines = shareWrap(x, line, IW, story ? 2 : 1);
-  let ly = y + (story ? 104 : 78);
+  const lines = shareWrap(x, line, IW, 2);
+  let ly = y + (story ? 104 : 74);
   lines.forEach(l => { x.fillText(l, M, ly); ly += fs * 1.18; });
   // footer: faindz.de + tagline
   const fy = H - (story ? 92 : 56);
