@@ -10,6 +10,7 @@
   var chip = tray.querySelector('.hd-chip'), chipText = tray.querySelector('.hd-chip-t');
   var row = tray.querySelector('.hd-products');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var light = (navigator.deviceMemory && navigator.deviceMemory <= 4) || false;
   var de = (document.documentElement.lang || 'de').indexOf('en') !== 0;
   var timers = [], idx = 0, running = false;
 
@@ -41,15 +42,20 @@
   }
 
   function setChip(text, cls) {
+    chip.style.width = '';
     chip.className = 'hd-chip ' + (cls || '');
     chipText.textContent = text;
   }
   function typeWish(text, done) {
     chip.className = 'hd-chip is-wish';
+    // reserve the final width once, so typing never moves anything
+    chipText.textContent = '\u201E' + text + '\u201C';
+    chip.style.width = Math.ceil(chip.getBoundingClientRect().width) + 'px';
     var i = 0;
     (function step() {
       chipText.textContent = '„' + text.slice(0, ++i) + (i < text.length ? '' : '“');
-      if (i < text.length) later(step, 55 + Math.random() * 40); else later(done, 700);
+      if (light) { chipText.textContent = '\u201E' + text + '\u201C'; return later(done, 1400); }
+      if (i < text.length) later(step, 65 + Math.random() * 40); else later(done, 700);
     })();
   }
   function showProducts(d) {
@@ -74,10 +80,10 @@
     later(function () {
       typeWish(d.wish, function () {
         var im = s.querySelector('.hd-after');
-        var go = function () { s.classList.add('anim', 'reveal'); later(function () { s.classList.remove('anim'); }, 2700); };
+        var go = function () { s.classList.add('anim', 'reveal'); later(function () { s.classList.remove('anim'); }, 1900); };
         if (im.decode) im.decode().then(go, go); else go();
-        later(function () { setChip(T('after'), 'is-label is-after'); }, 900);
-        later(function () { showProducts(d); }, 1900);
+        later(function () { setChip(T('after'), 'is-label is-after'); }, 700);
+        later(function () { showProducts(d); }, 1500);
         later(function () { row.classList.remove('show'); }, 9200);
         later(function () { if (running) { idx = (i + 1) % DATA.length; play(idx); } }, 9800);
       });
