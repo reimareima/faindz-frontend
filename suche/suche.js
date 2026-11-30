@@ -11,6 +11,7 @@
   var photo = null;          // base64 JPEG (no prefix)
   var last = [];             // results of the last search
   var busy = false;
+  var visual = false;       // photo or link: show how close each piece looks
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function euro(n) { return n ? (Math.round(n * 100) / 100).toLocaleString('de-DE', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €' : ''; }
@@ -84,7 +85,7 @@
     var url = m ? m[0] : '';
     var text = (m ? raw.replace(m[0], '') : raw).trim();
     if (!text && !url && !photo) { input.focus(); return; }
-    busy = true; go.disabled = true;
+    busy = true; go.disabled = true; visual = !!(photo || url);
     results.hidden = false; head.hidden = true; grid.innerHTML = ''; note.hidden = true;
     var step = 0;
     status.innerHTML = '<div class="fs-loading"><span class="fs-spin"></span><span id="fsStep">' + STEPS[0] + '</span></div>';
@@ -133,7 +134,7 @@
 
   function render(list) {
     grid.innerHTML = list.map(function (p, i) {
-      var badge = p.score >= 9 ? '<span class="fs-badge top">Fast gleich</span>' : p.score >= 8 ? '<span class="fs-badge">Sehr ähnlich</span>' : '';
+      var badge = !visual ? '' : p.score >= 9 ? '<span class="fs-badge top">Fast gleich</span>' : p.score >= 8 ? '<span class="fs-badge">Sehr ähnlich</span>' : '';
       return '<a class="ps-item" href="' + esc(withRef(p.link)) + '" target="_blank" rel="sponsored noopener noreferrer">' +
         '<span class="img">' + badge + '<img src="' + esc(pimg(p.image)) + '" alt="' + esc(p.title) + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async"' +
         (p.image2 ? ' data-alt="' + esc(pimg(p.image2)) + '" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=\'\'}"' : '') + '></span>' +
