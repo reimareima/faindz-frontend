@@ -198,9 +198,7 @@
     margin-bottom: 32px;
   }
   header.scrolled {
-    background: rgba(250, 249, 246, 0.78);
-    -webkit-backdrop-filter: saturate(1.8) blur(20px);
-    backdrop-filter: saturate(1.8) blur(20px);
+    background: rgba(250, 249, 246, 0.97);
     border-bottom: 1px solid var(--border);
     margin: 0 -32px 80px;
     padding: 14px 32px;
@@ -1535,9 +1533,7 @@
     position: fixed;
     inset: 0;
     z-index: 300;
-    background: rgba(0, 0, 0, 0.92);
-    -webkit-backdrop-filter: blur(40px);
-    backdrop-filter: blur(40px);
+    background: rgba(0, 0, 0, 0.94);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2084,14 +2080,8 @@
     animation: btn-working-breathe 2.4s ease-in-out infinite;
   }
   @keyframes btn-working-breathe {
-    0%, 100% {
-      box-shadow: var(--shadow-md);
-      transform: translateY(0);
-    }
-    50% {
-      box-shadow: var(--shadow-lg), 0 0 0 3px rgba(34, 211, 238, 0.12);
-      transform: translateY(-1px);
-    }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.86; }
   }
   /* Hide the shine pseudo-element while working */
   .analyze-btn.is-working::before { display: none; }
@@ -2336,16 +2326,17 @@
      Total cycle: 6s — slow, contemplative, premium pacing.
      Letters reach full ink at staggered times, hold briefly, then fade together. */
   .ink-letter {
-    color: rgba(0, 0, 0, 0.06); /* Very pale starting state — like graphite ghost */
+    color: var(--text);
+    opacity: 0.06;
     animation: ink-letter-cycle 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     display: inline-block;
   }
   @keyframes ink-letter-cycle {
-    0%   { color: rgba(0, 0, 0, 0.06); }
-    25%  { color: var(--text); }     /* Letter is fully inked */
-    65%  { color: var(--text); }     /* Holds full ink */
-    90%  { color: rgba(0, 0, 0, 0.06); } /* Fades back to pale */
-    100% { color: rgba(0, 0, 0, 0.06); }
+    0%   { opacity: 0.06; }
+    25%  { opacity: 1; }
+    65%  { opacity: 1; }
+    90%  { opacity: 0.06; }
+    100% { opacity: 0.06; }
   }
   /* Stagger the letters — each starts inking ~600ms after the previous,
      creating a gentle left-to-right wave. */
@@ -2509,8 +2500,8 @@
     animation: dot-pulse 2s ease-in-out infinite;
   }
   @keyframes dot-pulse {
-    0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--cyan-bright); }
-    50% { opacity: 0.6; box-shadow: 0 0 14px var(--cyan-bright); }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
   }
 
   .hotspot-image-wrap {
@@ -2616,8 +2607,6 @@
     left: 50%;
     transform: translateX(-50%) translateY(6px);
     background: rgba(15, 15, 18, 0.96);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 12px;
     padding: 12px 14px;
@@ -2808,12 +2797,10 @@
   @keyframes image-reveal {
     from {
       opacity: 0;
-      filter: blur(20px);
-      transform: scale(1.05);
+      transform: scale(1.03);
     }
     to {
       opacity: 1;
-      filter: blur(0);
       transform: scale(1);
     }
   }
@@ -4974,8 +4961,8 @@ html, body { overflow-x: clip; }
   }
   #productsGrid .pc-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
   #productsGrid .pc-media-tag { position: absolute; left: 8px; bottom: 8px; background: rgba(255,255,255,.92); color: #1a1a1a; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 999px; }
-  body[data-state="results"] #productsGrid .pc-media.is-loading { background: linear-gradient(100deg, #f3efe9 30%, #faf7f3 50%, #f3efe9 70%); background-size: 200% 100%; animation: pcShimmer 1.4s linear infinite; border-color: transparent; }
-  @keyframes pcShimmer { to { background-position: -200% 0; } }
+  body[data-state="results"] #productsGrid .pc-media.is-loading { background: #f3efe9; animation: pcPulse 1.2s ease-in-out infinite alternate; border-color: transparent; }
+  @keyframes pcPulse { from { opacity: 1; } to { opacity: 0.55; } }
   body[data-state="results"] #productsGrid .pc-media.is-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; padding: 18px 20px; background: linear-gradient(160deg, #f7f3ed 0%, #ede6dc 100%); border-color: transparent; }
   #productsGrid .pc-text-name { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.15; color: #2a241f; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   #productsGrid .pc-text-cta { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: #7a6f65; }
@@ -4997,12 +4984,12 @@ html, body { overflow-x: clip; }
 }
 
 /* ── Hero demo v1: empty room → wish → designed room → real pieces ── */
-.hd-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s linear 1.1s;overflow:hidden;contain:strict}
+.hd-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s linear 1.1s;overflow:hidden;contain:strict;will-change:opacity;transform:translateZ(0)}
 .hd-slide.active{opacity:1;visibility:visible;transition:opacity 1.1s ease,visibility 0s}
 .hd-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
 /* Before → after: a soft crossfade (the cheapest effect there is) */
 .hd-mask{position:absolute;inset:0}
-.hd-mask .hd-after{opacity:0;transition:opacity 1.6s ease}
+.hd-mask .hd-after{opacity:0;transition:opacity 1.6s ease;will-change:opacity;transform:translateZ(0)}
 .hd-slide.reveal .hd-mask .hd-after{opacity:1}
 .hd-line{display:none}
 .hd-tray{display:none;contain:layout}
