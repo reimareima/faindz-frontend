@@ -23,11 +23,14 @@
   }
 
   // Slides: before + after stacked, after revealed by a wipe
+  // Sharp on big and high-density screens: the 2752 px versions, else 1600 px
+  var big = (window.innerWidth || 0) * (window.devicePixelRatio || 1) > 1700;
+  function hd(u) { return big ? u.replace(/\.jpg$/, '-2752.jpg') : u; }
   var slides = DATA.map(function (d, i) {
     var s = document.createElement('div');
     s.className = 'hd-slide';
-    s.innerHTML = '<img class="hd-before" alt="" decoding="async" ' + (i ? 'data-src' : 'src') + '="' + esc(d.before) + '">' +
-      '<img class="hd-after" alt="" decoding="async" ' + (i ? 'data-src' : 'src') + '="' + esc(d.after) + '"><span class="hd-line"></span>';
+    s.innerHTML = '<img class="hd-before" alt="" decoding="async" ' + (i ? 'data-src' : 'src') + '="' + esc(hd(d.before)) + '">' +
+      '<img class="hd-after" alt="" decoding="async" ' + (i ? 'data-src' : 'src') + '="' + esc(hd(d.after)) + '"><span class="hd-line"></span>';
     bg.insertBefore(s, bg.querySelector('.hero-bg-overlay'));
     return s;
   });
