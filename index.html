@@ -5206,6 +5206,10 @@ body[data-mode="shop"] .hd-line{display:none}
   body[data-state="empty"][data-mode="reimagine"] .landing-stage .hero-subtitle,
   body[data-state="empty"][data-mode="reimagine"] .landing-stage .photo-tips-link{display:none!important}
   body[data-state="empty"][data-mode="reimagine"] .landing-stage .hero{min-height:0!important}
+  /* content sits in the upper part, the demo at the bottom: room to breathe in between */
+  body[data-state="empty"][data-mode="reimagine"] .landing-stage .mode-switch-wrap{margin-top:5svh!important}
+  body[data-state="empty"][data-mode="reimagine"] .landing-stage .hero{margin-top:4svh}
+  body[data-state="empty"][data-mode="reimagine"] #uploadZone{margin-top:6px}
   body[data-state="empty"] .landing-stage > .hd-tray,body:not([data-state]) .landing-stage > .hd-tray{position:absolute!important;left:12px;right:12px;width:auto;bottom:62px;margin:0!important}
 }
 @media (prefers-reduced-motion:reduce){.hd-after,.hd-line,.hd-p,.hd-slide{transition:none!important;animation:none!important}}
