@@ -287,9 +287,11 @@
   }
   .header-link:hover { background: var(--bg-hover); }
   @media (max-width: 420px) {
-    .controls { gap: 4px; }
-    .header-link { padding: 0 6px; font-size: 13px; }
+    .controls { gap: 2px; }
+    .header-link { padding: 0 8px; font-size: 13px; }
     .logo-text { font-size: 22px; }
+    /* Phones: Magazin lives in the footer, the header keeps room to breathe */
+    .header-link[href="/magazin/"] { display: none; }
   }
   .lang-toggle {
     display: inline-flex;
