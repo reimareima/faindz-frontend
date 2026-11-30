@@ -199,12 +199,19 @@
     demoGrid.addEventListener(ev, function () { if (demoOn) { stopDemo(false); if (current) input.placeholder = current.q; } }, { passive: true });
   });
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  fetch(PROXY + '/search/demo').then(function (r) { return r.json(); }).then(function (d) {
-    demos = (d && d.list) || [];
-    if (!demos.length) { demoBox.hidden = true; return; }
-    if (reduce) { input.placeholder = demos[0].q; showCards(demos[0]); return; }
-    if (demoOn) loop();
-  }).catch(function () { demoBox.hidden = true; });
+  // after a server restart the examples take a moment: keep asking quietly
+  var tries = 0;
+  function loadDemos() {
+    fetch(PROXY + '/search/demo', { cache: tries ? 'no-store' : 'default' }).then(function (r) { return r.json(); }).then(function (d) {
+      var list = (d && d.list) || [];
+      if (!list.length) return retry();
+      demos = list; demoBox.hidden = false;
+      if (reduce) { input.placeholder = demos[0].q; showCards(demos[0]); return; }
+      if (demoOn) loop();
+    }).catch(retry);
+  }
+  function retry() { demoBox.hidden = true; if (++tries < 12 && demoOn) setTimeout(loadDemos, 10000); }
+  loadDemos();
 
   // ?q=... opens with a search (shareable, and for links from the magazine)
   try {
