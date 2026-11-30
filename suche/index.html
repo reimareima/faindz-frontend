@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faindz Suche: Möbel finden per Foto, Link oder Beschreibung</title>
+<meta name="description" content="Beschreib, was du suchst, füg einen Link ein oder lade ein Foto hoch. Faindz findet ähnliche Möbel, Leuchten und Teppiche bei OTTO, Höffner, Casa Moro, teppich.de und Rugvista.">
+<link rel="canonical" href="https://www.faindz.de/suche/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Faindz">
+<meta property="og:title" content="Faindz Suche: Gesehen, gefunden.">
+<meta property="og:description" content="Foto, Link oder ein paar Worte: Faindz findet ähnliche Stücke bei unseren Partnershops.">
+<meta property="og:url" content="https://www.faindz.de/suche/">
+<meta property="og:image" content="https://www.faindz.de/shop/img/orientalisch-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="/magazin/magazin.css?v=20261126b">
+<link rel="stylesheet" href="/shop/shop.css?v=20261123b">
+<link rel="stylesheet" href="/suche/suche.css?v=20261130a">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<header class="mz-header">
+  <div class="mz-bar">
+    <a class="mz-logo" href="/">Faindz</a>
+    <nav class="mz-controls" aria-label="Hauptnavigation">
+      <a class="mz-link" href="/suche/" aria-current="page">Suche</a>
+      <a class="mz-link" href="/shop/">Partnershop</a>
+      <a class="mz-link" href="/magazin/">Magazin</a>
+      <a class="pill pill-pink pill-small" href="/">Bild hochladen</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="fs-hero">
+    <div class="ps-wrap">
+      <p class="ps-kicker">Faindz Suche</p>
+      <h1>Gesehen. <em>Gefunden.</em></h1>
+      <p class="fs-lead">Beschreib, was du suchst, füg einen Link ein oder lade ein Foto hoch. Wir finden ähnliche Stücke bei unseren Partnershops.</p>
+
+      <form class="fs-box" id="fsForm" autocomplete="off">
+        <div class="fs-drop" id="fsDrop">
+          <div class="fs-row">
+            <div class="fs-thumb" id="fsThumb" hidden>
+              <img id="fsThumbImg" alt="">
+              <button type="button" class="fs-thumb-x" id="fsThumbX" aria-label="Foto entfernen">×</button>
+            </div>
+            <input class="fs-input" id="fsInput" type="text" enterkeyhint="search"
+              placeholder="z. B. weißes Bouclé-Sofa unter 800 € oder einen Link einfügen"
+              aria-label="Was suchst du? Beschreibung oder Link">
+            <button type="button" class="fs-cam" id="fsCam" aria-label="Foto hochladen" title="Foto hochladen">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.8" r="3.6"/></svg>
+            </button>
+            <button type="submit" class="fs-go" id="fsGo">Suchen</button>
+          </div>
+          <input type="file" id="fsFile" accept="image/*" hidden>
+        </div>
+        <div class="fs-chips" id="fsChips">
+          <button type="button" data-q="Bouclé-Sofa in Creme">Bouclé-Sofa in Creme</button>
+          <button type="button" data-q="Stehlampe aus Messing">Stehlampe aus Messing</button>
+          <button type="button" data-q="Berber-Teppich 200 x 300">Berber-Teppich</button>
+          <button type="button" data-q="Rattan-Sessel">Rattan-Sessel</button>
+          <button type="button" data-q="runder Esstisch aus Eiche">Runder Eichentisch</button>
+        </div>
+        <p class="fs-tip">Tipp: Screenshot von Instagram oder Pinterest hochladen, oder ein Bild direkt mit <kbd>Strg</kbd>+<kbd>V</kbd> einfügen.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="fs-results" id="fsResults" hidden aria-live="polite">
+    <div class="ps-wrap">
+      <div class="fs-status" id="fsStatus"></div>
+      <div class="ps-list-head" id="fsHead" hidden>
+        <h2 id="fsTitle"></h2>
+        <div class="ps-filter" id="fsSort">
+          <button type="button" data-sort="best" aria-pressed="true">Beste Treffer</button>
+          <button type="button" data-sort="price" aria-pressed="false">Preis aufsteigend</button>
+        </div>
+      </div>
+      <div class="ps-grid" id="fsGrid"></div>
+      <p class="ps-note" id="fsNote" hidden>* Preise der Partner-Shops inkl. MwSt., zzgl. Versand. Preise und Verfügbarkeit können sich ändern, maßgeblich ist der Preis im Shop. Die Ähnlichkeit schätzt eine KI anhand der Produktfotos.</p>
+    </div>
+  </section>
+
+  <section class="fs-how" id="fsHow">
+    <div class="ps-wrap">
+      <div class="fs-how-grid">
+        <div><span class="n">1</span><h3>Zeig, was dir gefällt</h3><p>Ein paar Worte, ein Link aus irgendeinem Shop oder ein Foto, auch ein Screenshot von Instagram.</p></div>
+        <div><span class="n">2</span><h3>Wir suchen bei den Partnern</h3><p>Faindz versteht Form, Farbe und Material und durchsucht die Sortimente von OTTO, Höffner, Casa Moro, teppich.de und Rugvista.</p></div>
+        <div><span class="n">3</span><h3>Du vergleichst und kaufst</h3><p>Die ähnlichsten Stücke zuerst, mit Preis. Gekauft wird direkt im jeweiligen Shop.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps-try" aria-labelledby="try-h">
+    <div class="ps-wrap">
+      <div>
+        <h2 id="try-h">Und wie sähe das bei dir aus?</h2>
+        <p>Lade ein Foto von deinem Raum hoch. Faindz gestaltet ihn neu und zeigt dir, welche Stücke hineinpassen.</p>
+      </div>
+      <a class="pill pill-pink" href="/">Raum gestalten</a>
+    </div>
+  </section>
+</main>
+
+<footer class="mz-footer">
+  <div class="wrap">
+    <a href="/suche/">Suche</a>
+    <a href="/shop/">Partnershop</a>
+    <a href="/magazin/">Magazin</a>
+    <span class="spacer"></span>
+    <a href="/ueber-faindz/">Über Faindz</a>
+    <a href="/impressum.html">Impressum</a>
+    <a href="/datenschutz.html">Datenschutz</a>
+    <span class="disclosure">Mit „Anzeige“ markierte Links sind Affiliate-Links. Kaufst du darüber ein, erhalten wir ggf. eine Provision. Für dich bleibt der Preis gleich. Gekauft wird direkt beim jeweiligen Shop. Für die Suche werden deine Eingaben und Fotos an unseren Server und an Google (Gemini) übermittelt, siehe Datenschutz.</span>
+  </div>
+</footer>
+
+<script src="/suche/suche.js?v=20261130a" defer></script>
+</body>
+</html>

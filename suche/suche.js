@@ -1,0 +1,158 @@
+/* Faindz Suche: text, link or photo → look-alike pieces from the partner feeds */
+(function () {
+  'use strict';
+  var PROXY = 'https://reima-proxy-production.up.railway.app';
+  var SHOP = { otto: 'OTTO', hoeffner: 'Höffner', casamoro: 'Casa Moro', teppichde: 'teppich.de', rugvista: 'Rugvista' };
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('fsForm'), input = $('fsInput'), file = $('fsFile'), drop = $('fsDrop');
+  var thumb = $('fsThumb'), thumbImg = $('fsThumbImg'), go = $('fsGo');
+  var results = $('fsResults'), status = $('fsStatus'), head = $('fsHead'), title = $('fsTitle');
+  var grid = $('fsGrid'), note = $('fsNote'), sortBox = $('fsSort');
+  var photo = null;          // base64 JPEG (no prefix)
+  var last = [];             // results of the last search
+  var busy = false;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function euro(n) { return n ? (Math.round(n * 100) / 100).toLocaleString('de-DE', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €' : ''; }
+  function pimg(u, w) {
+    if (!u || !/^https?:\/\//i.test(u)) return u;
+    return '/_vercel/image?url=' + encodeURIComponent(u) + '&w=' + (w || 640) + '&q=75';
+  }
+  function withRef(l) { return l + (l.indexOf('?') >= 0 ? '&' : '?') + 'clickref=suche'; }
+
+  // ── Photo in: picker, drag & drop, paste ──────────────────────────
+  $('fsCam').addEventListener('click', function () { file.click(); });
+  file.addEventListener('change', function () { if (file.files[0]) takePhoto(file.files[0]); file.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (e) { drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.add('is-over'); }); });
+  ['dragleave', 'drop'].forEach(function (e) { drop.addEventListener(e, function () { drop.classList.remove('is-over'); }); });
+  drop.addEventListener('drop', function (ev) {
+    ev.preventDefault();
+    var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+    if (f && /^image\//.test(f.type)) takePhoto(f);
+  });
+  document.addEventListener('paste', function (ev) {
+    var items = (ev.clipboardData && ev.clipboardData.items) || [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].kind === 'file' && /^image\//.test(items[i].type)) { ev.preventDefault(); takePhoto(items[i].getAsFile()); return; }
+    }
+  });
+  $('fsThumbX').addEventListener('click', function () { photo = null; thumb.hidden = true; input.focus(); });
+
+  function loadScript(src) {
+    return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  }
+  function takePhoto(f) {
+    var isHeic = /heic|heif/i.test(f.type) || /\.hei[cf]$/i.test(f.name || '');
+    var ready = isHeic
+      ? loadScript('/vendor/heic2any.min.js').then(function () { return window.heic2any({ blob: f, toType: 'image/jpeg', quality: 0.9 }); })
+      : Promise.resolve(f);
+    ready.then(function (blob) {
+      var url = URL.createObjectURL(blob);
+      var img = new Image();
+      img.onload = function () {
+        var max = 1024, s = Math.min(1, max / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        var data = c.toDataURL('image/jpeg', 0.85);
+        photo = data.split(',')[1];
+        thumbImg.src = data; thumb.hidden = false;
+        URL.revokeObjectURL(url);
+        input.placeholder = 'Optional: was genau? z. B. nur die Lampe, unter 200 €';
+        run();
+      };
+      img.onerror = function () { showMsg('Das Foto konnten wir nicht öffnen. Versuch es mit einem JPG oder PNG.'); };
+      img.src = url;
+    }).catch(function () { showMsg('Das Foto konnten wir nicht öffnen. Versuch es mit einem JPG oder PNG.'); });
+  }
+
+  // ── Search ────────────────────────────────────────────────────────
+  $('fsChips').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-q]');
+    if (!b) return;
+    input.value = b.dataset.q; photo = null; thumb.hidden = true; run();
+  });
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+
+  var STEPS = ['Wir schauen uns an, was du suchst …', 'Wir durchsuchen über 170.000 Stücke unserer Partnershops …', 'Wir vergleichen die Fotos …', 'Gleich geschafft …'];
+  function showMsg(html) { results.hidden = false; status.innerHTML = '<p class="fs-msg">' + html + '</p>'; }
+
+  function run() {
+    if (busy) return;
+    var raw = input.value.trim();
+    var m = raw.match(/https?:\/\/\S+/i);
+    var url = m ? m[0] : '';
+    var text = (m ? raw.replace(m[0], '') : raw).trim();
+    if (!text && !url && !photo) { input.focus(); return; }
+    busy = true; go.disabled = true;
+    results.hidden = false; head.hidden = true; grid.innerHTML = ''; note.hidden = true;
+    var step = 0;
+    status.innerHTML = '<div class="fs-loading"><span class="fs-spin"></span><span id="fsStep">' + STEPS[0] + '</span></div>';
+    var timer = setInterval(function () { step = Math.min(step + 1, STEPS.length - 1); var el = $('fsStep'); if (el) el.textContent = STEPS[step]; }, 3500);
+    if (window.matchMedia('(max-width: 720px)').matches) results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try {
+      var q = new URL(location.href);
+      if (text && !url && !photo) q.searchParams.set('q', text); else q.searchParams.delete('q');
+      history.replaceState(null, '', q.pathname + q.search);
+    } catch (e) {}
+    var body = { text: text, url: url };
+    if (photo) body.image = photo;
+    fetch(PROXY + '/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); })
+      .then(function (x) { show(x, !!url); })
+      .catch(function () { showMsg('Die Suche hat gerade nicht geklappt. Bitte versuch es gleich noch einmal.'); })
+      .then(function () { clearInterval(timer); busy = false; go.disabled = false; });
+    try { window.va('event', { name: 'search', data: { kind: photo ? 'photo' : url ? 'link' : 'text' } }); } catch (e) {}
+  }
+
+  function show(x, usedLink) {
+    var d = x.d || {};
+    if (!x.ok) {
+      if (x.status === 429) return showMsg('Gerade suchen sehr viele. Versuch es in einer Minute noch einmal.');
+      if (d.error === 'link') return showMsg('Diesen Link konnten wir nicht lesen, manche Shops lassen das nicht zu. <strong>Mach einfach einen Screenshot vom Produkt</strong> und lade ihn hier hoch, das klappt fast immer.');
+      return showMsg('Die Suche hat gerade nicht geklappt. Bitte versuch es gleich noch einmal.');
+    }
+    if (d.notHome) return showMsg('Das sieht nicht nach etwas für dein Zuhause aus. Versuch es mit einem Möbelstück, einer Leuchte, einem Teppich oder Deko.');
+    var src = '';
+    if (d.source && (d.source.title || d.source.image)) {
+      src = '<div class="fs-source">' + (d.source.image ? '<img src="' + esc(pimg(d.source.image, 256)) + '" alt="" onerror="this.remove()">' : '') +
+        '<span>Gesucht nach: <strong>' + esc(d.source.title || 'Produkt') + '</strong>' + (d.source.host ? ' · ' + esc(d.source.host) : '') + '</span></div>';
+    }
+    var sum = d.query && d.query.summary ? '<p class="fs-summary">' + esc(d.query.summary) + '</p>' : '';
+    last = d.results || [];
+    if (!last.length) {
+      status.innerHTML = src + sum + '<p class="fs-msg">Dazu haben unsere Partnershops gerade nichts Passendes. Versuch es mit einer anderen Beschreibung' + (usedLink ? ' oder einem Screenshot' : ' oder einem Foto') + '.</p>';
+      return;
+    }
+    status.innerHTML = src + sum + (d.weak ? '<p class="fs-msg">Nichts ganz Ähnliches gefunden. Diese Stücke kommen am nächsten:</p>' : '');
+    var name = (d.query && d.query.title) || 'deine Suche';
+    title.innerHTML = esc(name) + ' <small>' + last.length + (last.length === 1 ? ' Treffer' : ' Treffer') + '</small>';
+    head.hidden = false; note.hidden = false;
+    setSort('best');
+  }
+
+  function render(list) {
+    grid.innerHTML = list.map(function (p, i) {
+      var badge = p.score >= 9 ? '<span class="fs-badge top">Fast gleich</span>' : p.score >= 8 ? '<span class="fs-badge">Sehr ähnlich</span>' : '';
+      return '<a class="ps-item" href="' + esc(withRef(p.link)) + '" target="_blank" rel="sponsored noopener noreferrer">' +
+        '<span class="img">' + badge + '<img src="' + esc(pimg(p.image)) + '" alt="' + esc(p.title) + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async"' +
+        (p.image2 ? ' data-alt="' + esc(pimg(p.image2)) + '" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=\'\'}"' : '') + '></span>' +
+        '<span class="t">' + esc(p.title) + '</span>' +
+        '<span class="m">' + (p.price ? '<b>' + euro(p.price) + '*</b>' : '') + (p.oldPrice ? '<s>' + euro(p.oldPrice) + '</s>' : '') +
+        ' · ' + esc(SHOP[p.shop] || p.shop) + ' · <span class="ad">Anzeige</span></span></a>';
+    }).join('');
+  }
+  function setSort(kind) {
+    sortBox.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.sort === kind)); });
+    var list = last.slice();
+    if (kind === 'price') list.sort(function (a, b) { return (a.price || 9e9) - (b.price || 9e9); });
+    render(list);
+  }
+  sortBox.addEventListener('click', function (e) { var b = e.target.closest('button[data-sort]'); if (b) setSort(b.dataset.sort); });
+
+  // ?q=... opens with a search (shareable, and for links from the magazine)
+  try {
+    var q0 = new URLSearchParams(location.search).get('q');
+    if (q0) { input.value = q0.slice(0, 200); run(); }
+  } catch (e) {}
+})();
