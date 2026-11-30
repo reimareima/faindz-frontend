@@ -102,3 +102,5 @@
 .fs-ways span { display: inline-flex; align-items: center; gap: 7px; }
 .fs-ways svg { color: #c2185b; }
 @media (max-width: 720px) { .fs-ways { gap: 6px 14px; font-size: 12px; margin-top: 12px; } .fs-ways svg { width: 13px; height: 13px; } }
+.fs-ways i { font-style: normal; }
+@media (max-width: 720px) { .fs-ways i { display: none; } .fs-ways { gap: 6px 20px; } }
