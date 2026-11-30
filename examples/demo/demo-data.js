@@ -31,7 +31,7 @@ window.FZ_DEMO = [
  {
   "before": "/examples/demo/arch-vorher.jpg",
   "after": "/examples/demo/arch-nachher.jpg",
-  "wish": "mediterran, mit Olivenbaum",
+  "wish": "mediterran, warm, Leinen",
   "products": [
    {
     "name": "Leinensofa Sand",
