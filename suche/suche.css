@@ -147,3 +147,10 @@
   .fs-card em { font-size: 11.5px; }
   .fs-hero .fs-box { margin: -30px 12px 0; }
 }
+/* Keep the picture and the search together on one screen */
+@media (min-width: 721px) {
+  .fs-stage { width: min(100% - 48px, 1232px, calc((100vh - 230px) * 1.791)); min-width: 680px; }
+}
+@media (max-width: 720px) {
+  .fs-hero > .ps-wrap { padding: 0; }
+}
