@@ -119,7 +119,7 @@
       src = '<div class="fs-source">' + (d.source.image ? '<img src="' + esc(pimg(d.source.image, 256)) + '" alt="" onerror="this.remove()">' : '') +
         '<span>Gesucht nach: <strong>' + esc(d.source.title || 'Produkt') + '</strong>' + (d.source.host ? ' · ' + esc(d.source.host) : '') + '</span></div>';
     }
-    var sum = d.query && d.query.summary ? '<p class="fs-summary">' + esc(d.query.summary) + '</p>' : '';
+    var sum = '';
     last = d.results || [];
     if (!last.length) {
       status.innerHTML = src + sum + '<p class="fs-msg">Dazu haben unsere Partnershops gerade nichts Passendes. Versuch es mit einer anderen Beschreibung' + (usedLink ? ' oder einem Screenshot' : ' oder einem Foto') + '.</p>';
@@ -127,7 +127,7 @@
     }
     status.innerHTML = src + sum + (d.weak ? '<p class="fs-msg">Nichts ganz Ähnliches gefunden. Diese Stücke kommen am nächsten:</p>' : '');
     var name = (d.query && d.query.title) || 'deine Suche';
-    title.innerHTML = esc(name) + ' <small>' + last.length + (last.length === 1 ? ' Treffer' : ' Treffer') + '</small>';
+    title.innerHTML = esc(name) + ' <small>' + last.length + ' Treffer</small>';
     head.hidden = false; note.hidden = false;
     setSort('best');
   }
@@ -139,8 +139,8 @@
         '<span class="img">' + badge + '<img src="' + esc(pimg(p.image)) + '" alt="' + esc(p.title) + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async"' +
         (p.image2 ? ' data-alt="' + esc(pimg(p.image2)) + '" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=\'\'}"' : '') + '></span>' +
         '<span class="t">' + esc(p.title) + '</span>' +
-        '<span class="m">' + (p.price ? '<b>' + euro(p.price) + '*</b>' : '') + (p.oldPrice ? '<s>' + euro(p.oldPrice) + '</s>' : '') +
-        ' · ' + esc(SHOP[p.shop] || p.shop) + ' · <span class="ad">Anzeige</span></span></a>';
+        '<span class="m">' + (p.price ? '<b>' + euro(p.price) + '*</b>' : '') + (p.oldPrice ? '<s>' + euro(p.oldPrice) + '</s>' : '') + '</span>' +
+        '<span class="fs-shop">' + esc(SHOP[p.shop] || p.shop) + ' · Anzeige</span></a>';
     }).join('');
   }
   function setSort(kind) {
