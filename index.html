@@ -3643,255 +3643,80 @@
     font-weight: 400;
     color: var(--text-muted);
   }
-  .shop-split {
-    display: flex;
-    gap: 6px;
-    container-type: inline-size;
-  }
-  @container (max-width: 300px) {
-    .shop-main-pre,
-    .shop-main-post { display: none; }
-  }
-  .shop-main {
-    flex: 1;
-    min-width: 0;
+  /* Shops as an Apple-style "where to buy" list: hairline rows, quiet
+     type, no fills. Two shops visible, the rest fold open in place. */
+  .shop-list { border-top: 1px solid var(--border); }
+  .shop-li {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
-    height: 46px;
-    padding: 0 14px 0 16px;
-    border-radius: 12px;
-    background: #efe9df;
-    border: 1px solid #e3dbcd;
-    color: #1f1c18;
-    text-decoration: none;
-    font-family: 'Inter', sans-serif;
-    font-size: 13.5px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-out), background 0.2s;
-  }
-  .shop-main:hover {
-    background: #e8e0d3;
-    border-color: #d8cebd;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 18px -10px rgba(60, 45, 25, 0.35);
-  }
-  .shop-main:active { transform: scale(0.98); transition-duration: 0.1s; }
-  .shop-main:focus-visible,
-  .shop-more:focus-visible,
-  .shop-row:focus-visible {
-    outline: 2px solid var(--cyan);
-    outline-offset: 2px;
-  }
-  .shop-dot {
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--brand);
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.7);
-  }
-  .shop-main-label {
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .shop-main-pre,
-  .shop-main-post {
-    font-weight: 500;
-    opacity: 0.72;
-  }
-  .shop-name-short { display: none; }
-  /* Marks affiliate (Awin) links as partner/advertising links */
-  .shop-badge {
-    flex: none;
-    padding: 2px 6px;
-    border: 1px solid currentColor;
-    border-radius: 999px;
-    font-size: 9.5px;
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    opacity: 0.6;
-  }
-  .shop-row .shop-badge { color: var(--text-subtle); opacity: 1; }
-  .shop-ico {
-    flex: none;
-    transition: transform 0.3s var(--ease-spring), opacity 0.2s, color 0.2s;
-  }
-  .shop-main .shop-ico { margin-left: auto; opacity: 0.75; }
-  .shop-main:hover .shop-ico { transform: translate(2px, -2px); opacity: 1; }
-
-  .shop-more {
-    flex: none;
-    width: 46px;
-    height: 46px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    border: 1px solid #e6e1d8;
-    background: #fff;
-    color: #1f1c18;
-    cursor: pointer;
-    transition: border-color 0.2s, background 0.2s, transform 0.3s var(--ease-spring);
-  }
-  .shop-more:hover { border-color: #d8cebd; background: #fbf9f5; }
-  .shop-alt {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    height: 46px;
-    margin-top: 8px;
-    padding: 0 16px;
-    box-sizing: border-box;
-    border-radius: 12px;
-    border: 1px solid #e6e1d8;
-    background: #fff;
-    color: #1f1c18;
-    text-decoration: none;
-    font-family: 'Inter', sans-serif;
-    font-size: 13.5px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-    transition: border-color 0.2s, background 0.2s, transform 0.3s var(--ease-spring);
-  }
-  .shop-alt .shop-alt-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .shop-alt svg { flex: none; width: 13px; height: 13px; opacity: 0.55; }
-  .shop-alt:hover { border-color: #d8cebd; background: #fbf9f5; }
-  .shop-alt:active { transform: scale(0.98); }
-  .shop-alt:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-  .shop-actions--lib .shop-alt { height: 40px; font-size: 12.5px; }
-  .shop-more:active { transform: scale(0.94); }
-  .shop-more svg { transition: transform 0.35s var(--ease-spring); }
-  .shop-actions.is-open .shop-more { border-color: var(--text); background: var(--bg-hover); }
-  .shop-actions.is-open .shop-more svg { transform: rotate(180deg); }
-
-  /* Panel floats up over the card text, so opening it never shifts the grid */
-  .shop-panel {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: calc(100% + 8px);
-    z-index: 3;
-    padding: 6px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: var(--shadow-lg);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(8px) scale(0.98);
-    transform-origin: bottom center;
-    transition: opacity 0.2s var(--ease-out), transform 0.35s var(--ease-spring), visibility 0s linear 0.2s;
-  }
-  .shop-actions.is-open .shop-panel {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition: opacity 0.2s var(--ease-out), transform 0.35s var(--ease-spring), visibility 0s;
-  }
-  .shop-panel-label {
-    padding: 8px 10px 6px;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-subtle);
-  }
-  .shop-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
-    border-radius: 9px;
+    min-height: 46px;
+    padding: 0 2px;
+    border-bottom: 1px solid var(--border);
     color: var(--text);
     text-decoration: none;
-    font-size: 13.5px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
     font-weight: 500;
     letter-spacing: -0.01em;
-    transition: background 0.15s;
   }
-  .shop-row:hover { background: var(--bg-hover); }
-  .shop-row .shop-ico { margin-left: auto; color: var(--text-subtle); }
-  .shop-row:hover .shop-ico { color: var(--text); transform: translate(2px, -2px); }
-  .shop-mono {
+  .shop-li-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .shop-li-go {
     flex: none;
-    width: 28px;
-    height: 28px;
-    display: grid;
-    place-items: center;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--brand);
-    background: #f3f1ec;
-    background: color-mix(in srgb, var(--brand) 12%, #ffffff);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--text-muted);
+    transition: color 0.2s;
   }
-  .shop-row-name {
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .shop-li .shop-ico { width: 12px; height: 12px; transition: transform 0.3s var(--ease-spring); }
+  .shop-li:hover .shop-li-go { color: var(--text); }
+  .shop-li:hover .shop-ico { transform: translate(2px, -2px); }
+  .shop-li:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
+  .shop-name-short { display: none; }
 
-  /* Wishlist grid: a bit tighter */
+  .shop-li-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s var(--ease-out); }
+  .shop-li-more > div { overflow: hidden; min-height: 0; }
+  .shop-actions.is-open .shop-li-more { grid-template-rows: 1fr; }
+  .shop-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .shop-more:hover { color: var(--text); }
+  .shop-more:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
+  .shop-more svg { width: 13px; height: 13px; transition: transform 0.3s var(--ease-spring); }
+  .shop-actions.is-open .shop-more svg { transform: rotate(180deg); }
+  .shop-more-less { display: none; }
+  .shop-actions.is-open .shop-more-n { display: none; }
+  .shop-actions.is-open .shop-more-less { display: inline; }
+
   .shop-actions--lib { margin-top: 0; }
-  .shop-actions--lib .shop-main,
-  .shop-actions--lib .shop-more { height: 40px; }
-  .shop-actions--lib .shop-more { width: 40px; }
-  .shop-actions--lib .shop-main { font-size: 12.5px; }
-
-  /* Item detail modal: alternatives always visible, in the flow */
-  .shop-actions--detail { margin-top: 0; display: flex; flex-direction: column-reverse; gap: 12px; }
-  .shop-actions--detail .shop-main { height: 48px; border-radius: 999px; padding: 0 18px 0 20px; font-size: 14px; }
-  .shop-actions--detail .shop-panel {
-    position: static;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    box-shadow: none;
-    background: transparent;
-    border-radius: 14px;
-  }
+  .shop-actions--lib .shop-li { min-height: 42px; font-size: 13px; }
+  .shop-actions--detail { margin-top: 0; }
+  .shop-actions--detail .shop-li { min-height: 52px; font-size: 15px; }
 
   @media (max-width: 720px) {
     .shop-actions { margin-top: 10px; }
-    .shop-split { gap: 5px; }
-    .shop-alt { height: 38px; margin-top: 6px; padding: 0 12px; border-radius: 10px; font-size: 12.5px; }
-    .shop-main {
-      height: 38px;
-      gap: 6px;
-      padding: 0 10px;
-      border-radius: 10px;
-      font-size: 12px;
-    }
-    .shop-actions--card .shop-main,
-    .shop-actions--lib .shop-main { justify-content: center; }
-    .shop-actions--card .shop-main .shop-ico,
-    .shop-actions--lib .shop-main .shop-ico { display: none; }
+    .shop-li { min-height: 40px; padding: 0; font-size: 12.5px; }
+    .shop-actions--card .shop-li-cta,
+    .shop-actions--lib .shop-li-cta { display: none; }
     .shop-actions--card .shop-name-long { display: none; }
     .shop-actions--card .shop-name-short { display: inline; }
-    .shop-actions--card .shop-main .shop-dot { display: none; }
-    .shop-actions--card .shop-row .shop-ico { display: none; }
-    .shop-dot { width: 7px; height: 7px; }
-    .shop-ico { width: 13px; height: 13px; }
-    .shop-more { width: 32px; height: 38px; border-radius: 10px; }
-    .shop-more svg { width: 14px; height: 14px; }
-    .shop-panel { padding: 4px; border-radius: 12px; bottom: calc(100% + 6px); }
-    .shop-panel-label { font-size: 9px; padding: 7px 8px 5px; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    /* Single-column phones have room for "Bei … ansehen" again */
-    @container (min-width: 240px) {
-      .shop-actions--card .shop-main-pre,
-      .shop-actions--card .shop-main-post { display: inline; }
-    }
-    .shop-row { gap: 8px; padding: 7px 8px; font-size: 12px; border-radius: 8px; }
-    .shop-mono { width: 22px; height: 22px; font-size: 10.5px; border-radius: 6px; }
-    .shop-badge { padding: 1px 5px; font-size: 8.5px; letter-spacing: 0.04em; }
+    .shop-more { margin-top: 8px; font-size: 12px; }
+    .shop-actions--card .shop-more-full { display: none; }
   }
 
   /* ─── HEART (FAVORITE) ICON ON PRODUCT CARDS ──────────── */
@@ -5065,12 +4890,6 @@ body[data-state="loading"] .mode-btn { color: #7a716a; }
 body[data-state="uploaded"] .mode-btn.active, body[data-state="results"] .mode-btn.active,
 body[data-state="loading"] .mode-btn.active { color: #1a1a1a; }
 
-/* "+N" on the other-shops button, so it reads as a choice */
-.shop-more-count { display: none; }
-@media (max-width: 768px) {
-  .shop-more { width: auto !important; padding: 0 10px !important; gap: 4px; display: inline-flex; align-items: center; }
-  .shop-more-count { display: inline; font-size: 12px; font-weight: 600; }
-}
 
 /* Phones: "Noch etwas ändern?" folded until tapped, so the products come sooner */
 @media (max-width: 768px) {
@@ -6922,6 +6741,10 @@ const I18N = {
     'shop.priceNote': 'incl. VAT, plus shipping',
     'shop.alsoAt': 'Also available at',
     'shop.more': 'More shops',
+    'shop.view': 'View',
+    'shop.others': 'more',
+    'shop.shops': 'shops',
+    'shop.less': 'Show less',
     'shop.partner': 'Partner',
     'shop.partnerHint': 'Partner link (ad): if you buy here, Faindz may earn a commission. The price stays the same for you.',
     'results.viz.before': 'Before',
@@ -7185,6 +7008,10 @@ const I18N = {
     'shop.priceNote': 'inkl. MwSt., zzgl. Versand',
     'shop.alsoAt': 'Auch erhältlich bei',
     'shop.more': 'Weitere Shops',
+    'shop.view': 'Ansehen',
+    'shop.others': 'weitere',
+    'shop.shops': 'Shops',
+    'shop.less': 'Weniger anzeigen',
     'shop.partner': 'Partner',
     'shop.partnerHint': 'Partner-Link (Werbung): Kaufst du hier ein, erhält Faindz ggf. eine Provision. Für dich bleibt der Preis gleich.',
     'results.viz.before': 'Vorher',
@@ -9028,53 +8855,29 @@ function buildShopActions(p, opts = {}) {
   const variant = opts.variant || 'card';
   const hrefFor = key => productShopUrl(key, p);
   const linkAttrs = key => `href="${escapeHtml(hrefFor(key))}" target="_blank" rel="sponsored noopener noreferrer" data-shop="${key}"`;
-  const [best, ...more0] = shops;
-  const b = SHOPS[best];
-  // Amazon sits as its own small button next to the main shop on cards
-  // (people buy small things there spontaneously), not hidden in "+n".
-  const amzAlt = variant !== 'detail' && best !== 'amazon' && isShopUsable('amazon');
-  const more = amzAlt ? more0.filter(k => k !== 'amazon') : more0;
-  const alt = amzAlt ? `
-    <a class="shop-alt" ${linkAttrs('amazon')} title="${escapeHtml(t('shop.viewAt', { market: 'Amazon' }))}">
-<span class="shop-dot" style="--brand:${SHOPS.amazon.color}"></span><span class="shop-alt-label">${escapeHtml(t('shop.viewAt', { market: 'Amazon' }))}</span>${SHOP_ICON_OUT}</a>` : '';
-
-  // Split "Bei {market} ansehen" around the shop name so the
-  // prefix/suffix can be hidden on narrow cards.
-  const MARK = '\u0001';
-  const [pre, post = ''] = t('shop.viewAt', { market: MARK }).split(MARK);
-
-  const main = `
-    <a class="shop-main" ${linkAttrs(best)}>
-      <span class="shop-dot" style="--brand:${b.color}"></span>
-      <span class="shop-main-label"><span class="shop-main-pre">${escapeHtml(pre)}</span><span class="shop-main-name"><span class="shop-name-long">${escapeHtml(b.name)}</span><span class="shop-name-short">${escapeHtml(b.short || b.name)}</span></span><span class="shop-main-post">${escapeHtml(post)}</span></span>
-      ${SHOP_ICON_OUT}
+  // Amazon right under the best shop: people buy small things there.
+  const order = [...shops];
+  const ai = order.indexOf('amazon');
+  if (ai > 1) { order.splice(ai, 1); order.splice(1, 0, 'amazon'); }
+  const shown = variant === 'detail' ? order.length : 2;
+  const row = (key, i) => `
+    <a class="shop-li ${i === 0 ? 'shop-main' : 'shop-row'}" ${linkAttrs(key)} title="${escapeHtml(t('shop.viewAt', { market: SHOPS[key].name }))}">
+      <span class="shop-li-name"><span class="shop-name-long">${escapeHtml(SHOPS[key].name)}</span><span class="shop-name-short">${escapeHtml(SHOPS[key].short || SHOPS[key].name)}</span></span>
+      <span class="shop-li-go"><span class="shop-li-cta">${escapeHtml(t('shop.view'))}</span>${SHOP_ICON_OUT}</span>
     </a>`;
-
-  if (!more.length) {
-    return `<div class="shop-actions shop-actions--${variant} is-single"><span class="shop-ad">${escapeHtml(t('shop.ad'))}</span><div class="shop-split">${main}</div>${alt}</div>`;
+  const visible = order.slice(0, shown).map(row).join('');
+  const rest = order.slice(shown);
+  const ad = `<span class="shop-ad">${escapeHtml(t('shop.ad'))}</span>`;
+  if (!rest.length) {
+    return `<div class="shop-actions shop-actions--${variant}">${ad}<div class="shop-list">${visible}</div></div>`;
   }
-
   const panelId = `shopPanel${++shopPanelSeq}`;
-  const expanded = variant === 'detail';
-  const rows = more.map(key => `
-    <a class="shop-row" ${linkAttrs(key)}>
-      <span class="shop-mono" style="--brand:${SHOPS[key].color}">${escapeHtml(SHOPS[key].name.charAt(0).toUpperCase())}</span>
-      <span class="shop-row-name"><span class="shop-name-long">${escapeHtml(SHOPS[key].name)}</span><span class="shop-name-short">${escapeHtml(SHOPS[key].short || SHOPS[key].name)}</span></span>
-      ${SHOP_ICON_OUT}
-    </a>`).join('');
-
-  const toggle = expanded ? '' : `
-    <button class="shop-more" type="button" aria-expanded="false" aria-controls="${panelId}" aria-label="${escapeHtml(t('shop.more'))}" title="${escapeHtml(t('shop.more'))}"><span class="shop-more-count">+${more.length}</span>${SHOP_ICON_CHEVRON}</button>`;
-
+  const hidden = rest.map((k, i) => row(k, shown + i)).join('');
   return `
-    <div class="shop-actions shop-actions--${variant}${expanded ? ' is-open' : ''}">
-      <div class="shop-panel" id="${panelId}" role="group" aria-label="${escapeHtml(t('shop.alsoAt'))}">
-        <div class="shop-panel-label">${escapeHtml(t('shop.more'))}</div>
-        ${rows}
-      </div>
-      <span class="shop-ad">${escapeHtml(t('shop.ad'))}</span>
-      <div class="shop-split">${main}${toggle}</div>
-      ${alt}
+    <div class="shop-actions shop-actions--${variant}">
+      ${ad}
+      <div class="shop-list">${visible}<div class="shop-li-more" id="${panelId}"><div>${hidden}</div></div></div>
+      <button class="shop-more" type="button" aria-expanded="false" aria-controls="${panelId}"><span class="shop-more-n">+ ${rest.length} ${escapeHtml(t('shop.others'))}<span class="shop-more-full"> ${escapeHtml(t('shop.shops'))}</span></span><span class="shop-more-less">${escapeHtml(t('shop.less'))}</span>${SHOP_ICON_CHEVRON}</button>
     </div>`;
 }
 
@@ -9463,27 +9266,14 @@ function closeShopPanels(except) {
 // One delegated listener for every shop group on the page.
 document.addEventListener('click', (e) => {
   const toggle = e.target.closest('.shop-more');
-  if (toggle) {
-    e.preventDefault();
-    e.stopPropagation();
-    const wrap = toggle.closest('.shop-actions');
-    const open = !wrap.classList.contains('is-open');
-    closeShopPanels(wrap);
-    wrap.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    return;
-  }
-  if (e.target.closest('.shop-row')) {
-    // Let the link open, then fold the panel away.
-    setTimeout(() => closeShopPanels(), 150);
-    return;
-  }
-  if (!e.target.closest('.shop-panel')) closeShopPanels();
+  if (!toggle) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const wrap = toggle.closest('.shop-actions');
+  const open = !wrap.classList.contains('is-open');
+  wrap.classList.toggle('is-open', open);
+  toggle.setAttribute('aria-expanded', String(open));
 }, true);
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeShopPanels();
-});
 
 // Kept for saved-look metadata and the shop-mode prompt.
 const selectedMarkets = [...SHOP_FALLBACK];
