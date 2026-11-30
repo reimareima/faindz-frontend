@@ -115,7 +115,7 @@
       src = '<div class="fs-source">' + (d.source.image ? '<img src="' + esc(pimg(d.source.image, 256)) + '" alt="" onerror="this.remove()">' : '') +
         '<span>Gesucht nach: <strong>' + esc(d.source.title || 'Produkt') + '</strong>' + (d.source.host ? ' · ' + esc(d.source.host) : '') + '</span></div>';
     }
-    var sum = '';
+    var sum = d.limited ? '<p class="fs-msg">Dieser Shop erlaubt kein automatisches Auslesen, daher haben wir nur nach den Wörtern im Link gesucht. <strong>Mit einem Screenshot vom Produkt</strong> werden die Treffer genauer.</p>' : '';
     last = d.results || [];
     if (!last.length) {
       status.innerHTML = src + sum + '<p class="fs-msg">Dazu haben unsere Partnershops gerade nichts Passendes. Versuch es mit einer anderen Beschreibung' + (usedLink ? ' oder einem Screenshot' : ' oder einem Foto') + '.</p>';
