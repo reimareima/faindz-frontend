@@ -3909,7 +3909,7 @@
       <a href="/impressum.html" data-i18n="footer.imprint">Impressum</a>
       <a href="/datenschutz.html" data-i18n="footer.privacy">Datenschutz</a>
     </div>
-    <div class="footer-disclosure" data-i18n="footer.disclosure">As an affiliate of select marketplaces, we may earn from qualifying purchases.</div>
+    <div class="footer-disclosure" data-i18n="footer.disclosure">As an affiliate of select marketplaces, we may earn from qualifying purchases. As an Amazon Associate I earn from qualifying purchases.</div>
   </footer>
 
 </div>
@@ -4592,7 +4592,7 @@ const I18N = {
     'footer.tagline': 'Faindz · Interior intelligence',
     'footer.imprint': 'Imprint',
     'footer.privacy': 'Privacy',
-    'footer.disclosure': 'As an affiliate of select marketplaces, we may earn from qualifying purchases.',
+    'footer.disclosure': 'As an affiliate of select marketplaces, we may earn from qualifying purchases. As an Amazon Associate I earn from qualifying purchases.',
     // Header
     'header.libraryLabel': 'My library',
     'header.settingsLabel': 'Settings',
@@ -4769,7 +4769,7 @@ const I18N = {
     'footer.tagline': 'Faindz · Interior Intelligence',
     'footer.imprint': 'Impressum',
     'footer.privacy': 'Datenschutz',
-    'footer.disclosure': 'Als Partner ausgewählter Marktplätze verdienen wir an Käufen mit.',
+    'footer.disclosure': 'Als Partner ausgewählter Marktplätze verdienen wir an Käufen mit. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.',
     // Header
     'header.libraryLabel': 'Meine Bibliothek',
     'header.settingsLabel': 'Einstellungen',
@@ -4879,7 +4879,7 @@ function getSetting(key) {
 
 // Settings — disabled in the live version. The settings panel is no longer
 // shown to end users. API keys live on the proxy server. The affiliate tag
-// is hardcoded in MARKETPLACES.amazon.searchUrl ('faindz21-21') so every
+// is hardcoded in MARKETPLACES.amazon.searchUrl ('faindz-21') so every
 // Amazon link is always tagged. Code below stays defensive so old localStorage
 // values (if any) are still readable via getSetting() but no UI is exposed.
 const settingsBtn = $('settingsBtn');
@@ -5789,7 +5789,7 @@ const MARKETPLACES = {
       // Affiliate tag MUST always be present on every Amazon link, otherwise
       // Amazon cannot attribute traffic and rejects the account. The hardcoded
       // fallback guarantees the tag even when no tag is passed in.
-      const finalTag = (tag && tag.trim()) || 'faindz21-21';
+      const finalTag = (tag && tag.trim()) || 'faindz-21';
       return `https://www.amazon.de/s?k=${encodeURIComponent(q)}&tag=${encodeURIComponent(finalTag)}`;
     },
   },
