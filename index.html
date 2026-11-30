@@ -2897,6 +2897,24 @@
   @media (max-width: 768px) {
     .viz-grid { grid-template-columns: 1fr; }
   }
+  /* Before and after share one frame in the photo's own format, so a
+     portrait photo is never a wide crop next to a narrow after-image with
+     white bars. The grid narrows so tall photos stay within the screen. */
+  .viz-grid {
+    width: min(100%, calc(76vh * var(--viz-r, 1.5) * 2 + 16px));
+    margin-inline: auto;
+  }
+  .viz-grid .viz-img,
+  .viz-grid .viz-placeholder {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: var(--viz-ar, 3 / 2);
+    object-fit: cover;
+  }
+  @media (max-width: 768px) {
+    .viz-grid { width: min(100%, calc(68vh * var(--viz-r, 1.5))); }
+  }
 
   /* ─── VIZ THUMBNAILS (version carousel) ───────────────── */
   .viz-thumbnails {
@@ -12688,6 +12706,17 @@ function refreshEditChips(products) {
   });
 }
 
+function setVizFormat(w, h) {
+  const g = document.querySelector('.viz-grid');
+  if (!g || !w || !h) return;
+  g.style.setProperty('--viz-r', String(w / h));
+  g.style.setProperty('--viz-ar', `${w} / ${h}`);
+}
+document.addEventListener('load', (e) => {
+  const t = e.target;
+  if (t && t.id === 'vizAfter' && t.naturalWidth) setVizFormat(t.naturalWidth, t.naturalHeight);
+}, true);
+
 async function generateWithGemini(imagePrompt, products, geminiKey) {
   const mustHaves = (products || [])
     .filter(p => p.priority === 'must')
@@ -12731,7 +12760,9 @@ Result: a believable photo a real person could take in this home after redecorat
       const c = await cropToAspect(preview, ar);
       if (c) { inData = c.data; inMime = c.mime; }
       const vb = document.getElementById('vizBefore');
-      if (vb) { vb.style.aspectRatio = ar.replace(':', ' / '); vb.style.objectFit = 'cover'; }
+      if (vb) { vb.style.aspectRatio = ''; vb.style.objectFit = ''; }
+      const [aw, ah] = ar.split(':').map(Number);
+      setVizFormat(aw, ah);
     } catch (e) { /* send the original */ }
   }
 
