@@ -26,8 +26,8 @@
   // Sharp on big and high-density screens: the 2752 px versions, else 1600 px
   // Phones: a portrait crop (light and sharp). Big screens: 2752 px. Else 1600 px.
   var phone = (window.innerWidth || 0) <= 720;
-  var big = !phone && (window.innerWidth || 0) * (window.devicePixelRatio || 1) > 1700;
-  function hd(u) { return phone ? u.replace(/\.jpg$/, '-m.jpg') : big ? u.replace(/\.jpg$/, '-2752.jpg') : u; }
+  var big = !phone && (window.innerWidth || 0) * (window.devicePixelRatio || 1) > 2000;
+  function hd(u) { return phone ? u.replace(/\.jpg$/, '-m.jpg') : big ? u.replace(/\.jpg$/, '-2048.jpg') : u; }
   var slides = DATA.map(function (d, i) {
     var s = document.createElement('div');
     s.className = 'hd-slide';
@@ -65,7 +65,7 @@
     clear();
     var d = DATA[i], s = slides[i];
     load(i); load((i + 1) % slides.length);
-    slides.forEach(function (x) { if (x !== s) x.classList.remove('active', 'reveal'); });
+    slides.forEach(function (x) { if (x !== s && x.classList.contains('active')) { x.classList.remove('active'); later(function () { x.classList.remove('reveal'); }, 1300); } });
     s.classList.remove('reveal');
     s.classList.add('active');
     row.classList.remove('show');
@@ -74,7 +74,7 @@
     later(function () {
       typeWish(d.wish, function () {
         var im = s.querySelector('.hd-after');
-        var go = function () { s.classList.add('reveal'); };
+        var go = function () { s.classList.add('anim', 'reveal'); later(function () { s.classList.remove('anim'); }, 2700); };
         if (im.decode) im.decode().then(go, go); else go();
         later(function () { setChip(T('after'), 'is-label is-after'); }, 900);
         later(function () { showProducts(d); }, 1900);
