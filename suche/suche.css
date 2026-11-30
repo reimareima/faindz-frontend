@@ -60,3 +60,10 @@
   .fs-how-grid { grid-template-columns: 1fr; gap: 26px; }
   .mz-controls .mz-link[href="/magazin/"] { display: none; }
 }
+
+/* Quiet hint to the room designer */
+.fs-try { border-top: 1px solid rgba(0,0,0,.08); }
+.fs-try p { margin: 0; padding: 36px 0 44px; text-align: center; font-family: 'Fraunces', Georgia, serif; font-size: 20px; color: #444; }
+.fs-try a { margin-left: 6px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; color: #c2185b; text-decoration: none; white-space: nowrap; }
+.fs-try a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 720px) { .fs-try p { font-size: 18px; padding: 28px 0 36px; } .fs-try a { display: inline-block; margin: 8px 0 0; } }
