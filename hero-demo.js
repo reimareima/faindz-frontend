@@ -50,7 +50,7 @@
   function showProducts(d) {
     row.innerHTML = d.products.slice(0, 3).map(function (p) {
       return '<a class="hd-p" href="' + esc(p.href) + '" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1">' +
-        '<img src="' + esc(p.img) + '" alt="" decoding="async"><span><b>' + esc(p.name) + '</b><em>' + esc(p.price) + ' · ' + esc(p.shop) + '</em></span></a>';
+        '<img src="' + esc(p.img) + '" alt="" decoding="async"><span><b>' + esc(p.name) + '</b><em>' + esc(p.price) + '<i> · ' + esc(p.shop) + '</i></em></span></a>';
     }).join('') + '<span class="hd-ad">' + T('ad') + '</span>';
     row.querySelectorAll('.hd-p').forEach(function (a, i) { later(function () { a.classList.add('in'); }, 160 * i); });
     row.classList.add('show');
