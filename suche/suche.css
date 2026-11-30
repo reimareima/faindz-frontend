@@ -1,11 +1,11 @@
 /* Faindz Suche. Header, footer and fonts from magazin.css, grid from shop.css */
 
-.fs-hero { padding: 40px 0 36px; }
+.fs-hero { padding: 72px 0 64px; text-align: center; }
 .fs-hero h1 { margin: 10px 0 14px; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(46px, 7vw, 88px); line-height: 1; letter-spacing: -0.03em; }
 .fs-hero h1 em { font-style: italic; color: #c2185b; }
-.fs-lead { margin: 0 0 28px; max-width: 560px; font-size: 18px; line-height: 1.6; color: #444; }
+.fs-lead { margin: 0 auto 32px; max-width: 520px; font-size: 18px; line-height: 1.6; color: #444; }
 
-.fs-box { max-width: 820px; }
+.fs-box { max-width: 720px; margin: 0 auto; text-align: left; }
 .fs-drop { display: block; background: #fff; border-radius: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 40px rgba(0,0,0,.08); border: 1px solid rgba(0,0,0,.06); transition: box-shadow .2s ease, border-color .2s ease; }
 .fs-drop:focus-within { border-color: rgba(233,30,99,.35); box-shadow: 0 0 0 4px rgba(233,30,99,.08), 0 12px 40px rgba(0,0,0,.08); }
 .fs-drop.is-over { border-color: #e91e63; background: #fff7fa; }
@@ -20,10 +20,10 @@
 .fs-thumb img { width: 52px; height: 52px; object-fit: cover; border-radius: 12px; display: block; }
 .fs-thumb-x { position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: #1a1a1a; color: #fff; font-size: 15px; line-height: 22px; padding: 0; cursor: pointer; }
 
-.fs-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.fs-chips button { border: 1px solid rgba(0,0,0,.12); background: transparent; border-radius: 999px; padding: 9px 15px; font: 500 14px/1 'Inter', sans-serif; color: #333; cursor: pointer; }
-.fs-chips button:hover { border-color: #e91e63; color: #c2185b; }
-.fs-tip { margin: 14px 0 0; font-size: 13px; color: #8a7f74; }
+.fs-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.fs-chips button { border: 0; background: rgba(0,0,0,.045); border-radius: 999px; padding: 8px 14px; font: 500 13px/1 'Inter', sans-serif; color: #444; cursor: pointer; transition: background .15s ease, color .15s ease; }
+.fs-chips button:hover { background: #fde7f1; color: #c2185b; }
+.fs-tip { margin: 16px 0 0; font-size: 12.5px; color: #a0968c; text-align: center; }
 .fs-tip kbd { font: 600 11px/1 'Inter', sans-serif; border: 1px solid rgba(0,0,0,.15); border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; background: #fff; }
 
 .fs-results { border-top: 1px solid rgba(0,0,0,.1); }
@@ -42,15 +42,17 @@
 .fs-badge { position: absolute; top: 10px; left: 10px; background: #1a1a1a; color: #fff; font: 600 11px/1 'Inter', sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; }
 .fs-badge.top { background: #e91e63; }
 
-.fs-how { padding: 56px 0 64px; border-top: 1px solid rgba(0,0,0,.1); }
+.fs-how { padding: 64px 0 72px; border-top: 1px solid rgba(0,0,0,.08); }
+.fs-how-grid > div { text-align: center; padding: 0 12px; }
 .fs-how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .fs-how .n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fde7f1; color: #c2185b; font: 600 15px/1 'Inter', sans-serif; }
-.fs-how h3 { margin: 14px 0 8px; font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 24px; }
-.fs-how p { margin: 0; font-size: 16px; line-height: 1.6; color: #555; }
+.fs-how h3 { margin: 14px 0 8px; font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 22px; }
+.fs-how p { margin: 0 auto; max-width: 300px; font-size: 15px; line-height: 1.6; color: #666; }
 
 @media (max-width: 720px) {
-  .fs-hero { padding: 24px 0 28px; }
-  .fs-lead { font-size: 16px; margin-bottom: 22px; }
+  .fs-hero { padding: 32px 0 36px; }
+  .fs-lead { font-size: 16px; margin-bottom: 24px; }
+  .fs-chips button:nth-child(n+4) { display: none; }
   .fs-row { flex-wrap: wrap; padding: 8px 8px 8px 14px; }
   .fs-input { flex-basis: calc(100% - 64px); font-size: 16px; }
   .fs-go { flex: 1 1 100%; height: 50px; }
