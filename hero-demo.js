@@ -24,7 +24,9 @@
 
   // Slides: before + after stacked, after revealed by a wipe
   // Sharp on big and high-density screens: the 2752 px versions, else 1600 px
-  var big = (window.innerWidth || 0) * (window.devicePixelRatio || 1) > 1700;
+  // Phones crop the wide photo to portrait, so the height counts too
+  var need = Math.max(window.innerWidth || 0, (window.innerHeight || 0) * 1.79) * (window.devicePixelRatio || 1);
+  var big = need > 1700;
   function hd(u) { return big ? u.replace(/\.jpg$/, '-2752.jpg') : u; }
   var slides = DATA.map(function (d, i) {
     var s = document.createElement('div');
