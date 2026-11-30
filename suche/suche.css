@@ -109,3 +109,6 @@
 html, body { overflow-x: clip; }
 .fs-demo-grid { overscroll-behavior-x: none; -webkit-overflow-scrolling: touch; }
 @media (max-width: 720px) { .fs-demo-grid { scroll-snap-type: x proximity; } }
+
+/* hidden means hidden, even where a layout rule sets display */
+.fs-results[hidden], .fs-results [hidden] { display: none !important; }
