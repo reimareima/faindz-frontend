@@ -68,11 +68,6 @@
   }
 
   // ── Search ────────────────────────────────────────────────────────
-  $('fsChips').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-q]');
-    if (!b) return;
-    input.value = b.dataset.q; photo = null; thumb.hidden = true; run();
-  });
   form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
 
   var STEPS = ['Wir schauen uns an, was du suchst …', 'Wir durchsuchen über 170.000 Stücke unserer Partnershops …', 'Wir vergleichen die Fotos …', 'Gleich geschafft …'];
@@ -86,6 +81,7 @@
     var text = (m ? raw.replace(m[0], '') : raw).trim();
     if (!text && !url && !photo) { input.focus(); return; }
     busy = true; go.disabled = true; visual = !!(photo || url);
+    stopDemo(true);
     results.hidden = false; head.hidden = true; grid.innerHTML = ''; note.hidden = true;
     var step = 0;
     status.innerHTML = '<div class="fs-loading"><span class="fs-spin"></span><span id="fsStep">' + STEPS[0] + '</span></div>';
@@ -150,6 +146,60 @@
     render(list);
   }
   sortBox.addEventListener('click', function (e) { var b = e.target.closest('button[data-sort]'); if (b) setSort(b.dataset.sort); });
+
+  // ── Live example: a query types itself, its real results appear below ──
+  var demoBox = $('fsDemo'), demoGrid = $('fsDemoGrid');
+  var demos = [], di = 0, demoTimer = null, demoOn = true, current = null;
+  function wait(ms) { return new Promise(function (r) { demoTimer = setTimeout(r, ms); }); }
+  function typeText(t) {
+    input.classList.add('is-typing');
+    var i = 0;
+    return new Promise(function (res) {
+      (function step() {
+        if (!demoOn) return res();
+        input.placeholder = t.slice(0, ++i);
+        if (i < t.length) demoTimer = setTimeout(step, 55 + Math.random() * 45); else res();
+      })();
+    });
+  }
+  function showCards(d) {
+    var old = demoGrid.querySelectorAll('.fs-dcard');
+    old.forEach(function (c) { c.classList.add('out'); });
+    return wait(old.length ? 260 : 0).then(function () {
+      if (!demoOn) return;
+      demoGrid.innerHTML = d.items.slice(0, 8).map(function (p) {
+        return '<a class="fs-dcard" href="' + esc(withRef(p.link)) + '" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1">' +
+          '<span class="im"><img src="' + esc(pimg(p.image, 640)) + '" alt="" decoding="async"></span>' +
+          '<b>' + euro(p.price) + (p.oldPrice ? '<s>' + euro(p.oldPrice) + '</s>' : '') + '</b>' +
+          '<span>' + esc(SHOP[p.shop] || p.shop) + ' · Anzeige</span></a>';
+      }).join('');
+      var cards = demoGrid.querySelectorAll('.fs-dcard');
+      cards.forEach(function (c, i) { setTimeout(function () { c.classList.add('in'); }, 70 * i); });
+    });
+  }
+  function loop() {
+    if (!demoOn || !demos.length) return;
+    current = demos[di % demos.length]; di++;
+    typeText(current.q)
+      .then(function () { return wait(350); })
+      .then(function () { return showCards(current); })
+      .then(function () { return wait(4200); })
+      .then(function () { if (demoOn) loop(); });
+  }
+  function stopDemo(hide) {
+    demoOn = false; clearTimeout(demoTimer);
+    input.classList.remove('is-typing');
+    input.placeholder = photo ? input.placeholder : 'Was suchst du?';
+    if (hide) demoBox.hidden = true;
+  }
+  input.addEventListener('focus', function () { if (demoOn) stopDemo(false); });
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  fetch(PROXY + '/search/demo').then(function (r) { return r.json(); }).then(function (d) {
+    demos = (d && d.list) || [];
+    if (!demos.length) { demoBox.hidden = true; return; }
+    if (reduce) { input.placeholder = demos[0].q; showCards(demos[0]); return; }
+    if (demoOn) loop();
+  }).catch(function () { demoBox.hidden = true; });
 
   // ?q=... opens with a search (shareable, and for links from the magazine)
   try {
