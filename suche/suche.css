@@ -3,7 +3,7 @@
 .fs-hero { padding: 72px 0 64px; text-align: center; }
 .fs-hero h1 { margin: 10px 0 14px; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(46px, 7vw, 88px); line-height: 1; letter-spacing: -0.03em; }
 .fs-hero h1 em { font-style: italic; color: #c2185b; }
-.fs-lead { margin: 0 auto 32px; max-width: 520px; font-size: 18px; line-height: 1.6; color: #444; }
+.fs-lead { margin: 0 auto 32px; max-width: 600px; text-wrap: balance; font-size: 18px; line-height: 1.6; color: #444; }
 
 .fs-box { max-width: 720px; margin: 0 auto; text-align: left; }
 .fs-drop { display: block; background: #fff; border-radius: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 40px rgba(0,0,0,.08); border: 1px solid rgba(0,0,0,.06); transition: box-shadow .2s ease, border-color .2s ease; }
