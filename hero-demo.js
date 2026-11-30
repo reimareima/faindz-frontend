@@ -24,15 +24,15 @@
 
   // Slides: before + after stacked, after revealed by a wipe
   // Sharp on big and high-density screens: the 2752 px versions, else 1600 px
-  // Phones crop the wide photo to portrait, so the height counts too
-  var need = Math.max(window.innerWidth || 0, (window.innerHeight || 0) * 1.79) * (window.devicePixelRatio || 1);
-  var big = need > 1700;
-  function hd(u) { return big ? u.replace(/\.jpg$/, '-2752.jpg') : u; }
+  // Phones: a portrait crop (light and sharp). Big screens: 2752 px. Else 1600 px.
+  var phone = (window.innerWidth || 0) <= 720;
+  var big = !phone && (window.innerWidth || 0) * (window.devicePixelRatio || 1) > 1700;
+  function hd(u) { return phone ? u.replace(/\.jpg$/, '-m.jpg') : big ? u.replace(/\.jpg$/, '-2752.jpg') : u; }
   var slides = DATA.map(function (d, i) {
     var s = document.createElement('div');
     s.className = 'hd-slide';
     s.innerHTML = '<img class="hd-before" alt="" decoding="async" ' + (i ? 'data-src' : 'src') + '="' + esc(hd(d.before)) + '">' +
-      '<img class="hd-after" alt="" decoding="async" ' + (i ? 'data-src' : 'src') + '="' + esc(hd(d.after)) + '"><span class="hd-line"></span>';
+      '<span class="hd-mask"><img class="hd-after" alt="" decoding="async" ' + (i ? 'data-src' : 'src') + '="' + esc(hd(d.after)) + '"></span><span class="hd-line"></span>';
     bg.insertBefore(s, bg.querySelector('.hero-bg-overlay'));
     return s;
   });
@@ -73,7 +73,9 @@
     if (reduce) { s.classList.add('reveal'); setChip(T('after'), 'is-label'); showProducts(d); return; }
     later(function () {
       typeWish(d.wish, function () {
-        s.classList.add('reveal');
+        var im = s.querySelector('.hd-after');
+        var go = function () { s.classList.add('reveal'); };
+        if (im.decode) im.decode().then(go, go); else go();
         later(function () { setChip(T('after'), 'is-label is-after'); }, 900);
         later(function () { showProducts(d); }, 1900);
         later(function () { row.classList.remove('show'); }, 9200);
