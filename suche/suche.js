@@ -111,7 +111,7 @@
     }
     if (d.notHome) return showMsg('Das sieht nicht nach etwas für dein Zuhause aus. Versuch es mit einem Möbelstück, einer Leuchte, einem Teppich oder Deko.');
     var src = '';
-    if (d.source && (d.source.title || d.source.image)) {
+    if (false && d.source && (d.source.title || d.source.image)) {
       src = '<div class="fs-source">' + (d.source.image ? '<img src="' + esc(pimg(d.source.image, 256)) + '" alt="" onerror="this.remove()">' : '') +
         '<span>Gesucht nach: <strong>' + esc(d.source.title || 'Produkt') + '</strong>' + (d.source.host ? ' · ' + esc(d.source.host) : '') + '</span></div>';
     }
