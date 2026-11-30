@@ -33,6 +33,7 @@
 .fs-dcard b { font: 600 15px/1.2 'Inter', sans-serif; margin-top: 6px; }
 .fs-dcard b s { font-weight: 400; color: #999; font-size: 12px; margin-left: 5px; }
 .fs-dcard span { font-size: 12px; color: #8a7f74; }
+.fs-demo-grid .fs-dcard:nth-child(n+6) { display: none; }
 
 /* ── Results ── */
 .fs-results { border-top: 1px solid rgba(0,0,0,.08); }
