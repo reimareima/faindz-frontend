@@ -3738,23 +3738,32 @@
   }
   .shop-more:hover { border-color: var(--text); background: var(--bg-hover); }
   .shop-alt {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 4px;
-    margin-top: 10px;
-    font-family: 'Inter', sans-serif;
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--text-muted);
+    gap: 10px;
+    width: 100%;
+    height: 46px;
+    margin-top: 8px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text);
     text-decoration: none;
-    transition: color 0.2s;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: border-color 0.2s, background 0.2s, transform 0.3s var(--ease-spring);
   }
-  .shop-alt b { font-weight: 600; color: var(--text); }
-  .shop-alt svg { width: 11px; height: 11px; opacity: 0.6; }
-  .shop-alt:hover { color: var(--text); }
-  .shop-alt:hover b { text-decoration: underline; text-underline-offset: 3px; }
-  .shop-alt:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
-  .shop-actions--lib .shop-alt { margin-top: 8px; font-size: 12px; }
+  .shop-alt .shop-alt-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .shop-alt svg { flex: none; width: 13px; height: 13px; opacity: 0.55; }
+  .shop-alt:hover { border-color: var(--text); background: var(--bg-hover); }
+  .shop-alt:active { transform: scale(0.98); }
+  .shop-alt:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .shop-actions--lib .shop-alt { height: 40px; font-size: 12.5px; }
   .shop-more:active { transform: scale(0.94); }
   .shop-more svg { transition: transform 0.35s var(--ease-spring); }
   .shop-actions.is-open .shop-more { border-color: var(--text); background: var(--bg-hover); }
@@ -3851,7 +3860,7 @@
   @media (max-width: 720px) {
     .shop-actions { margin-top: 10px; }
     .shop-split { gap: 5px; }
-    .shop-alt { margin-top: 8px; font-size: 12px; }
+    .shop-alt { height: 38px; margin-top: 6px; padding: 0 12px; border-radius: 10px; font-size: 12.5px; }
     .shop-main {
       height: 38px;
       gap: 6px;
@@ -6910,7 +6919,6 @@ const I18N = {
     'shop.styleLink': 'More {style} pieces in our partner shop',
     'shop.priceNote': 'incl. VAT, plus shipping',
     'shop.alsoAt': 'Also available at',
-    'shop.amzAlt': 'Also on <b>Amazon</b>',
     'shop.more': 'More shops',
     'shop.partner': 'Partner',
     'shop.partnerHint': 'Partner link (ad): if you buy here, Faindz may earn a commission. The price stays the same for you.',
@@ -7174,7 +7182,6 @@ const I18N = {
     'shop.styleLink': 'Mehr im Stil {style} ansehen',
     'shop.priceNote': 'inkl. MwSt., zzgl. Versand',
     'shop.alsoAt': 'Auch erhältlich bei',
-    'shop.amzAlt': 'Auch bei <b>Amazon</b> ansehen',
     'shop.more': 'Weitere Shops',
     'shop.partner': 'Partner',
     'shop.partnerHint': 'Partner-Link (Werbung): Kaufst du hier ein, erhält Faindz ggf. eine Provision. Für dich bleibt der Preis gleich.',
@@ -9027,7 +9034,7 @@ function buildShopActions(p, opts = {}) {
   const more = amzAlt ? more0.filter(k => k !== 'amazon') : more0;
   const alt = amzAlt ? `
     <a class="shop-alt" ${linkAttrs('amazon')} title="${escapeHtml(t('shop.viewAt', { market: 'Amazon' }))}">
-${t('shop.amzAlt')}${SHOP_ICON_OUT}</a>` : '';
+<span class="shop-dot" style="--brand:${SHOPS.amazon.color}"></span><span class="shop-alt-label">${escapeHtml(t('shop.viewAt', { market: 'Amazon' }))}</span>${SHOP_ICON_OUT}</a>` : '';
 
   // Split "Bei {market} ansehen" around the shop name so the
   // prefix/suffix can be hidden on narrow cards.
