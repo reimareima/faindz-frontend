@@ -3737,6 +3737,28 @@
     transition: border-color 0.2s, background 0.2s, transform 0.3s var(--ease-spring);
   }
   .shop-more:hover { border-color: var(--text); background: var(--bg-hover); }
+  .shop-alt {
+    flex: none;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: border-color 0.2s, background 0.2s, transform 0.3s var(--ease-spring);
+  }
+  .shop-alt:hover { border-color: var(--text); background: var(--bg-hover); }
+  .shop-alt:active { transform: scale(0.96); }
+  .shop-alt:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .shop-actions--lib .shop-alt { height: 40px; font-size: 12.5px; }
   .shop-more:active { transform: scale(0.94); }
   .shop-more svg { transition: transform 0.35s var(--ease-spring); }
   .shop-actions.is-open .shop-more { border-color: var(--text); background: var(--bg-hover); }
@@ -3833,6 +3855,7 @@
   @media (max-width: 720px) {
     .shop-actions { margin-top: 10px; }
     .shop-split { gap: 5px; }
+    .shop-alt { height: 38px; padding: 0 10px; border-radius: 10px; font-size: 12px; }
     .shop-main {
       height: 38px;
       gap: 6px;
@@ -8996,10 +9019,18 @@ function buildShopActions(p, opts = {}) {
   const shops = getShopsForProduct(p);
   if (!shops.length) return '';
   const variant = opts.variant || 'card';
-  const [best, ...more] = shops;
-  const b = SHOPS[best];
   const hrefFor = key => productShopUrl(key, p);
   const linkAttrs = key => `href="${escapeHtml(hrefFor(key))}" target="_blank" rel="sponsored noopener noreferrer" data-shop="${key}"`;
+  const [best, ...more0] = shops;
+  const b = SHOPS[best];
+  // Amazon sits as its own small button next to the main shop on cards
+  // (people buy small things there spontaneously), not hidden in "+n".
+  const amzAlt = variant !== 'detail' && best !== 'amazon' && isShopUsable('amazon');
+  const more = amzAlt ? more0.filter(k => k !== 'amazon') : more0;
+  const alt = amzAlt ? `
+    <a class="shop-alt" ${linkAttrs('amazon')} title="${escapeHtml(t('shop.viewAt', { market: 'Amazon' }))}">
+      <span class="shop-alt-name">Amazon</span>
+    </a>` : '';
 
   // Split "Bei {market} ansehen" around the shop name so the
   // prefix/suffix can be hidden on narrow cards.
@@ -9014,7 +9045,7 @@ function buildShopActions(p, opts = {}) {
     </a>`;
 
   if (!more.length) {
-    return `<div class="shop-actions shop-actions--${variant} is-single"><span class="shop-ad">${escapeHtml(t('shop.ad'))}</span><div class="shop-split">${main}</div></div>`;
+    return `<div class="shop-actions shop-actions--${variant} is-single"><span class="shop-ad">${escapeHtml(t('shop.ad'))}</span><div class="shop-split">${main}${alt}</div></div>`;
   }
 
   const panelId = `shopPanel${++shopPanelSeq}`;
@@ -9036,7 +9067,7 @@ function buildShopActions(p, opts = {}) {
         ${rows}
       </div>
       <span class="shop-ad">${escapeHtml(t('shop.ad'))}</span>
-      <div class="shop-split">${main}${toggle}</div>
+      <div class="shop-split">${main}${alt}${toggle}</div>
     </div>`;
 }
 
