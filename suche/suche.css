@@ -96,3 +96,9 @@
 @media (prefers-reduced-motion: reduce) {
   .fs-dcard { transition: none; transform: none; }
 }
+
+/* The three ways in, quietly under the bar */
+.fs-ways { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; font: 500 13px/1 'Inter', sans-serif; color: #8a7f74; }
+.fs-ways span { display: inline-flex; align-items: center; gap: 7px; }
+.fs-ways svg { color: #c2185b; }
+@media (max-width: 720px) { .fs-ways { gap: 6px 14px; font-size: 12px; margin-top: 12px; } .fs-ways svg { width: 13px; height: 13px; } }

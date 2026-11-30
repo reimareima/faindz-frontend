@@ -190,7 +190,7 @@
   function stopDemo(hide) {
     demoOn = false; clearTimeout(demoTimer);
     input.classList.remove('is-typing');
-    input.placeholder = photo ? input.placeholder : 'Was suchst du?';
+    input.placeholder = photo ? input.placeholder : 'Beschreibung oder Link einfügen';
     if (hide) demoBox.hidden = true;
   }
   input.addEventListener('focus', function () { if (demoOn) stopDemo(false); });
