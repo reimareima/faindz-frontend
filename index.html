@@ -5156,7 +5156,7 @@ html, body { overflow-x: clip; }
 .hd-mask .hd-after{opacity:0;transition:opacity 1.6s ease}
 .hd-slide.reveal .hd-mask .hd-after{opacity:1}
 .hd-line{display:none}
-.hd-tray{display:none}
+.hd-tray{display:none;contain:layout}
 body[data-state="empty"] .landing-stage > .hd-tray,body:not([data-state]) .landing-stage > .hd-tray{display:flex;order:1;position:relative;z-index:3;flex-direction:column;align-items:center;gap:12px;width:min(920px,100%);margin-top:-6px;pointer-events:none}
 body[data-state="empty"] .landing-stage > .partner-strip{order:2}
 @media (min-width:1200px){
@@ -13673,6 +13673,6 @@ setLang(currentLang);
 </script>
 
 <script src="/examples/demo/demo-data.js?v=1"></script>
-<script src="/hero-demo.js?v=8" defer></script>
+<script src="/hero-demo.js?v=9" defer></script>
 </body>
 </html>

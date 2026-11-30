@@ -48,9 +48,6 @@
   }
   function typeWish(text, done) {
     chip.className = 'hd-chip is-wish';
-    // reserve the final width once, so typing never moves anything
-    chipText.textContent = '\u201E' + text + '\u201C';
-    chip.style.width = Math.ceil(chip.getBoundingClientRect().width) + 'px';
     var i = 0;
     (function step() {
       chipText.textContent = '„' + text.slice(0, ++i) + (i < text.length ? '' : '“');
