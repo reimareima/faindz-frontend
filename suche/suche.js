@@ -158,14 +158,15 @@
       (function step() {
         if (!demoOn) return res();
         input.placeholder = t.slice(0, ++i);
-        if (i < t.length) demoTimer = setTimeout(step, 55 + Math.random() * 45); else res();
+        if (i < t.length) demoTimer = setTimeout(step, 80 + Math.random() * 60); else res();
       })();
     });
   }
   function showCards(d) {
     var old = demoGrid.querySelectorAll('.fs-dcard');
     old.forEach(function (c) { c.classList.add('out'); });
-    return wait(old.length ? 260 : 0).then(function () {
+    return wait(old.length ? 550 : 0).then(function () {
+      demoGrid.scrollLeft = 0;
       if (!demoOn) return;
       demoGrid.innerHTML = d.items.slice(0, 8).map(function (p) {
         return '<a class="fs-dcard" href="' + esc(withRef(p.link)) + '" target="_blank" rel="sponsored noopener noreferrer" tabindex="-1">' +
@@ -174,16 +175,16 @@
           '<span>' + esc(SHOP[p.shop] || p.shop) + ' · Anzeige</span></a>';
       }).join('');
       var cards = demoGrid.querySelectorAll('.fs-dcard');
-      cards.forEach(function (c, i) { setTimeout(function () { c.classList.add('in'); }, 70 * i); });
+      cards.forEach(function (c, i) { setTimeout(function () { c.classList.add('in'); }, 220 * i); });
     });
   }
   function loop() {
     if (!demoOn || !demos.length) return;
     current = demos[di % demos.length]; di++;
     typeText(current.q)
-      .then(function () { return wait(350); })
+      .then(function () { return wait(600); })
       .then(function () { return showCards(current); })
-      .then(function () { return wait(4200); })
+      .then(function () { return wait(7000); })
       .then(function () { if (demoOn) loop(); });
   }
   function stopDemo(hide) {
