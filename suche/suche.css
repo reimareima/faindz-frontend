@@ -104,3 +104,8 @@
 @media (max-width: 720px) { .fs-ways { gap: 6px 14px; font-size: 12px; margin-top: 12px; } .fs-ways svg { width: 13px; height: 13px; } }
 .fs-ways i { font-style: normal; }
 @media (max-width: 720px) { .fs-ways i { display: none; } .fs-ways { gap: 6px 20px; } }
+
+/* Phones: the swipe row stops at its ends (no rubber band), the page never moves sideways */
+html, body { overflow-x: clip; }
+.fs-demo-grid { overscroll-behavior-x: none; -webkit-overflow-scrolling: touch; }
+@media (max-width: 720px) { .fs-demo-grid { scroll-snap-type: x proximity; } }

@@ -194,6 +194,10 @@
     if (hide) demoBox.hidden = true;
   }
   input.addEventListener('focus', function () { if (demoOn) stopDemo(false); });
+  // Someone swipes through the examples: hold still, no new cards and no jump back to the start
+  ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) {
+    demoGrid.addEventListener(ev, function () { if (demoOn) stopDemo(false); }, { passive: true });
+  });
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   fetch(PROXY + '/search/demo').then(function (r) { return r.json(); }).then(function (d) {
     demos = (d && d.list) || [];
