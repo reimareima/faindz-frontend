@@ -3,7 +3,7 @@ window.FZ_DEMO = [
  {
   "before": "/examples/demo/modern-vorher.jpg",
   "after": "/examples/demo/modern-nachher.jpg",
-  "wish": "skandinavisch, grünes Samtsofa",
+  "wish": "grünes Samtsofa, gemütlich",
   "products": [
    {
     "name": "Samtsofa grün",
@@ -31,7 +31,7 @@ window.FZ_DEMO = [
  {
   "before": "/examples/demo/arch-vorher.jpg",
   "after": "/examples/demo/arch-nachher.jpg",
-  "wish": "mediterran, warm, viel Grün",
+  "wish": "mediterran, mit Olivenbaum",
   "products": [
    {
     "name": "Leinensofa Sand",
@@ -59,7 +59,7 @@ window.FZ_DEMO = [
  {
   "before": "/examples/demo/dated-vorher.jpg",
   "after": "/examples/demo/dated-nachher.jpg",
-  "wish": "modern und gemütlich, die Couch darf weg",
+  "wish": "hell, die Couch muss weg",
   "products": [
    {
     "name": "Wollteppich",
@@ -87,7 +87,7 @@ window.FZ_DEMO = [
  {
   "before": "/examples/demo/slats-vorher.jpg",
   "after": "/examples/demo/slats-nachher.jpg",
-  "wish": "Japandi, ruhig und natürlich",
+  "wish": "Japandi, ruhig & natürlich",
   "products": [
    {
     "name": "Leinensofa",
