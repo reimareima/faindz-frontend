@@ -3652,7 +3652,7 @@
     justify-content: space-between;
     gap: 10px;
     min-height: 46px;
-    padding: 0 2px;
+    padding: 0;
     border-bottom: 1px solid var(--border);
     color: var(--text);
     text-decoration: none;
@@ -6744,6 +6744,8 @@ const I18N = {
     'shop.view': 'View',
     'shop.others': 'more',
     'shop.shops': 'shops',
+    'shop.other1': 'more',
+    'shop.shop1': 'shop',
     'shop.less': 'Show less',
     'shop.partner': 'Partner',
     'shop.partnerHint': 'Partner link (ad): if you buy here, Faindz may earn a commission. The price stays the same for you.',
@@ -7011,6 +7013,8 @@ const I18N = {
     'shop.view': 'Ansehen',
     'shop.others': 'weitere',
     'shop.shops': 'Shops',
+    'shop.other1': 'weiterer',
+    'shop.shop1': 'Shop',
     'shop.less': 'Weniger anzeigen',
     'shop.partner': 'Partner',
     'shop.partnerHint': 'Partner-Link (Werbung): Kaufst du hier ein, erhält Faindz ggf. eine Provision. Für dich bleibt der Preis gleich.',
@@ -8877,7 +8881,7 @@ function buildShopActions(p, opts = {}) {
     <div class="shop-actions shop-actions--${variant}">
       ${ad}
       <div class="shop-list">${visible}<div class="shop-li-more" id="${panelId}"><div>${hidden}</div></div></div>
-      <button class="shop-more" type="button" aria-expanded="false" aria-controls="${panelId}"><span class="shop-more-n">+ ${rest.length} ${escapeHtml(t('shop.others'))}<span class="shop-more-full"> ${escapeHtml(t('shop.shops'))}</span></span><span class="shop-more-less">${escapeHtml(t('shop.less'))}</span>${SHOP_ICON_CHEVRON}</button>
+      <button class="shop-more" type="button" aria-expanded="false" aria-controls="${panelId}"><span class="shop-more-n">+ ${rest.length} ${escapeHtml(t(rest.length === 1 ? 'shop.other1' : 'shop.others'))}<span class="shop-more-full"> ${escapeHtml(t(rest.length === 1 ? 'shop.shop1' : 'shop.shops'))}</span></span><span class="shop-more-less">${escapeHtml(t('shop.less'))}</span>${SHOP_ICON_CHEVRON}</button>
     </div>`;
 }
 
