@@ -5201,6 +5201,9 @@ body[data-state="empty"] .landing-stage > .partner-strip{order:2}
   .hd-ad{top:auto;bottom:-15px;right:2px}
 }
 body[data-mode="shop"] .landing-stage > .hd-tray{display:none!important}
+/* Shop mode: only the designed rooms, no empty or dated before pictures */
+body[data-mode="shop"] .hd-mask,body[data-mode="shop"] .hd-mask .hd-after{transform:none!important;transition:none!important}
+body[data-mode="shop"] .hd-line{display:none}
 /* Phones: the demo explains it, so the hero loses the long subtitle and the tips link; partner shops stay on screen */
 @media (max-width:720px){
   body[data-state="empty"][data-mode="reimagine"] .landing-stage .hero-subtitle,
@@ -5307,7 +5310,7 @@ body[data-mode="shop"] .landing-stage > .hd-tray{display:none!important}
       </h1>
       <p class="hero-subtitle">
         <span class="sub-text-reimagine" data-i18n="hero.reimagine.subtitle">Upload a photograph. Faindz analyzes the space, curates a vision, and brings it to life with shoppable pieces.</span>
-        <span class="sub-text-shop" data-i18n="hero.shop.subtitle">Saw a look you love? Drop the inspiration photo. Faindz identifies every piece and finds it on your favorite marketplaces.</span>
+        <span class="sub-text-shop" data-i18n="hero.shop.subtitle">Saw a look you love? Upload the photo and Faindz finds matching pieces at our partner shops.</span>
       </p>
     </section>
 
@@ -6757,7 +6760,7 @@ const I18N = {
     'hero.shop.title.line1': 'Shop',
     'hero.shop.title.line2': 'the look.',
     'hero.reimagine.subtitle': 'Upload a photograph. Faindz analyzes the space, curates a vision, and brings it to life with shoppable pieces.',
-    'hero.shop.subtitle': 'Saw a look you love? Drop the inspiration photo. Faindz identifies every piece and finds it on your favorite marketplaces.',
+    'hero.shop.subtitle': 'Saw a look you love? Upload the photo and Faindz finds matching pieces at our partner shops.',
     // Mode switch
     'mode.reimagine': 'Reimagine my room',
     'mode.shop': 'Shop a look',
@@ -7020,7 +7023,7 @@ const I18N = {
     'hero.shop.title.line1': 'Shop',
     'hero.shop.title.line2': 'den Look.',
     'hero.reimagine.subtitle': 'Foto hochladen. Faindz erkennt den Stil und schlägt Möbel vor, die direkt zu kaufen sind.',
-    'hero.shop.subtitle': 'Einen Look gesehen, der dir gefällt? Foto hochladen und Faindz findet jedes Teil bei deinen Marktplätzen.',
+    'hero.shop.subtitle': 'Einen Look gesehen, der dir gefällt? Foto hochladen und Faindz findet die passenden Stücke bei unseren Partnershops.',
     // Mode switch
     'mode.reimagine': 'Raum neu gestalten',
     'mode.shop': 'Look shoppen',
