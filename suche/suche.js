@@ -121,7 +121,7 @@
       status.innerHTML = src + sum + '<p class="fs-msg">Dazu haben unsere Partnershops gerade nichts Passendes. Versuch es mit einer anderen Beschreibung' + (usedLink ? ' oder einem Screenshot' : ' oder einem Foto') + '.</p>';
       return;
     }
-    status.innerHTML = src + sum + (d.weak ? '<p class="fs-msg">Nichts ganz Ähnliches gefunden. Diese Stücke kommen am nächsten:</p>' : '');
+    status.innerHTML = src + sum + (d.weak ? '<p class="fs-msg">Nichts ganz Ähnliches gefunden. Diese Stücke kommen am nächsten:</p>' : '') + (d.note ? '<p class="fs-msg">' + esc(d.note) + '</p>' : '');
     var name = (d.query && d.query.title) || 'deine Suche';
     title.innerHTML = esc(name) + ' <small>' + last.length + ' Treffer</small>';
     head.hidden = false; note.hidden = false;
@@ -136,7 +136,7 @@
         (p.image2 ? ' data-alt="' + esc(pimg(p.image2)) + '" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=\'\'}"' : '') + '></span>' +
         '<span class="t">' + esc(p.title) + '</span>' +
         '<span class="m">' + (p.price ? '<b>' + euro(p.price) + '*</b>' : '') + (p.oldPrice ? '<s>' + euro(p.oldPrice) + '</s>' : '') + '</span>' +
-        '<span class="fs-shop">' + esc(SHOP[p.shop] || p.shop) + ' · Anzeige</span></a>';
+        '<span class="fs-shop">' + esc(SHOP[p.shop] || p.shop) + ' · Anzeige' + (p.over ? ' · über Budget' : '') + '</span></a>';
     }).join('');
   }
   function setSort(kind) {
