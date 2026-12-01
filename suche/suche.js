@@ -19,6 +19,13 @@
     if (!u || !/^https?:\/\//i.test(u)) return u;
     return '/_vercel/image?url=' + encodeURIComponent(u) + '&w=' + (w || 640) + '&q=75';
   }
+  // Count shop clicks (Vercel Analytics: event "shop_click"), so we see what people open
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
+    if (!a) return;
+    var shop = (a.querySelector('.fs-shop') || {}).textContent || '';
+    try { window.va('event', { name: 'shop_click', data: { shop: shop.split(' · ')[0] || 'unbekannt', where: grid.contains(a) ? 'suche' : 'demo' } }); } catch (err) {}
+  }, true);
   function withRef(l) { return l + (l.indexOf('?') >= 0 ? '&' : '?') + 'clickref=suche'; }
 
   // ── Photo in: picker, drag & drop, paste ──────────────────────────
