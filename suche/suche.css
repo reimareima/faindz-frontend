@@ -112,3 +112,9 @@ html, body { overflow-x: clip; }
 
 /* hidden means hidden, even where a layout rule sets display */
 .fs-results[hidden], .fs-results [hidden] { display: none !important; }
+
+/* Budget hint: quiet, one line; a thin divider before pieces above the budget */
+.fs-hint { margin: 0; padding: 0 0 4px; font-size: 14px; line-height: 1.5; color: #8a7f74; }
+.fs-split { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin: 6px 0 -4px; font: 500 12px/1 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8a7f74; }
+.fs-split::after { content: ""; flex: 1; height: 1px; background: rgba(0,0,0,.1); }
+.fs-demo[hidden] { display: none !important; }

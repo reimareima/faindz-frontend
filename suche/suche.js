@@ -128,29 +128,36 @@
       status.innerHTML = src + sum + '<p class="fs-msg">Dazu haben unsere Partnershops gerade nichts Passendes. Versuch es mit einer anderen Beschreibung' + (usedLink ? ' oder einem Screenshot' : ' oder einem Foto') + '.</p>';
       return;
     }
-    status.innerHTML = src + sum + (d.weak ? '<p class="fs-msg">Nichts ganz Ähnliches gefunden. Diese Stücke kommen am nächsten:</p>' : '') + (d.note ? '<p class="fs-msg">' + esc(d.note) + '</p>' : '');
+    status.innerHTML = src + sum + (d.weak ? '<p class="fs-msg">Nichts ganz Ähnliches gefunden. Diese Stücke kommen am nächsten:</p>' : '') + (d.note ? '<p class="fs-hint">' + esc(d.note) + '</p>' : '');
     var name = (d.query && d.query.title) || 'deine Suche';
     title.innerHTML = esc(name) + ' <small>' + last.length + ' Treffer</small>';
     head.hidden = false; note.hidden = false;
     setSort('best');
   }
 
-  function render(list) {
+  function render(list, best) {
+    var split = best ? list.findIndex(function (p) { return p.over; }) : -1;
     grid.innerHTML = list.map(function (p, i) {
+      var div = i === split ? '<div class="fs-split">' + (i ? 'Knapp über deinem Budget' : 'Etwas über deinem Budget') + '</div>' : '';
+      return div + card(p, i);
+    }).join('');
+  }
+  function card(p, i) {
+    return [p].map(function (p) {
       var badge = !visual ? '' : p.score >= 9 ? '<span class="fs-badge top">Fast gleich</span>' : p.score >= 8 ? '<span class="fs-badge">Sehr ähnlich</span>' : '';
       return '<a class="ps-item" href="' + esc(withRef(p.link)) + '" target="_blank" rel="sponsored noopener noreferrer">' +
         '<span class="img">' + badge + '<img src="' + esc(pimg(p.image)) + '" alt="' + esc(p.title) + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async"' +
         (p.image2 ? ' data-alt="' + esc(pimg(p.image2)) + '" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=\'\'}"' : '') + '></span>' +
         '<span class="t">' + esc(p.title) + '</span>' +
         '<span class="m">' + (p.price ? '<b>' + euro(p.price) + '*</b>' : '') + (p.oldPrice ? '<s>' + euro(p.oldPrice) + '</s>' : '') + '</span>' +
-        '<span class="fs-shop">' + esc(SHOP[p.shop] || p.shop) + ' · Anzeige' + (p.over ? ' · über Budget' : '') + '</span></a>';
-    }).join('');
+        '<span class="fs-shop">' + esc(SHOP[p.shop] || p.shop) + ' · Anzeige</span></a>';
+    })[0];
   }
   function setSort(kind) {
     sortBox.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.sort === kind)); });
     var list = last.slice();
     if (kind === 'price') list.sort(function (a, b) { return (a.price || 9e9) - (b.price || 9e9); });
-    render(list);
+    render(list, kind !== 'price');
   }
   sortBox.addEventListener('click', function (e) { var b = e.target.closest('button[data-sort]'); if (b) setSort(b.dataset.sort); });
 
@@ -212,7 +219,9 @@
     fetch(PROXY + '/search/demo', { cache: tries ? 'no-store' : 'default' }).then(function (r) { return r.json(); }).then(function (d) {
       var list = (d && d.list) || [];
       if (!list.length) return retry();
-      demos = list; demoBox.hidden = false;
+      demos = list;
+      if (!demoOn) return;            // a search already started: the examples stay away
+      demoBox.hidden = false;
       if (reduce) { input.placeholder = demos[0].q; showCards(demos[0]); return; }
       if (demoOn) loop();
     }).catch(retry);
