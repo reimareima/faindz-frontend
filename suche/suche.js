@@ -24,7 +24,12 @@
     var a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
     if (!a) return;
     var shop = (a.querySelector('.fs-shop') || a.lastElementChild || {}).textContent || '';
-    try { window.va('event', { name: 'shop_click', data: { shop: shop.split(' · ')[0] || 'unbekannt', where: grid.contains(a) ? 'suche' : 'demo' } }); } catch (err) {}
+    var where = grid.contains(a) ? 'suche' : 'demo';
+    var t = (a.querySelector('.t') || a.querySelector('img') || {});
+    try {
+      fetch(PROXY + '/click', { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ shop: shop.split(' · ')[0] || 'unbekannt', where: where, q: where === 'suche' ? input.value : '', title: t.textContent || t.alt || '' }) });
+    } catch (err) {}
   }, true);
   function withRef(l) { return l + (l.indexOf('?') >= 0 ? '&' : '?') + 'clickref=suche'; }
 
