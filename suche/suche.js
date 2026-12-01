@@ -23,7 +23,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
     if (!a) return;
-    var shop = (a.querySelector('.fs-shop') || {}).textContent || '';
+    var shop = (a.querySelector('.fs-shop') || a.lastElementChild || {}).textContent || '';
     try { window.va('event', { name: 'shop_click', data: { shop: shop.split(' · ')[0] || 'unbekannt', where: grid.contains(a) ? 'suche' : 'demo' } }); } catch (err) {}
   }, true);
   function withRef(l) { return l + (l.indexOf('?') >= 0 ? '&' : '?') + 'clickref=suche'; }
