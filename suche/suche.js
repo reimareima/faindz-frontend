@@ -80,7 +80,12 @@
   }
 
   // ── Search ────────────────────────────────────────────────────────
-  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    // Empty field while an example is shown: the arrow opens that example as a real search
+    if (!input.value.trim() && !photo && current && demos.length) input.value = current.q;
+    run();
+  });
 
   var STEPS = ['Wir schauen uns an, was du suchst …', 'Wir durchsuchen über 170.000 Stücke unserer Partnershops …', 'Wir vergleichen die Fotos …', 'Gleich geschafft …'];
   function showMsg(html) { results.hidden = false; status.innerHTML = '<p class="fs-msg">' + html + '</p>'; }
@@ -167,8 +172,15 @@
   sortBox.addEventListener('click', function (e) { var b = e.target.closest('button[data-sort]'); if (b) setSort(b.dataset.sort); });
 
   // ── Live example: a query types itself, its real results appear below ──
-  var demoBox = $('fsDemo'), demoGrid = $('fsDemoGrid');
-  var demos = [], di = 0, demoTimer = null, demoOn = true, current = null;
+  var demoBox = $('fsDemo'), demoGrid = $('fsDemoGrid'), demoAll = $('fsDemoAll');
+  demoAll.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (!shown) return;
+    input.value = shown.q;
+    run();
+    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  var demos = [], di = 0, demoTimer = null, demoOn = true, current = null, shown = null;
   function wait(ms) { return new Promise(function (r) { demoTimer = setTimeout(r, ms); }); }
   function typeText(t) {
     input.classList.add('is-typing');
@@ -193,6 +205,7 @@
           '<b>' + euro(p.price) + (p.oldPrice ? '<s>' + euro(p.oldPrice) + '</s>' : '') + '</b>' +
           '<span>' + esc(SHOP[p.shop] || p.shop) + ' · Anzeige</span></a>';
       }).join('');
+      shown = d; demoAll.hidden = false;
       var cards = demoGrid.querySelectorAll('.fs-dcard');
       cards.forEach(function (c, i) { setTimeout(function () { c.classList.add('in'); }, 220 * i); });
     });

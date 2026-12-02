@@ -34,6 +34,9 @@
 .fs-dcard b s { font-weight: 400; color: #999; font-size: 12px; margin-left: 5px; }
 .fs-dcard span { font-size: 12px; color: #8a7f74; }
 .fs-demo-grid .fs-dcard:nth-child(n+6) { display: none; }
+.fs-demo-all { display: inline-block; margin-top: 22px; font: 500 14px/1 'Inter', sans-serif; color: #1a1a1a; text-decoration: none; border-bottom: 1px solid rgba(0,0,0,.25); padding-bottom: 3px; transition: border-color .2s ease; }
+.fs-demo-all:hover { border-color: #1a1a1a; }
+.fs-demo-all[hidden] { display: none; }
 
 /* ── Results ── */
 .fs-results { border-top: 1px solid rgba(0,0,0,.08); }
