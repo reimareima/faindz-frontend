@@ -2,7 +2,7 @@
 (() => {
 const PROXY = 'https://reima-proxy-production.up.railway.app';
 const IMG_MODEL = 'gemini-nano-banana-2.1';
-const SEE_MODEL = 'gemini-2.5-flash';
+const SEE_MODEL = 'gemini-3.5-flash';
 const SHOPS = { otto: 'OTTO', hoeffner: 'Höffner', teppichde: 'teppich.de', rugvista: 'Rugvista', casamoro: 'Casa Moro' };
 const STYLES = [
   ['Skandi', 'st-skandi', 'skandinavisch: helles Holz, Weiß und warmes Grau, klare Formen, Leinen und Wolle, viel Licht'],
@@ -137,7 +137,7 @@ Return JSON {"items":[...]}.`;
     { text: prompt },
     { inline_data: { mime_type: afterUrl.slice(5, afterUrl.indexOf(';')), data: afterUrl.split(',')[1] } },
     { inline_data: { mime_type: photo.mime, data: photo.data } },
-  ], { responseMimeType: 'application/json', temperature: 0, thinkingConfig: { thinkingBudget: 0 } });
+  ], { responseMimeType: 'application/json', temperature: 0, thinkingConfig: { thinkingLevel: 'minimal' } });
   const txt = (j?.candidates?.[0]?.content?.parts || []).filter(p => p.text && !p.thought).map(p => p.text).join('');
   const out = JSON.parse(txt);
   return (out.items || []).filter(i => i && i.query && Array.isArray(i.box) && i.box.length === 4).slice(0, 5);
