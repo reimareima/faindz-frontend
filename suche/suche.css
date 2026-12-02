@@ -121,3 +121,8 @@ html, body { overflow-x: clip; }
 .fs-split { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin: 6px 0 -4px; font: 500 12px/1 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8a7f74; }
 .fs-split::after { content: ""; flex: 1; height: 1px; background: rgba(0,0,0,.1); }
 .fs-demo[hidden] { display: none !important; }
+
+.fs-more{display:flex;align-items:center;justify-content:center;gap:10px;margin:28px auto 8px;padding:14px 28px;border:1px solid #1f1c18;background:transparent;color:#1f1c18;font:inherit;font-size:15px;font-weight:500;border-radius:2px;cursor:pointer}
+.fs-more:hover{background:#1f1c18;color:#f7f4ee}
+.fs-more[hidden]{display:none}
+.fs-more:disabled{opacity:.7;cursor:default}
