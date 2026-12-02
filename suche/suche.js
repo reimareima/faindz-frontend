@@ -22,7 +22,7 @@
   // Count shop clicks (Vercel Analytics: event "shop_click"), so we see what people open
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
-    if (!a) return;
+    if (!a || e.target.closest('.fs-like')) return;
     var shop = (a.querySelector('.fs-shop') || a.lastElementChild || {}).textContent || '';
     var where = grid.contains(a) ? 'suche' : 'demo';
     var t = (a.querySelector('.t') || a.querySelector('img') || {});
@@ -90,14 +90,17 @@
   var STEPS = ['Wir schauen uns an, was du suchst …', 'Wir durchsuchen über 170.000 Stücke unserer Partnershops …', 'Wir vergleichen die Fotos …', 'Gleich geschafft …'];
   function showMsg(html) { results.hidden = false; status.innerHTML = '<p class="fs-msg">' + html + '</p>'; }
 
-  function run() {
+  var likeOf = null;        // "Mehr wie das hier": the result we search from
+  function run(like) {
     if (busy) return;
-    var raw = input.value.trim();
+    likeOf = like || null;
+    var raw = like ? '' : input.value.trim();
     var m = raw.match(/https?:\/\/\S+/i);
     var url = m ? m[0] : '';
-    var text = (m ? raw.replace(m[0], '') : raw).trim();
-    if (!text && !url && !photo) { input.focus(); return; }
-    busy = true; go.disabled = true; visual = !!(photo || url);
+    var text = like ? like.title : (m ? raw.replace(m[0], '') : raw).trim();
+    if (!text && !url && !photo && !like) { input.focus(); return; }
+    busy = true; go.disabled = true; visual = !!(photo || url || like);
+    filt = { max: 0, shops: {}, sale: false };
     stopDemo(true);
     results.hidden = false; head.hidden = true; grid.innerHTML = ''; note.hidden = true; moreTok = null; moreReq = null; moreBtn.hidden = true;
     var step = 0;
@@ -106,17 +109,18 @@
     if (window.matchMedia('(max-width: 720px)').matches) results.scrollIntoView({ behavior: 'smooth', block: 'start' });
     try {
       var q = new URL(location.href);
-      if (text && !url && !photo) q.searchParams.set('q', text); else q.searchParams.delete('q');
+      if (text && !url && !photo && !like) q.searchParams.set('q', text); else q.searchParams.delete('q');
       history.replaceState(null, '', q.pathname + q.search);
     } catch (e) {}
     var body = { text: text, url: url };
-    if (photo) body.image = photo;
+    if (photo && !like) body.image = photo;
+    if (like) body.like = { image: like.image, link: like.link };
     fetch(PROXY + '/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function (x) { show(x, !!url); })
       .catch(function () { showMsg('Die Suche hat gerade nicht geklappt. Bitte versuch es gleich noch einmal.'); })
       .then(function () { clearInterval(timer); busy = false; go.disabled = false; });
-    try { window.va('event', { name: 'search', data: { kind: photo ? 'photo' : url ? 'link' : 'text' } }); } catch (e) {}
+    try { window.va('event', { name: 'search', data: { kind: like ? 'like' : photo ? 'photo' : url ? 'link' : 'text' } }); } catch (e) {}
   }
 
   function show(x, usedLink) {
@@ -127,7 +131,7 @@
       return showMsg('Die Suche hat gerade nicht geklappt. Bitte versuch es gleich noch einmal.');
     }
     if (d.notHome) return showMsg('Das sieht nicht nach etwas für dein Zuhause aus. Versuch es mit einem Möbelstück, einer Leuchte, einem Teppich oder Deko.');
-    var src = '';
+    var src = likeOf ? '<div class="fs-source"><img src="' + esc(pimg(likeOf.image, 256)) + '" alt=""><span>Mehr wie: <strong>' + esc(likeOf.title) + '</strong></span></div>' : '';
     if (false && d.source && (d.source.title || d.source.image)) {
       src = '<div class="fs-source">' + (d.source.image ? '<img src="' + esc(pimg(d.source.image, 256)) + '" alt="" onerror="this.remove()">' : '') +
         '<span>Gesucht nach: <strong>' + esc(d.source.title || 'Produkt') + '</strong>' + (d.source.host ? ' · ' + esc(d.source.host) : '') + '</span></div>';
@@ -139,7 +143,7 @@
       return;
     }
     status.innerHTML = src + sum + (d.weak ? '<p class="fs-msg">Nichts ganz Ähnliches gefunden. Diese Stücke kommen am nächsten:</p>' : '') + (d.note ? '<p class="fs-hint">' + esc(d.note) + '</p>' : '');
-    name = (d.query && d.query.title) || 'deine Suche';
+    name = likeOf ? 'Ähnliche Stücke' : (d.query && d.query.title) || 'deine Suche';
     moreTok = d.more || null;
     countHits();
     head.hidden = false; note.hidden = false;
@@ -147,9 +151,44 @@
   }
 
   var name = '', moreTok = null, sortKind = 'best', moreBtn = $('fsMore');
-  function countHits() {
-    title.innerHTML = esc(name) + ' <small>' + last.length + ' Treffer</small>';
+  function countHits(shown) {
+    var n = shown == null ? last.length : shown;
+    title.innerHTML = esc(name) + ' <small>' + (n < last.length ? n + ' von ' + last.length : last.length) + ' Treffer</small>';
     moreBtn.hidden = !moreTok;
+    drawFilters();
+  }
+  // ── Filters from the results themselves (price, shop, sale) ──
+  var filt = { max: 0, shops: {}, sale: false }, filtBox = $('fsFilters');
+  function drawFilters() {
+    if (!filtBox) return;
+    var prices = last.map(function (p) { return p.price; }).filter(Boolean).sort(function (a, b) { return a - b; });
+    var caps = [50, 100, 150, 250, 400, 600, 800, 1000, 1500, 2500].filter(function (c) {
+      var below = prices.filter(function (x) { return x <= c; }).length;
+      return below >= 3 && below < prices.length;
+    });
+    if (caps.length > 4) caps = [caps[0], caps[Math.round(caps.length / 3)], caps[Math.round(caps.length * 2 / 3)], caps[caps.length - 1]];
+    var shops = {}; last.forEach(function (p) { shops[p.shop] = (shops[p.shop] || 0) + 1; });
+    var shopKeys = Object.keys(shops);
+    var sale = last.filter(function (p) { return p.oldPrice; }).length;
+    var h = '';
+    if (caps.length) h += '<span class="fs-fl">Preis</span>' + caps.map(function (c) { return '<button type="button" data-max="' + c + '" aria-pressed="' + (filt.max === c) + '">bis ' + euro(c) + '</button>'; }).join('');
+    if (shopKeys.length > 1) h += '<span class="fs-fl">Shop</span>' + shopKeys.map(function (k) { return '<button type="button" data-shop="' + esc(k) + '" aria-pressed="' + !!filt.shops[k] + '">' + esc(SHOP[k] || k) + ' <small>' + shops[k] + '</small></button>'; }).join('');
+    if (sale >= 2 && sale < last.length) h += '<button type="button" data-sale="1" aria-pressed="' + filt.sale + '">Im Angebot <small>' + sale + '</small></button>';
+    filtBox.innerHTML = h;
+    filtBox.hidden = !h;
+  }
+  if (filtBox) filtBox.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.max) { var c = +b.dataset.max; filt.max = filt.max === c ? 0 : c; }
+    if (b.dataset.shop) { var k = b.dataset.shop; if (filt.shops[k]) delete filt.shops[k]; else filt.shops[k] = 1; }
+    if (b.dataset.sale) filt.sale = !filt.sale;
+    setSort(sortKind);
+  });
+  function applyFilters(list) {
+    var anyShop = Object.keys(filt.shops).length;
+    return list.filter(function (p) {
+      return (!filt.max || p.price <= filt.max) && (!anyShop || filt.shops[p.shop]) && (!filt.sale || p.oldPrice);
+    });
   }
   // The next page is asked for as soon as the button comes into view, so a
   // click usually shows it at once.
@@ -181,6 +220,7 @@
     });
   });
   function render(list, best) {
+    if (!list.length && last.length) { grid.innerHTML = '<p class="fs-msg">Mit diesen Filtern bleibt nichts übrig.</p>'; return; }
     var split = best ? list.findIndex(function (p) { return p.over; }) : -1;
     grid.innerHTML = list.map(function (p, i) {
       var div = i === split ? '<div class="fs-split">' + (i ? 'Knapp über deinem Budget' : 'Etwas über deinem Budget') + '</div>' : '';
@@ -191,17 +231,26 @@
     return [p].map(function (p) {
       var badge = !visual ? '' : p.score >= 9 ? '<span class="fs-badge top">Fast gleich</span>' : p.score >= 8 ? '<span class="fs-badge">Sehr ähnlich</span>' : '';
       return '<a class="ps-item" href="' + esc(withRef(p.link)) + '" target="_blank" rel="sponsored noopener noreferrer">' +
-        '<span class="img">' + badge + '<img src="' + esc(pimg(p.image)) + '" alt="' + esc(p.title) + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async"' +
+        '<span class="img">' + badge + '<span class="fs-like" role="button" tabindex="0" data-link="' + esc(p.link) + '" title="Mehr wie das hier">Ähnliche</span>' + '<img src="' + esc(pimg(p.image)) + '" alt="' + esc(p.title) + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async"' +
         (p.image2 ? ' data-alt="' + esc(pimg(p.image2)) + '" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=\'\'}"' : '') + '></span>' +
         '<span class="t">' + esc(p.title) + '</span>' +
         '<span class="m">' + (p.price ? '<b>' + euro(p.price) + '*</b>' : '') + (p.oldPrice ? '<s>' + euro(p.oldPrice) + '</s>' : '') + '</span>' +
         '<span class="fs-shop">' + esc(SHOP[p.shop] || p.shop) + ' · Anzeige</span></a>';
     })[0];
   }
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('.fs-like'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var p = last.filter(function (x) { return x.link === b.dataset.link; })[0];
+    if (!p) return;
+    run({ title: p.title, image: p.image, link: p.link });
+    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, true);
   function setSort(kind) {
     sortKind = kind;
     sortBox.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.sort === kind)); });
-    var list = last.slice();
+    var list = applyFilters(last);
+    countHits(list.length);
     if (kind === 'price') list.sort(function (a, b) { return (a.price || 9e9) - (b.price || 9e9); });
     render(list, kind !== 'price');
   }

@@ -126,3 +126,19 @@ html, body { overflow-x: clip; }
 .fs-more:hover{background:#1f1c18;color:#f7f4ee}
 .fs-more[hidden]{display:none}
 .fs-more:disabled{opacity:.7;cursor:default}
+
+.fs-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-8px 0 22px}
+.fs-filters[hidden]{display:none}
+.fs-fl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a7f74;margin:0 2px 0 8px}
+.fs-fl:first-child{margin-left:0}
+.fs-filters button{min-height:36px;padding:0 14px;border:1px solid #d9d2c7;border-radius:999px;background:#fff;font:inherit;font-size:14px;color:#1a1a1a;cursor:pointer}
+.fs-filters button small{color:#8a7f74;font-size:12px;margin-left:2px}
+.fs-filters button[aria-pressed="true"]{background:#1a1a1a;border-color:#1a1a1a;color:#fff}
+.fs-filters button[aria-pressed="true"] small{color:#ccc}
+.fs-like{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(255,255,255,.94);color:#1a1a1a;font:500 12px/1 'Inter',sans-serif;padding:7px 10px;border-radius:999px;box-shadow:0 1px 6px rgba(0,0,0,.12);cursor:pointer;opacity:0;transition:opacity .15s}
+.fs-like:before{content:"◎ ";}
+.ps-item:hover .fs-like,.fs-like:focus{opacity:1}
+@media (hover:none){.fs-like{opacity:1}}
+.fs-source{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:15px}
+.fs-source img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px}
+@media (max-width:720px){.fs-filters{flex-wrap:nowrap;overflow-x:auto;margin:-4px -20px 18px;padding:0 20px;scrollbar-width:none}.fs-filters::-webkit-scrollbar{display:none}.fs-filters button{white-space:nowrap}}
