@@ -99,7 +99,7 @@
     if (!text && !url && !photo) { input.focus(); return; }
     busy = true; go.disabled = true; visual = !!(photo || url);
     stopDemo(true);
-    results.hidden = false; head.hidden = true; grid.innerHTML = ''; note.hidden = true; moreTok = null; moreBtn.hidden = true;
+    results.hidden = false; head.hidden = true; grid.innerHTML = ''; note.hidden = true; moreTok = null; moreReq = null; moreBtn.hidden = true;
     var step = 0;
     status.innerHTML = '<div class="fs-loading"><span class="fs-spin"></span><span id="fsStep">' + STEPS[0] + '</span></div>';
     var timer = setInterval(function () { step = Math.min(step + 1, STEPS.length - 1); var el = $('fsStep'); if (el) el.textContent = STEPS[step]; }, 3500);
@@ -151,19 +151,34 @@
     title.innerHTML = esc(name) + ' <small>' + last.length + ' Treffer</small>';
     moreBtn.hidden = !moreTok;
   }
+  // The next page is asked for as soon as the button comes into view, so a
+  // click usually shows it at once.
+  var moreReq = null, moreFor = null, moreWait = false;
+  function fetchMore() {
+    if (!moreTok) return null;
+    if (moreReq && moreFor === moreTok) return moreReq;
+    moreFor = moreTok;
+    moreReq = fetch(PROXY + '/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ more: moreTok }) })
+      .then(function (r) { return r.ok ? r.json() : { results: [], more: null }; })
+      .catch(function () { return { results: [], more: null }; });
+    return moreReq;
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting && !moreBtn.hidden) fetchMore(); }, { rootMargin: '600px' }).observe(moreBtn);
+  }
   moreBtn.addEventListener('click', function () {
-    if (!moreTok || moreBtn.disabled) return;
-    moreBtn.disabled = true; moreBtn.innerHTML = '<span class="fs-spin"></span> Wir suchen weitere …';
-    fetch(PROXY + '/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ more: moreTok }) })
-      .then(function (r) { return r.ok ? r.json() : { results: [], more: moreTok }; })
-      .then(function (d) {
-        var have = {}; last.forEach(function (p) { have[p.link] = 1; });
-        (d.results || []).forEach(function (p) { if (!have[p.link]) { have[p.link] = 1; last.push(p); } });
-        moreTok = d.more || null;
-        countHits(); setSort(sortKind);
-      })
-      .catch(function () {})
-      .then(function () { moreBtn.disabled = false; moreBtn.textContent = 'Mehr anzeigen'; });
+    var req = fetchMore();
+    if (!req || moreWait) return;
+    moreWait = true; moreBtn.disabled = true;
+    var t = setTimeout(function () { moreBtn.innerHTML = '<span class="fs-spin"></span> Wir suchen weitere …'; }, 300);
+    req.then(function (d) {
+      clearTimeout(t);
+      var have = {}; last.forEach(function (p) { have[p.link] = 1; });
+      (d.results || []).forEach(function (p) { if (!have[p.link]) { have[p.link] = 1; last.push(p); } });
+      moreTok = d.more || null; moreReq = null;
+      countHits(); setSort(sortKind);
+      moreWait = false; moreBtn.disabled = false; moreBtn.textContent = 'Mehr anzeigen';
+    });
   });
   function render(list, best) {
     var split = best ? list.findIndex(function (p) { return p.over; }) : -1;
