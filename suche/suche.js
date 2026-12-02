@@ -231,7 +231,7 @@
     return [p].map(function (p) {
       var badge = !visual ? '' : p.score >= 9 ? '<span class="fs-badge top">Fast gleich</span>' : p.score >= 8 ? '<span class="fs-badge">Sehr ähnlich</span>' : '';
       return '<a class="ps-item" href="' + esc(withRef(p.link)) + '" target="_blank" rel="sponsored noopener noreferrer">' +
-        '<span class="img">' + badge + (p.oldPrice > p.price && p.price ? '<span class="fs-sale">−' + Math.round((1 - p.price / p.oldPrice) * 100) + ' %</span>' : '') + '<span class="fs-like" role="button" tabindex="0" data-link="' + esc(p.link) + '" title="Mehr wie das hier">Ähnliche</span>' + '<img src="' + esc(pimg(p.image)) + '" alt="' + esc(p.title) + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async"' +
+        '<span class="img">' + badge + (p.oldPrice > p.price && p.price ? '<span class="fs-sale">−' + Math.round((1 - p.price / p.oldPrice) * 100) + ' %</span>' : '') + '<img src="' + esc(pimg(p.image)) + '" alt="' + esc(p.title) + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async"' +
         (p.image2 ? ' data-alt="' + esc(pimg(p.image2)) + '" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=\'\'}"' : '') + '></span>' +
         '<span class="t">' + esc(p.title) + '</span>' +
         '<span class="m">' + (p.price ? '<b>' + euro(p.price) + '*</b>' : '') + (p.oldPrice ? '<s>' + euro(p.oldPrice) + '</s>' : '') + '</span>' +
