@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>faindz · Test</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/test/test.css?v=1">
+</head>
+<body>
+
+<!-- 1 · Start -->
+<section class="scr on" id="sStart">
+  <img class="bg" src="/test/img/hero-nachher.jpg" alt="">
+  <div class="shade start"></div>
+  <div class="top"><a class="logo" href="/">faindz</a><span class="sp"></span><a class="pill glass" href="/suche/">Suche</a></div>
+  <div class="hero">
+    <h1>Dein Raum,<br><em>wie du ihn willst.</em></h1>
+    <p>Foto rein, Wunsch dazu. Und alles im Bild kannst du direkt kaufen.</p>
+  </div>
+  <div class="dock">
+    <div class="glass box">
+      <div class="field">
+        <textarea id="startText" rows="1" placeholder="Foto hinzufügen oder beschreiben …"></textarea>
+        <div class="row">
+          <button class="plus" id="startPlus" type="button" aria-label="Foto hinzufügen">+</button>
+          <button class="lbl" id="startPhoto" type="button">Foto von deinem Raum</button>
+          <span class="sp"></span>
+          <button class="send" id="startSend" type="button" aria-label="Weiter">↑</button>
+        </div>
+      </div>
+      <div class="note"><span class="tick">✓</span>Kostenlos, ohne Anmeldung</div>
+    </div>
+    <button class="example" id="useExample" type="button"><img src="/test/img/beispiel.jpg" alt="">Mit einem Beispielraum ausprobieren</button>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+</section>
+
+<!-- 2 · Wunsch -->
+<section class="scr" id="sWish">
+  <img class="bg" id="wishBg" alt="">
+  <div class="shade wish"></div>
+  <div class="top"><a class="logo" href="/">faindz</a><span class="sp"></span><button class="txt" id="wishCancel" type="button">Abbrechen</button></div>
+  <div class="bottom">
+    <h2>Was soll anders werden?</h2>
+    <div class="lab">Ganzer Raum im Stil</div>
+    <div class="styles" id="styles"></div>
+    <div class="glass box">
+      <div class="field">
+        <div class="att"><img id="wishThumb" alt=""><textarea id="wishText" rows="2" placeholder="z. B. „nur neues Sofa, beige, bis 800 €“"></textarea></div>
+        <div class="row">
+          <button class="plus" id="wishPlus" type="button" aria-label="Anderes Foto">+</button>
+          <span class="hint">Ein Teil oder der ganze Raum</span>
+          <span class="sp"></span>
+          <button class="send on" id="wishSend" type="button" aria-label="Los">↑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Ergebnis -->
+<section class="scr" id="sResult">
+  <div class="top fixed"><a class="logo" href="/">faindz</a><span class="sp"></span><button class="pill glass" id="newRoom" type="button">Neuer Raum</button></div>
+  <div class="stage" id="stage">
+    <img id="imgAfter" alt="Nachher">
+    <img id="imgBefore" alt="Vorher">
+    <div class="split" id="split"><span>⇆</span></div>
+    <div class="dots" id="dots"></div>
+    <div class="busy" id="busy"><div class="spin"></div><b id="busyText">Dein Raum wird gestaltet …</b><small>Dauert etwa 20 Sekunden</small></div>
+    <div class="tags"><span>Vorher</span><span>Nachher</span></div>
+  </div>
+  <div class="below">
+    <div class="err" id="err" hidden></div>
+    <button class="look" id="look" type="button" hidden>
+      <div class="lh"><b>Shop the Look</b><small>Anzeige</small></div>
+      <div class="lr"><span class="circ" id="circ"></span><span class="lt" id="lookText"></span><span class="sp"></span><span class="arr">→</span></div>
+    </button>
+    <div class="finding" id="finding" hidden><div class="spin s"></div>Passende Möbel werden gesucht …</div>
+    <div class="vars" id="vars" hidden><span>Varianten</span><div id="varList"></div></div>
+  </div>
+  <form class="ask glass" id="ask">
+    <input id="askText" autocomplete="off" placeholder="Weiter ändern, z. B. „Sofa in Grün“">
+    <button class="send on inv" type="submit" aria-label="Ändern">↑</button>
+  </form>
+</section>
+
+<!-- Produkt-Fenster -->
+<div class="sheetWrap" id="sheetWrap" hidden>
+  <div class="sheetBg" id="sheetBg"></div>
+  <div class="sheet" id="sheet">
+    <span class="grip"></span>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<script src="/test/test.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+// faindz · neuer Ablauf (Testseite): Foto → ein Satz → Ergebnis zum Einkaufen
+(() => {
+const PROXY = 'https://reima-proxy-production.up.railway.app';
+const IMG_MODEL = 'gemini-nano-banana-2.1';
+const SEE_MODEL = 'gemini-2.5-flash';
+const SHOPS = { otto: 'OTTO', hoeffner: 'Höffner', teppichde: 'teppich.de', rugvista: 'Rugvista', casamoro: 'Casa Moro' };
+const STYLES = [
+  ['Skandi', 'st-skandi', 'skandinavisch: helles Holz, Weiß und warmes Grau, klare Formen, Leinen und Wolle, viel Licht'],
+  ['Japandi', 'st-japandi', 'Japandi: ruhig und aufgeräumt, helles Eichenholz, Beige und Sand, niedrige Möbel, Leinen, Papierleuchten, wenige ausgewählte Dinge'],
+  ['Dunkel & warm', 'st-dunkel', 'dunkel und warm: tiefe Grün- und Brauntöne, Nussbaum, Samt, Messing, warmes Licht, gemütlich'],
+  ['Retro', 'st-retro', 'Retro der 70er/80er: runde Formen, Cord, Chrom und Glas, Terrakotta und Senf'],
+  ['Mutige Farben', 'st-farbe', 'mutig farbig: eine kräftige Wandfarbe, farbige Polstermöbel, Muster, Kunst an der Wand'],
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const euro = n => (Math.round(n * 100) / 100).toLocaleString('de-DE', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
+
+let photo = null;      // { data, mime, url, ar, w, h }
+let versions = [];     // [{ url, items }]
+let cur = -1;
+let busy = false;
+
+function show(id) {
+  document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id));
+  window.scrollTo(0, 0);
+}
+
+// ── Foto ─────────────────────────────────────────────────────────
+function closestAR(w, h) {
+  const R = ['1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9'];
+  const r = w / h;
+  return R.reduce((b, a) => { const [x, y] = a.split(':').map(Number); return Math.abs(Math.log(x / y / r)) < Math.abs(Math.log(b[1] / r)) ? [a, x / y] : b; }, ['1:1', 1])[0];
+}
+function loadImg(src) {
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+}
+// Crop to Gemini's nearest format (so before and after line up) and shrink
+async function preparePhoto(src) {
+  const img = await loadImg(src);
+  const ar = closestAR(img.naturalWidth, img.naturalHeight);
+  const [x, y] = ar.split(':').map(Number);
+  let sw = img.naturalWidth, sh = img.naturalHeight;
+  if (sw / sh > x / y) sw = Math.round(sh * x / y); else sh = Math.round(sw * y / x);
+  const scale = Math.min(1, 1600 / Math.max(sw, sh));
+  const c = document.createElement('canvas');
+  c.width = Math.round(sw * scale); c.height = Math.round(sh * scale);
+  c.getContext('2d').drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, c.width, c.height);
+  const url = c.toDataURL('image/jpeg', 0.88);
+  return { url, data: url.split(',')[1], mime: 'image/jpeg', ar, w: c.width, h: c.height };
+}
+async function takePhoto(src) {
+  try { photo = await preparePhoto(src); versions = []; cur = -1; }
+  catch { alert('Das Foto ließ sich nicht öffnen. Bitte ein anderes probieren.'); return; }
+  $('wishBg').src = photo.url;
+  $('wishThumb').src = photo.url;
+  const t = $('startText').value.trim();
+  if (t && !$('wishText').value) $('wishText').value = t;
+  show('sWish');
+  setTimeout(() => $('wishText').focus({ preventScroll: true }), 50);
+}
+$('file').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => takePhoto(r.result);
+  r.readAsDataURL(f);
+  e.target.value = '';
+});
+const pick = () => $('file').click();
+['startPlus', 'startPhoto', 'startSend', 'wishPlus'].forEach(id => $(id).addEventListener('click', pick));
+$('startText').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); pick(); } });
+$('startText').addEventListener('input', e => $('startSend').classList.toggle('on', !!e.target.value.trim()));
+$('useExample').addEventListener('click', () => takePhoto('/test/img/beispiel.jpg'));
+$('wishCancel').addEventListener('click', () => show('sStart'));
+$('newRoom').addEventListener('click', () => { versions = []; cur = -1; $('wishText').value = ''; show('sStart'); });
+
+// ── Wunsch ───────────────────────────────────────────────────────
+$('styles').innerHTML = STYLES.map(([n, img], i) =>
+  `<button class="st" type="button" data-i="${i}"><img src="/test/img/${img}.jpg" alt=""><span>${esc(n)}</span></button>`).join('');
+$('styles').addEventListener('click', e => {
+  const b = e.target.closest('.st'); if (!b) return;
+  const [n, , d] = STYLES[b.dataset.i];
+  const extra = $('wishText').value.trim();
+  start(`Den ganzen Raum im Stil ${n} gestalten (${d}).${extra ? ' Außerdem: ' + extra : ''}`, `Stil: ${n}`);
+});
+$('wishSend').addEventListener('click', () => {
+  const t = $('wishText').value.trim();
+  if (!t) { $('wishText').focus(); $('wishText').placeholder = 'Schreib kurz, was neu soll, oder tipp einen Stil an'; return; }
+  start(t, t);
+});
+$('wishText').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('wishSend').click(); } });
+
+// ── Gemini über den Proxy ────────────────────────────────────────
+async function gemini(model, parts, cfg) {
+  const r = await fetch(PROXY + '/gemini', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model, body: { contents: [{ parts }], generationConfig: cfg } }),
+  });
+  if (r.status === 429) throw new Error('limit');
+  if (!r.ok) throw new Error('gemini ' + r.status);
+  return r.json();
+}
+const PRESERVE = `PRESERVE EXACTLY (identical to the input photo):
+- Camera angle, lens, framing and crop. No zooming out, no extra ceiling, floor or wall at the edges. Objects cut off at the edges stay cut off at the same place.
+- Room architecture: walls, ceiling, mouldings, windows, doors, radiators, floor (unless the wish changes them).
+- Built-in furniture with its exact colour and finish.
+- Direction and colour of the natural light, with matching shadows.
+- Everything the wish does not ask to change.`;
+async function paint(baseData, wish, first) {
+  const prompt = `${first ? 'Edit this photograph of a real room.' : 'Edit this picture of a room (image 1). Image 2 is the original photo, only a reference.'} Return one photorealistic image from the identical camera position.
+
+${PRESERVE}
+
+THE PERSON'S WISH (German): "${wish}"
+How to read it: if it names one or a few pieces (e.g. "neues Sofa", "andere Lampe", "Wand grün"), change only those and keep everything else pixel-identical. If it names a style or the whole room, restyle the loose furniture, textiles, lighting and decor in that style while the architecture stays. Ignore prices and budgets for the picture. Keep the position and size of large furniture unless the wish says otherwise.
+
+New pieces look like real products you could order: correct proportions, visible construction details (legs, seams, handles), true-to-life materials, shadows that match the room. A believable photo, not a 3D render. No text, no people.`;
+  const parts = [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: baseData } }];
+  if (!first) parts.push({ inline_data: { mime_type: photo.mime, data: photo.data } });
+  const j = await gemini(IMG_MODEL, parts, { responseModalities: ['Image'], imageConfig: { aspectRatio: photo.ar } });
+  const p = (j?.candidates?.[0]?.content?.parts || []).find(x => x.inline_data || x.inlineData);
+  const d = p && (p.inline_data || p.inlineData);
+  if (!d?.data) throw new Error('noimage');
+  return `data:${d.mime_type || d.mimeType || 'image/png'};base64,${d.data}`;
+}
+async function see(afterUrl, wish) {
+  const prompt = `Image 1 is a redesigned room, image 2 the original photo. The person's wish was: "${wish}".
+List the pieces in image 1 a shopper would want to buy, at most 5: the pieces the wish asked for first, then other new or changed pieces, then striking pieces that stayed. Furniture, rugs, lamps, curtains, cushions, plants, art. Never walls, floors, windows, doors or built-ins.
+For each piece return:
+- "name": short German name, e.g. "Sofa", "Teppich", "Stehleuchte"
+- "query": German shop search phrase with type, colour, material and shape, e.g. "Sofa 3-Sitzer Bouclé beige". If the wish states a budget for this piece, end with "bis N €".
+- "box": [ymin, xmin, ymax, xmax] of the piece in image 1, normalized 0-1000
+- "asked": true if the wish asked for this piece (or the whole room), else false
+Return JSON {"items":[...]}.`;
+  const j = await gemini(SEE_MODEL, [
+    { text: prompt },
+    { inline_data: { mime_type: afterUrl.slice(5, afterUrl.indexOf(';')), data: afterUrl.split(',')[1] } },
+    { inline_data: { mime_type: photo.mime, data: photo.data } },
+  ], { responseMimeType: 'application/json', temperature: 0, thinkingConfig: { thinkingBudget: 0 } });
+  const txt = (j?.candidates?.[0]?.content?.parts || []).filter(p => p.text && !p.thought).map(p => p.text).join('');
+  const out = JSON.parse(txt);
+  return (out.items || []).filter(i => i && i.query && Array.isArray(i.box) && i.box.length === 4).slice(0, 5);
+}
+async function crop(url, box) {
+  const img = await loadImg(url);
+  const W = img.naturalWidth, H = img.naturalHeight;
+  let [y0, x0, y1, x1] = box.map(v => Math.max(0, Math.min(1000, v)) / 1000);
+  const py = (y1 - y0) * 0.08, px = (x1 - x0) * 0.08;
+  y0 = Math.max(0, y0 - py); x0 = Math.max(0, x0 - px); y1 = Math.min(1, y1 + py); x1 = Math.min(1, x1 + px);
+  const sw = Math.max(8, (x1 - x0) * W), sh = Math.max(8, (y1 - y0) * H);
+  const s = Math.min(1, 640 / Math.max(sw, sh));
+  const c = document.createElement('canvas');
+  c.width = Math.round(sw * s); c.height = Math.round(sh * s);
+  c.getContext('2d').drawImage(img, x0 * W, y0 * H, sw, sh, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.85).split(',')[1];
+}
+async function shop(url, item) {
+  try {
+    const r = await fetch(PROXY + '/search', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: item.query, image: await crop(url, item.box) }),
+    });
+    const d = r.ok ? await r.json() : {};
+    item.results = (d.results || []).filter(p => p.link && p.image);
+    item.note = d.note || '';
+  } catch { item.results = []; }
+  item.done = true;
+}
+
+// ── Ablauf ───────────────────────────────────────────────────────
+async function start(wish) {
+  if (busy) return;
+  busy = true;
+  show('sResult');
+  setStage(cur >= 0 ? versions[cur].url : photo.url, null, true, cur >= 0 ? 'Wird geändert …' : 'Dein Raum wird gestaltet …');
+  $('err').hidden = true; $('look').hidden = true; $('finding').hidden = true; $('dots').innerHTML = '';
+  const base = cur >= 0 ? versions[cur].url : null;
+  let url;
+  try {
+    url = await paint(base ? base.split(',')[1] : photo.data, wish, !base);
+  } catch (e) {
+    busy = false;
+    fail(e.message === 'limit' ? 'Gerade sind zu viele Anfragen auf einmal. Bitte in einer Minute nochmal.' : 'Das hat leider nicht geklappt.', () => start(wish));
+    if (cur >= 0) render();
+    return;
+  }
+  const v = { url, items: [], wish };
+  versions.push(v); cur = versions.length - 1;
+  busy = false;
+  render();
+  $('finding').hidden = false;
+  try { v.items = await see(url, wish); } catch { v.items = []; }
+  if (versions[cur] === v) drawDots();
+  if (!v.items.length) { $('finding').hidden = true; return; }
+  await Promise.all(v.items.slice(0, 4).map(it => shop(url, it).then(() => { if (versions[cur] === v) { drawDots(); drawLook(); } })));
+  v.items = v.items.filter(it => !it.done || it.results.length);
+  if (versions[cur] === v) { $('finding').hidden = true; drawDots(); drawLook(); }
+}
+function fail(msg, retry) {
+  const e = $('err');
+  e.innerHTML = `${esc(msg)}<br><button type="button">Nochmal versuchen</button>`;
+  e.hidden = false;
+  e.querySelector('button').onclick = retry;
+  $('stage').classList.remove('wait');
+}
+
+// ── Ergebnis zeichnen ────────────────────────────────────────────
+function setStage(after, before, wait, text) {
+  const st = $('stage');
+  st.style.aspectRatio = `${photo.w} / ${photo.h}`;
+  $('imgAfter').src = after;
+  if (before) $('imgBefore').src = before;
+  st.classList.toggle('wait', !!wait);
+  if (text) $('busyText').textContent = text;
+}
+function render() {
+  const v = versions[cur];
+  setStage(v.url, photo.url, false);
+  $('stage').style.setProperty('--x', '22%');
+  drawDots(); drawLook();
+  $('vars').hidden = versions.length < 2;
+  $('varList').innerHTML = versions.map((x, i) => `<img src="${x.url}" data-i="${i}" class="${i === cur ? 'cur' : ''}" alt="Variante ${i + 1}">`).join('');
+}
+$('varList').addEventListener('click', e => {
+  const i = e.target.dataset?.i; if (i == null || busy) return;
+  cur = +i; render(); $('finding').hidden = true;
+});
+function minPrice(it) { return it.results && it.results.length ? Math.min(...it.results.map(p => p.price)) : 0; }
+function drawDots() {
+  const v = versions[cur]; if (!v) return;
+  const first = v.items.findIndex(it => it.results && it.results.length);
+  $('dots').innerHTML = v.items.map((it, i) => {
+    if (it.done && !it.results.length) return '';
+    const cx = (it.box[1] + it.box[3]) / 20, cy = (it.box[0] + it.box[2]) / 20;
+    const tag = i === first ? `<button class="tag" data-i="${i}" style="left:${cx}%;top:${cy}%"><img src="${esc(it.results[0].image)}" alt="">${esc(it.name)} · <b>ab ${euro(minPrice(it))}</b></button>` : '';
+    return `<button class="dot" data-i="${i}" style="left:${cx}%;top:${cy}%" aria-label="${esc(it.name)}"></button>${tag}`;
+  }).join('');
+}
+$('dots').addEventListener('click', e => {
+  const b = e.target.closest('[data-i]'); if (!b) return;
+  const it = versions[cur].items[b.dataset.i];
+  if (!it.done) return;
+  openSheet([it]);
+});
+function drawLook() {
+  const items = versions[cur].items.filter(it => it.results && it.results.length);
+  if (!items.length) { $('look').hidden = true; return; }
+  const all = items.flatMap(it => it.results);
+  $('circ').innerHTML = items.slice(0, 4).map(it => `<img src="${esc(it.results[0].image)}" alt="">`).join('');
+  $('lookText').innerHTML = `${all.length > 4 ? `+${all.length - Math.min(4, items.length)} · ` : ''}ab <b>${euro(Math.min(...all.map(p => p.price)))}</b>`;
+  $('look').hidden = false;
+}
+$('look').addEventListener('click', () => openSheet(versions[cur].items.filter(it => it.results && it.results.length)));
+
+// ── Produkt-Fenster ──────────────────────────────────────────────
+let sheetItems = [], sort = 'match';
+function openSheet(items) {
+  sheetItems = items; sort = 'match';
+  drawSheet();
+  $('sheetWrap').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet() { $('sheetWrap').hidden = true; document.body.style.overflow = ''; }
+$('sheetBg').addEventListener('click', closeSheet);
+function cards(list) {
+  const l = list.slice();
+  if (sort === 'price') l.sort((a, b) => a.price - b.price);
+  if (sort === 'u500') return cards2(l.filter(p => p.price <= 500));
+  return cards2(l);
+}
+function cards2(l) {
+  if (!l.length) return '<p class="empty">Dazu gerade nichts in dieser Preisklasse.</p>';
+  return `<div class="grid">${l.map(p => `<a class="card" href="${esc(p.link)}" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}">
+    <div class="ph"><img src="${esc(p.image)}" alt="" loading="lazy">${p.score >= 7 ? `<span class="m">${Math.min(99, Math.round(p.score * 10))} % ähnlich</span>` : ''}</div>
+    <div class="tx"><span class="t">${esc(p.title)}</span><span class="p">${euro(p.price)}${p.oldPrice ? `<s>${euro(p.oldPrice)}</s>` : ''}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)}</span></div></a>`).join('')}</div>`;
+}
+function drawSheet() {
+  const one = sheetItems.length === 1;
+  const it0 = sheetItems[0];
+  const shopsN = new Set(sheetItems.flatMap(it => it.results.map(p => p.shop))).size;
+  const total = sheetItems.reduce((n, it) => n + it.results.length, 0);
+  const head = `<div class="sh"><img src="${esc(it0.results[0].image)}" alt=""><div><h3>${one ? esc(it0.name) + ' wie im Bild' : 'Alles aus dem Bild'}</h3><small>${total} Treffer · ${shopsN} ${shopsN === 1 ? 'Shop' : 'Shops'}</small></div></div>`;
+  const sorts = `<div class="sorts">${[['match', 'Ähnlichste'], ['price', 'Günstigste'], ['u500', 'bis 500 €']].map(([k, t]) => `<button type="button" data-s="${k}" class="${k === sort ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  const body = one ? cards(it0.results) : sheetItems.map(it => `<div class="sec">${esc(it.name)}</div>${cards(it.results)}`).join('');
+  $('sheetBody').innerHTML = head + sorts + (one && it0.note ? `<p class="empty">${esc(it0.note)}</p>` : '') + body + '<p class="ad">Anzeige · Wir bekommen eine kleine Provision, für dich ändert sich der Preis nicht.</p>';
+}
+$('sheetBody').addEventListener('click', e => {
+  const s = e.target.closest('[data-s]');
+  if (s) { sort = s.dataset.s; drawSheet(); return; }
+  const a = e.target.closest('a.card');
+  if (a) {
+    try {
+      fetch(PROXY + '/click', { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ shop: a.dataset.shop, where: 'test', q: versions[cur]?.wish || '', title: a.dataset.title }) });
+    } catch {}
+  }
+});
+
+// ── Vorher/Nachher-Schieber ──────────────────────────────────────
+{
+  const st = $('stage');
+  let drag = false;
+  const move = e => {
+    const r = st.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, ((e.touches ? e.touches[0].clientX : e.clientX) - r.left) / r.width));
+    st.style.setProperty('--x', (x * 100).toFixed(1) + '%');
+  };
+  st.addEventListener('pointerdown', e => { if (e.target.closest('.dot,.tag') || st.classList.contains('wait')) return; drag = true; move(e); st.setPointerCapture(e.pointerId); });
+  st.addEventListener('pointermove', e => { if (drag) move(e); });
+  st.addEventListener('pointerup', () => { drag = false; });
+  st.addEventListener('pointercancel', () => { drag = false; });
+}
+
+// ── Weiter ändern ────────────────────────────────────────────────
+$('ask').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = $('askText').value.trim();
+  if (!t || busy || cur < 0) return;
+  $('askText').value = ''; $('askText').blur();
+  start(t);
+});
+})();
