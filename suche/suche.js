@@ -101,6 +101,7 @@
     if (!text && !url && !photo && !like) { input.focus(); return; }
     busy = true; go.disabled = true; visual = !!(photo || url || like);
     filt = { max: 0, shops: {}, sale: false };
+    if (filtBox) { filtBox.innerHTML = ''; filtBox.hidden = true; }
     stopDemo(true);
     results.hidden = false; head.hidden = true; grid.innerHTML = ''; note.hidden = true; moreTok = null; moreReq = null; moreBtn.hidden = true;
     var step = 0;
