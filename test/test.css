@@ -304,3 +304,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .side .ad{font-size:10px}
 #sResult.on~.disc{font-size:10px;line-height:1.45}
 #sResult.busy .again,#sResult.on.busy~.disc{display:none}
+.dock{bottom:calc(env(safe-area-inset-bottom) + 34px)}
+.legal{padding-bottom:4px}
+.bottom{padding-bottom:calc(env(safe-area-inset-bottom) + 30px)}
+#sResult.on~.disc{padding-bottom:calc(env(safe-area-inset-bottom) + 130px)}
