@@ -129,7 +129,7 @@ async function showPicks(wish, styleIdx) {
   if (!list.length || !$('stage').classList.contains('wait')) return;
   const title = coll ? `${COLL_NAME[coll]}-Lieblingsstücke` : kind === 'sitzen' ? 'Sofas & Sessel, die wir mögen' : 'Unsere Lieblingsstücke heute';
   const draw = items => {
-    box.innerHTML = `<div class="pkh"><small>Während wir gestalten</small><b>${esc(title)}</b></div>
+    box.innerHTML = `<div class="pkh"><small>${$('stage').classList.contains('wait') ? 'Während wir gestalten' : 'Bis dahin'}</small><b>${esc(title)}</b></div>
       <div class="sdr">${items.map(p => `<a href="${esc(p.link)}&clickref=warten" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="ph"><img src="${esc(p.image)}" alt="" loading="lazy">${p.oldPrice ? `<i>−${Math.round((1 - p.price / p.oldPrice) * 100)} %</i>` : ''}</span><span class="t">${esc(p.title)}</span><span class="p">${typeof p.price === 'number' ? euro(p.price) : esc(p.price)}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)} · Anzeige</span></a>`).join('')}</div>`;
     box.hidden = false;
   };
@@ -249,7 +249,10 @@ async function start(wish) {
   versions.push(v); cur = versions.length - 1;
   busy = false;
   render();
+  v.detecting = true; drawSide();
+  const pk = $('picks').querySelector('.pkh small'); if (pk) pk.textContent = 'Bis dahin';
   try { v.items = await see(url, wish); } catch { v.items = []; }
+  v.detecting = false;
   if (versions[cur] === v) drawDots();
   if (!v.items.length) { $('picks').hidden = true; return; }
   const first4 = v.items.slice(0, 4).map(it => lazyShop(v, it));
@@ -342,6 +345,12 @@ function drawSide() {
   const card = p => `<a href="${esc(p.link)}" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="ph"><img src="${esc(p.image)}" alt="" loading="lazy">${p.oldPrice > p.price ? `<i>−${Math.round((1 - p.price / p.oldPrice) * 100)} %</i>` : ''}</span><span class="t">${esc(p.title)}</span><span class="p">${euro(p.price)}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)}</span></a>`;
   const ghost = '<span class="gh"><span class="ph"></span><span class="l1"></span><span class="l2"></span></span>';
   let h = '', later = [];
+  if (v.detecting) {
+    const ghost = '<span class="gh"><span class="ph"></span><span class="l1"></span><span class="l2"></span></span>';
+    side.innerHTML = `<div class="sst"><span class="pulse"></span><div><b>Wir suchen die Möbel aus deinem Bild</b><small>Sofa, Tisch, Lampe … gleich siehst du, wo es sie gibt.</small></div></div>
+      <div class="sd"><div class="sdh"><span class="gt"></span></div><div class="sdr">${ghost + ghost + ghost}</div></div>`;
+    return;
+  }
   v.items.forEach((it, i) => {
     if (it.done && !it.results.length) return;
     if (!it.done && !it.busy) { later.push(i); return; }
@@ -349,6 +358,8 @@ function drawSide() {
     h += `<div class="sd${fresh ? ' in' : ''}"><div class="sdh"><b>${esc(it.name)}</b>${it.done ? `<button type="button" data-i="${i}">Alle ${it.results.length} →</button>` : '<span class="sdw">wird gesucht</span>'}</div>
       <div class="sdr">${it.done ? it.results.slice(0, 8).map(card).join('') : ghost + ghost + ghost}</div></div>`;
   });
+  const searching = v.items.filter(it => it.busy && !it.done).length;
+  if (searching) h = `<div class="sst small"><span class="pulse"></span><div><b>Wir suchen passende Produkte in unseren Partnershops …</b></div></div>` + h;
   if (later.length) h += `<div class="sdm"><span>Auch im Bild</span><div>${later.map(i => `<button type="button" data-load="${i}">${esc(v.items[i].name)}</button>`).join('')}</div></div>`;
   if (v.items.some(it => it.done && it.results.length)) h += '<p class="ad">Anzeige · Wir bekommen eine kleine Provision, für dich ändert sich der Preis nicht.</p>';
   side.innerHTML = h;
