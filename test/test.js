@@ -208,7 +208,11 @@ Return JSON {"items":[...]}.`;
   ], { responseMimeType: 'application/json', temperature: 0, thinkingConfig: { thinkingLevel: 'minimal' } });
   const txt = (j?.candidates?.[0]?.content?.parts || []).filter(p => p.text && !p.thought).map(p => p.text).join('');
   const out = JSON.parse(txt);
-  return (out.items || []).filter(i => i && i.query && Array.isArray(i.box) && i.box.length === 4).slice(0, 10);
+  // one entry per kind of piece: two "Kissen" become one row
+  const seen = new Set();
+  return (out.items || []).filter(i => i && i.query && Array.isArray(i.box) && i.box.length === 4)
+    .filter(i => { const k = String(i.name).toLowerCase().trim(); if (seen.has(k)) return false; seen.add(k); return true; })
+    .slice(0, 10);
 }
 async function crop(url, box) {
   const img = await loadImg(url);
@@ -365,7 +369,7 @@ function drawSide() {
     if (it.done && !it.results.length) return;
     if (!it.done && !it.busy) { later.push(i); return; }
     const fresh = it.done && !it.shown; if (it.done) it.shown = true;
-    h += `<div class="sd${fresh ? ' in' : ''}"><div class="sdh"><b>${esc(it.name)}<small class="adl">Anzeige</small></b>${it.done ? `<span class="sda"><a class="amzh" href="${esc(AMZ(it.query))}" target="_blank" rel="sponsored noopener" data-shop="amazon" data-title="${esc(it.query)}">Amazon ↗</a><button type="button" data-i="${i}">Alle ${it.results.length} →</button></span>` : '<span class="sdw">wird gesucht</span>'}</div>
+    h += `<div class="sd${fresh ? ' in' : ''}"><div class="sdh"><b>${esc(it.name)}<small class="adl">Anzeige</small></b>${it.done ? `<button type="button" data-i="${i}">Alle ${it.results.length} →</button>` : '<span class="sdw">wird gesucht</span>'}</div>
       <div class="sdr">${it.done ? it.results.slice(0, 16).map(card).join('') : ghost + ghost + ghost}</div></div>`;
   });
   const searching = v.items.filter(it => it.busy && !it.done).length;
