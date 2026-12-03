@@ -3,6 +3,7 @@
 const PROXY = 'https://reima-proxy-production.up.railway.app';
 const IMG_MODEL = 'gemini-nano-banana-2.1';
 const SEE_MODEL = 'gemini-3.5-flash';
+const AMZ = q => `https://www.amazon.de/s?k=${encodeURIComponent(String(q).replace(/\s*bis \d+\s*€/i, ''))}&tag=faindz-21`;
 const SHOPS = { otto: 'OTTO', hoeffner: 'Höffner', teppichde: 'teppich.de', rugvista: 'Rugvista', casamoro: 'Casa Moro' };
 const STYLES = [
   ['Skandi', 'st-skandi', 'skandinavisch: helles Holz, Weiß und warmes Grau, klare Formen, Leinen und Wolle, viel Licht'],
@@ -356,7 +357,7 @@ function drawSide() {
     if (!it.done && !it.busy) { later.push(i); return; }
     const fresh = it.done && !it.shown; if (it.done) it.shown = true;
     h += `<div class="sd${fresh ? ' in' : ''}"><div class="sdh"><b>${esc(it.name)}</b>${it.done ? `<button type="button" data-i="${i}">Alle ${it.results.length} →</button>` : '<span class="sdw">wird gesucht</span>'}</div>
-      <div class="sdr">${it.done ? it.results.slice(0, 8).map(card).join('') : ghost + ghost + ghost}</div></div>`;
+      <div class="sdr">${it.done ? it.results.slice(0, 8).map(card).join('') + `<a class="amz" href="${esc(AMZ(it.query))}" target="_blank" rel="sponsored noopener" data-shop="amazon" data-title="${esc(it.query)}"><span class="ph"><span>Mehr ${esc(it.name)}<br>bei Amazon</span><em>→</em></span><span class="s">Amazon · Anzeige</span></a>` : ghost + ghost + ghost}</div></div>`;
   });
   const searching = v.items.filter(it => it.busy && !it.done).length;
   if (searching) h = `<div class="sst small"><span class="pulse"></span><div><b>Wir suchen passende Produkte in unseren Partnershops …</b></div></div>` + h;
@@ -429,7 +430,7 @@ function drawSheet() {
   const head = `<div class="sh"><img src="${esc(it0.results[0].image)}" alt=""><div><h3>${one ? esc(it0.name) + ' wie im Bild' : 'Alles aus dem Bild'}</h3><small>${total} Treffer · ${shopsN} ${shopsN === 1 ? 'Shop' : 'Shops'}</small></div></div>`;
   const sorts = `<div class="sorts">${[['match', 'Ähnlichste'], ['price', 'Günstigste'], ['u500', 'bis 500 €']].map(([k, t]) => `<button type="button" data-s="${k}" class="${k === sort ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   const body = one ? cards(it0.results) : sheetItems.map(it => `<div class="sec">${esc(it.name)}</div>${cards(it.results)}`).join('');
-  $('sheetBody').innerHTML = head + sorts + (one && it0.note ? `<p class="empty">${esc(it0.note)}</p>` : '') + body + '<p class="ad">Anzeige · Wir bekommen eine kleine Provision, für dich ändert sich der Preis nicht.</p>';
+  $('sheetBody').innerHTML = head + sorts + (one && it0.note ? `<p class="empty">${esc(it0.note)}</p>` : '') + body + (one && it0.query ? `<a class="amzl" href="${esc(AMZ(it0.query))}" target="_blank" rel="sponsored noopener">Mehr ${esc(it0.name)} bei Amazon suchen →</a>` : '') + '<p class="ad">Anzeige · Wir bekommen eine kleine Provision, für dich ändert sich der Preis nicht.</p>';
 }
 $('sheetBody').addEventListener('click', e => {
   const s = e.target.closest('[data-s]');
