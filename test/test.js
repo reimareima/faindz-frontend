@@ -271,21 +271,29 @@ $('dots').addEventListener('click', e => {
 });
 function drawLook() {
   const items = versions[cur].items.filter(it => it.results && it.results.length);
+  drawSide();
   if (!items.length) { $('look').hidden = true; return; }
   const all = items.flatMap(it => it.results);
   $('circ').innerHTML = items.slice(0, 4).map(it => `<img src="${esc(it.results[0].image)}" alt="">`).join('');
   const tops = items.map(it => it.results[0].price);
   $('lookText').innerHTML = `${items.length} ${items.length === 1 ? 'Teil' : 'Teile'} · ${all.length} Produkte`;
-  drawSide(items);
+  drawSide();
   $('look').hidden = false;
 }
 // Desktop: the pieces and their best matches next to the picture
-function drawSide(items) {
+function drawSide() {
   const side = $('side'); if (!side) return;
-  side.innerHTML = items.map((it, i) => `<div class="sd"><div class="sdh"><b>${esc(it.name)}</b><button type="button" data-i="${versions[cur].items.indexOf(it)}">Alle ${it.results.length} →</button></div>
-    <div class="sdr">${it.results.slice(0, 3).map(p => `<a href="${esc(p.link)}" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="ph"><img src="${esc(p.image)}" alt="" loading="lazy"></span><span class="p">${euro(p.price)}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)}</span></a>`).join('')}</div></div>`).join('');
+  const v = versions[cur]; if (!v) return;
+  side.innerHTML = v.items.map((it, i) => {
+    if (it.done && !it.results.length) return '';
+    const head = `<div class="sdh"><b>${esc(it.name)}</b>${it.done ? `<button type="button" data-i="${i}">Alle ${it.results.length} →</button>` : ''}</div>`;
+    if (!it.done) return `<div class="sd">${head}<button type="button" class="sdl" data-load="${i}">${it.busy ? '<span class="spin s"></span> Wird gesucht …' : `Passende ${esc(it.name)} zeigen`}</button></div>`;
+    return `<div class="sd">${head}<div class="sdr">${it.results.slice(0, 8).map(p => `<a href="${esc(p.link)}" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="ph"><img src="${esc(p.image)}" alt="" loading="lazy">${p.oldPrice > p.price ? `<i>−${Math.round((1 - p.price / p.oldPrice) * 100)} %</i>` : ''}</span><span class="t">${esc(p.title)}</span><span class="p">${euro(p.price)}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)}</span></a>`).join('')}</div></div>`;
+  }).join('') + (v.items.some(it => it.done && it.results.length) ? '<p class="ad">Anzeige · Wir bekommen eine kleine Provision, für dich ändert sich der Preis nicht.</p>' : '');
 }
 $('side') && $('side').addEventListener('click', e => {
+  const l = e.target.closest('button[data-load]');
+  if (l) { const v = versions[cur], it = v.items[l.dataset.load]; if (it) { lazyShop(v, it); drawSide(); } return; }
   const b = e.target.closest('button[data-i]');
   if (b) { const it = versions[cur].items[b.dataset.i]; if (it) openSheet([it]); return; }
   const a = e.target.closest('a[data-shop]');
@@ -303,6 +311,26 @@ function openSheet(items) {
 }
 function closeSheet() { $('sheetWrap').hidden = true; document.body.style.overflow = ''; }
 $('sheetBg').addEventListener('click', closeSheet);
+$('sheetX').addEventListener('click', closeSheet);
+// Swipe the sheet down to close it (only when it is scrolled to the top)
+{
+  const sh = $('sheet');
+  let y0 = null, dy = 0;
+  sh.addEventListener('touchstart', e => { y0 = sh.scrollTop <= 0 ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+  sh.addEventListener('touchmove', e => {
+    if (y0 === null) return;
+    dy = e.touches[0].clientY - y0;
+    if (dy > 0) { sh.style.transition = 'none'; sh.style.transform = `translate(-50%, ${dy}px)`; if (e.cancelable) e.preventDefault(); }
+    else { y0 = null; sh.style.transform = ''; }
+  }, { passive: false });
+  sh.addEventListener('touchend', () => {
+    if (y0 === null) return;
+    sh.style.transition = 'transform .2s ease-out';
+    if (dy > 90) { sh.style.transform = 'translate(-50%, 100%)'; setTimeout(() => { closeSheet(); sh.style.transform = ''; sh.style.transition = ''; }, 200); }
+    else sh.style.transform = '';
+    y0 = null;
+  });
+}
 function cards(list) {
   const l = list.slice();
   if (sort === 'price') l.sort((a, b) => a.price - b.price);
