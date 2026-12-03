@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;background:#12100e;color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body{max-width:560px;margin:0 auto;position:relative;overflow-x:hidden}
+body{position:relative;overflow-x:hidden}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:inherit;text-decoration:none}
 .sp{flex:1}
@@ -127,3 +127,46 @@ a{color:inherit;text-decoration:none}
 .empty{font-size:14px;color:rgba(255,255,255,.7);margin:0 0 22px}
 .sec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);margin:6px 0 10px}
 .ad{font-size:11px;color:rgba(255,255,255,.45);text-align:center;margin:0}
+
+.side{display:none}
+.dot.load:before{animation:sp 1s linear infinite;border:2px solid #fff;border-top-color:transparent;background:transparent;box-shadow:none}
+
+/* ── Phone width stays a column; on wide screens the start and wish screens keep
+   the photo full-bleed with the input centred, the result goes side by side ── */
+@media (min-width:600px){
+  .hero{max-width:640px;margin:0 auto;left:0;right:0}
+  .dock{max-width:560px;margin:0 auto;left:0;right:0}
+  .bottom{max-width:640px;margin:0 auto;left:0;right:0}
+  .bottom .box{margin:0 20px}
+}
+@media (min-width:1000px){
+  .top{padding:22px 40px}
+  .hero{top:22vh}
+  .hero h1{font-size:64px}
+  .hero p{font-size:17px;max-width:420px}
+  #sStart .bg{object-position:50% 50%}
+  #sWish .bg{object-position:50% 55%}
+  .bottom h2{font-size:38px}
+  .st{flex-basis:132px;height:164px}
+
+  #sResult.on{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto 1fr;column-gap:32px;padding:84px 40px 40px;min-height:100vh;align-items:start}
+  #sResult .top.fixed{position:fixed;background:#12100e}
+  #sResult .stage{grid-column:1;grid-row:1 / span 2;border-radius:14px;max-height:calc(100vh - 124px);position:sticky;top:84px}
+  #sResult .stage img{object-fit:contain;background:#1d1a17}
+  #sResult .below{grid-column:2;grid-row:1;padding:0}
+  #sResult .look{display:none}
+  #sResult .side{display:flex;flex-direction:column;gap:22px;grid-column:2;grid-row:2;padding:18px 0 110px}
+  .ask{left:auto;right:40px;transform:none;width:400px;bottom:28px}
+  .sd{display:flex;flex-direction:column;gap:10px}
+  .sdh{display:flex;justify-content:space-between;align-items:baseline}
+  .sdh b{font-family:Fraunces,serif;font-weight:300;font-size:22px}
+  .sdh button{font-size:13px;color:rgba(255,255,255,.7);text-decoration:underline;text-underline-offset:4px}
+  .sdr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .sdr a{display:flex;flex-direction:column;gap:3px;font-size:12px}
+  .sdr .ph{aspect-ratio:1;background:#fff;border-radius:10px;overflow:hidden;display:block}
+  .sdr .ph img{width:100%;height:100%;object-fit:contain}
+  .sdr .p{font-size:14px;font-weight:600;margin-top:4px}
+  .sdr .s{color:rgba(255,255,255,.55)}
+  .sheet{width:min(720px,100vw);border-radius:24px;bottom:4vh;max-height:88vh}
+  .grid{grid-template-columns:repeat(3,1fr)}
+}

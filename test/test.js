@@ -126,7 +126,7 @@ New pieces look like real products you could order: correct proportions, visible
 }
 async function see(afterUrl, wish) {
   const prompt = `Image 1 is a redesigned room, image 2 the original photo. The person's wish was: "${wish}".
-List the pieces in image 1 a shopper would want to buy, at most 5: the pieces the wish asked for first, then other new or changed pieces, then striking pieces that stayed. Furniture, rugs, lamps, curtains, cushions, plants, art. Never walls, floors, windows, doors or built-ins.
+List every piece in image 1 a shopper could buy, at most 10: the pieces the wish asked for first, then other new or changed pieces, then the rest. Include furniture, rugs, lamps, curtains, and the small things too: cushions, throws/blankets, plants (as artificial plant or plant pot), vases, bowls, candles, mirrors, wall art, baskets, books are not needed. Never walls, floors, windows, doors, radiators or built-ins. Each piece once.
 For each piece return:
 - "name": short German name, e.g. "Sofa", "Teppich", "Stehleuchte"
 - "query": German shop search phrase with type, colour, material and shape, e.g. "Sofa 3-Sitzer Bouclé beige". If the wish states a budget for this piece, end with "bis N €".
@@ -140,7 +140,7 @@ Return JSON {"items":[...]}.`;
   ], { responseMimeType: 'application/json', temperature: 0, thinkingConfig: { thinkingLevel: 'minimal' } });
   const txt = (j?.candidates?.[0]?.content?.parts || []).filter(p => p.text && !p.thought).map(p => p.text).join('');
   const out = JSON.parse(txt);
-  return (out.items || []).filter(i => i && i.query && Array.isArray(i.box) && i.box.length === 4).slice(0, 5);
+  return (out.items || []).filter(i => i && i.query && Array.isArray(i.box) && i.box.length === 4).slice(0, 10);
 }
 async function crop(url, box) {
   const img = await loadImg(url);
@@ -195,6 +195,11 @@ async function start(wish) {
   if (!v.items.length) { $('finding').hidden = true; return; }
   await Promise.all(v.items.slice(0, 4).map(it => shop(url, it).then(() => { if (versions[cur] === v) { drawDots(); drawLook(); } })));
   v.items = v.items.filter(it => !it.done || it.results.length);
+  // the rest is searched in the background, one after the other
+  for (const it of v.items.filter(x => !x.done && !x.busy)) {
+    if (versions[cur] !== v) break;
+    await lazyShop(v, it);
+  }
   if (versions[cur] === v) { $('finding').hidden = true; drawDots(); drawLook(); }
 }
 function fail(msg, retry) {
@@ -226,6 +231,14 @@ $('varList').addEventListener('click', e => {
   const i = e.target.dataset?.i; if (i == null || busy) return;
   cur = +i; render(); $('finding').hidden = true;
 });
+async function lazyShop(v, it) {
+  if (it.done) return;
+  if (!it.busy) it.busy = shop(v.url, it).then(() => {
+    if (!it.results.length) v.items = v.items.filter(x => x !== it);
+    if (versions[cur] === v) { drawDots(); drawLook(); }
+  });
+  return it.busy;
+}
 function minPrice(it) { return it.results && it.results.length ? Math.min(...it.results.map(p => p.price)) : 0; }
 function drawDots() {
   const v = versions[cur]; if (!v) return;
@@ -241,8 +254,13 @@ function drawDots() {
 }
 $('dots').addEventListener('click', e => {
   const b = e.target.closest('[data-i]'); if (!b) return;
-  const it = versions[cur].items[b.dataset.i];
-  if (!it.done) return;
+  const v = versions[cur], it = v.items[b.dataset.i];
+  if (!it) return;
+  if (!it.done) {
+    b.classList.add('load');
+    lazyShop(v, it).then(() => { b.classList.remove('load'); if (it.results.length) openSheet([it]); });
+    return;
+  }
   openSheet([it]);
 });
 function drawLook() {
@@ -250,9 +268,23 @@ function drawLook() {
   if (!items.length) { $('look').hidden = true; return; }
   const all = items.flatMap(it => it.results);
   $('circ').innerHTML = items.slice(0, 4).map(it => `<img src="${esc(it.results[0].image)}" alt="">`).join('');
-  $('lookText').innerHTML = `${all.length > 4 ? `+${all.length - Math.min(4, items.length)} · ` : ''}ab <b>${euro(Math.min(...all.map(p => p.price)))}</b>`;
+  const tops = items.map(it => it.results[0].price);
+  $('lookText').innerHTML = `${items.length} ${items.length === 1 ? 'Teil' : 'Teile'} · ${all.length} Produkte`;
+  drawSide(items);
   $('look').hidden = false;
 }
+// Desktop: the pieces and their best matches next to the picture
+function drawSide(items) {
+  const side = $('side'); if (!side) return;
+  side.innerHTML = items.map((it, i) => `<div class="sd"><div class="sdh"><b>${esc(it.name)}</b><button type="button" data-i="${versions[cur].items.indexOf(it)}">Alle ${it.results.length} →</button></div>
+    <div class="sdr">${it.results.slice(0, 3).map(p => `<a href="${esc(p.link)}" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="ph"><img src="${esc(p.image)}" alt="" loading="lazy"></span><span class="p">${euro(p.price)}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)}</span></a>`).join('')}</div></div>`).join('');
+}
+$('side') && $('side').addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]');
+  if (b) { const it = versions[cur].items[b.dataset.i]; if (it) openSheet([it]); return; }
+  const a = e.target.closest('a[data-shop]');
+  if (a) try { fetch(PROXY + '/click', { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ shop: a.dataset.shop, where: 'test', q: versions[cur]?.wish || '', title: a.dataset.title }) }); } catch {}
+});
 $('look').addEventListener('click', () => openSheet(versions[cur].items.filter(it => it.results && it.results.length)));
 
 // ── Produkt-Fenster ──────────────────────────────────────────────
