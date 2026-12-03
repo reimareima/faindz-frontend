@@ -275,7 +275,7 @@ a{color:inherit;text-decoration:none}
 .amzl{margin:0 0 18px;text-align:center;font-size:14px;color:rgba(255,255,255,.6)}
 .amzl a{color:#fff;text-decoration:underline;text-underline-offset:4px}
 /* room for the floating input at the bottom */
-#sResult.on{padding-bottom:150px}
+#sResult.on{padding-bottom:24px}
 @media (max-width:999px){#sResult .below{padding-bottom:0}}
 .adl{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-left:10px;vertical-align:middle}
 .disc{display:none}
