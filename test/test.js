@@ -365,8 +365,8 @@ function drawSide() {
     if (it.done && !it.results.length) return;
     if (!it.done && !it.busy) { later.push(i); return; }
     const fresh = it.done && !it.shown; if (it.done) it.shown = true;
-    h += `<div class="sd${fresh ? ' in' : ''}"><div class="sdh"><b>${esc(it.name)}</b>${it.done ? `<button type="button" data-i="${i}">Alle ${it.results.length} →</button>` : '<span class="sdw">wird gesucht</span>'}</div>
-      <div class="sdr">${it.done ? it.results.slice(0, 16).map(card).join('') + `<a class="amz" href="${esc(AMZ(it.query))}" target="_blank" rel="sponsored noopener" data-shop="amazon" data-title="${esc(it.query)}"><span class="ph"><span>Mehr ${esc(it.name)}<br>bei Amazon</span><em>→</em></span><span class="s">Amazon · Anzeige</span></a>` : ghost + ghost + ghost}</div></div>`;
+    h += `<div class="sd${fresh ? ' in' : ''}"><div class="sdh"><b>${esc(it.name)}</b>${it.done ? `<span class="sda"><a class="amzh" href="${esc(AMZ(it.query))}" target="_blank" rel="sponsored noopener" data-shop="amazon" data-title="${esc(it.query)}">Amazon ↗</a><button type="button" data-i="${i}">Alle ${it.results.length} →</button></span>` : '<span class="sdw">wird gesucht</span>'}</div>
+      <div class="sdr">${it.done ? it.results.slice(0, 16).map(card).join('') : ghost + ghost + ghost}</div></div>`;
   });
   const searching = v.items.filter(it => it.busy && !it.done).length;
   if (searching) h = `<div class="sst small"><span class="pulse"></span><div><b>Wir suchen passende Produkte in unseren Partnershops …</b></div></div>` + h;
@@ -439,7 +439,7 @@ function drawSheet() {
   const head = `<div class="sh"><img src="${esc(it0.results[0].image)}" alt=""><div><h3>${one ? esc(it0.name) + ' wie im Bild' : 'Alles aus dem Bild'}</h3><small>${total} Treffer · ${shopsN} ${shopsN === 1 ? 'Shop' : 'Shops'}</small></div></div>`;
   const sorts = `<div class="sorts">${[['match', 'Ähnlichste'], ['price', 'Günstigste'], ['u500', 'bis 500 €']].map(([k, t]) => `<button type="button" data-s="${k}" class="${k === sort ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   const body = one ? cards(it0.results) : sheetItems.map(it => `<div class="sec">${esc(it.name)}</div>${cards(it.results)}`).join('');
-  $('sheetBody').innerHTML = head + sorts + (one && it0.note ? `<p class="empty">${esc(it0.note)}</p>` : '') + body + (one && it0.query ? `<a class="amzl" href="${esc(AMZ(it0.query))}" target="_blank" rel="sponsored noopener">Mehr ${esc(it0.name)} bei Amazon suchen →</a>` : '') + '<p class="ad">Anzeige · Wir bekommen eine kleine Provision, für dich ändert sich der Preis nicht.</p>';
+  $('sheetBody').innerHTML = head + sorts + (one && it0.note ? `<p class="empty">${esc(it0.note)}</p>` : '') + body + (one && it0.query ? `<p class="amzl">Nicht das Richtige dabei? <a href="${esc(AMZ(it0.query))}" target="_blank" rel="sponsored noopener">Bei Amazon weitersuchen ↗</a></p>` : '') + '<p class="ad">Anzeige · Wir bekommen eine kleine Provision, für dich ändert sich der Preis nicht.</p>';
 }
 $('sheetBody').addEventListener('click', e => {
   const s = e.target.closest('[data-s]');
