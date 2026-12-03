@@ -74,7 +74,23 @@ $('startText').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.sh
 $('startText').addEventListener('input', e => $('startSend').classList.toggle('on', !!e.target.value.trim()));
 $('useExample').addEventListener('click', () => takePhoto('/test/img/beispiel.jpg'));
 $('wishCancel').addEventListener('click', () => show('sStart'));
-$('newRoom').addEventListener('click', () => { versions = []; cur = -1; $('wishText').value = ''; show('sStart'); });
+// Start over only after a second tap: the result would be gone
+$('newRoom').addEventListener('click', () => {
+  const b = $('newRoom');
+  if (!b.classList.contains('sure')) {
+    b.classList.add('sure'); b.textContent = 'Dein Ergebnis geht dabei verloren. Nochmal tippen zum Neustart';
+    setTimeout(() => { b.classList.remove('sure'); b.textContent = 'Anderen Raum gestalten'; }, 4000);
+    return;
+  }
+  b.classList.remove('sure'); b.textContent = 'Anderen Raum gestalten';
+  versions = []; cur = -1; $('wishText').value = ''; show('sStart');
+});
+$('saveImg').addEventListener('click', () => {
+  const v = versions[cur]; if (!v) return;
+  const a = document.createElement('a');
+  a.href = v.url; a.download = 'faindz-raum.jpg';
+  document.body.appendChild(a); a.click(); a.remove();
+});
 
 // ── Wunsch ───────────────────────────────────────────────────────
 $('styles').innerHTML = STYLES.map(([n, img], i) =>
