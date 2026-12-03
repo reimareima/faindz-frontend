@@ -307,3 +307,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .legal{padding-bottom:4px}
 .bottom{padding-bottom:calc(env(safe-area-inset-bottom) + 30px)}
 #sResult.on~.disc{padding-bottom:calc(env(safe-area-inset-bottom) + 130px)}
+
+/* phone result screen: header above the picture, rows that never push wider
+   than the screen, and room under everything for the floating input */
+@media (max-width:999px){
+  #sResult.on{padding-top:calc(env(safe-area-inset-top) + 64px);padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
+  #sResult .top.fixed{position:fixed;background:#12100e}
+  #sResult .stage{border-radius:0}
+  #sResult .below,#sResult .side,.picks,.sd{min-width:0;width:100%;align-self:stretch}
+  .picks{margin:8px 0 0;text-align:left}
+  .picks .pkh{padding:0 16px}
+  .sdr{min-width:0;max-width:100%}
+  #sResult .side{padding-top:22px}
+  #sResult .side:empty{display:none}
+}
+#sResult.busy #saveImg{visibility:hidden}
