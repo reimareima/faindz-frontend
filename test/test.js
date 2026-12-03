@@ -253,7 +253,8 @@ function drawDots() {
   $('dots').innerHTML = v.items.map((it, i) => {
     if (it.done && !it.results.length) return '';
     const cx = (it.box[1] + it.box[3]) / 20, cy = (it.box[0] + it.box[2]) / 20;
-    const tag = i === first ? `<button class="tag" data-i="${i}" style="left:${cx}%;top:${cy}%"><img src="${esc(it.results[0].image)}" alt=""><span class="tn">${esc(it.name)}</span><b>ab ${euro(minPrice(it))}</b></button>` : '';
+    const side = cx > 70 ? ' r' : cx < 30 ? ' l' : '';
+    const tag = i === first ? `<button class="tag${side}" data-i="${i}" style="left:${cx}%;top:${cy}%"><img src="${esc(it.results[0].image)}" alt=""><span class="tn">${esc(it.name)}</span><b>ab ${euro(minPrice(it))}</b></button>` : '';
     return `<button class="dot" data-i="${i}" style="left:${cx}%;top:${cy}%" aria-label="${esc(it.name)}"></button>${tag}`;
   }).join('');
 }
