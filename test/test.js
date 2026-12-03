@@ -332,6 +332,7 @@ function setStage(after, before, wait, text) {
   if (before) { $('imgBefore').src = before; $('cmpImg').src = before; }
   st.classList.remove('before'); $('cmp').setAttribute('aria-pressed', 'false'); $('cmp').querySelector('span').textContent = 'Vorher';
   st.classList.toggle('wait', !!wait);
+  $('sResult').classList.toggle('busy', !!wait);
   if (text) $('busyText').textContent = text;
 }
 function render() {
