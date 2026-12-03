@@ -204,11 +204,7 @@ async function start(wish) {
   if (!v.items.length) { $('finding').hidden = true; return; }
   await Promise.all(v.items.slice(0, 4).map(it => shop(url, it).then(() => { if (versions[cur] === v) { drawDots(); drawLook(); } })));
   v.items = v.items.filter(it => !it.done || it.results.length);
-  // the rest is searched in the background, one after the other
-  for (const it of v.items.filter(x => !x.done && !x.busy)) {
-    if (versions[cur] !== v) break;
-    await lazyShop(v, it);
-  }
+  // the other pieces get a dot; they are searched only when someone taps it (costs)
   if (versions[cur] === v) { $('finding').hidden = true; drawDots(); drawLook(); }
 }
 function fail(msg, retry) {
