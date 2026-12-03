@@ -195,15 +195,13 @@ a{color:inherit;text-decoration:none}
 .sdr .t{font-size:12px;line-height:1.3;color:rgba(255,255,255,.75);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sdr .p{font-size:15px;font-weight:600}
 .sdr .s{color:rgba(255,255,255,.55)}
-.sdl{margin:0 16px;align-self:flex-start;display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:14px}
 .side .ad{padding:0 16px}
 #sResult .look{display:none}
 #sResult{padding-bottom:0}
 @media (max-width:999px){.dots{display:none}}
 @media (min-width:1000px){
   #sResult .side{padding:18px 0 110px}
-  .sdh,.sdr,.sdl,.side .ad{padding-left:0;padding-right:0}
-  .sdl{margin:0}
+  .sdh,.sdr,.side .ad,.sdm{padding-left:0;padding-right:0}
   /* Desktop: like before, three per piece in a grid, no titles */
   .sdh b{font-size:22px}
   .sdh button{font-size:13px;color:rgba(255,255,255,.7);text-underline-offset:4px}
@@ -232,3 +230,25 @@ a{color:inherit;text-decoration:none}
 }
 .tag{width:max-content;max-width:none}
 .tn{white-space:nowrap}
+
+/* calmer list: more air, soft entrances, placeholders while searching */
+.side{gap:40px;padding-top:30px}
+.sd{gap:16px}
+.sd.in{animation:fadeup .5s ease-out both}
+.sd.in .sdr a{animation:fadeup .45s ease-out both}
+.sd.in .sdr a:nth-child(2){animation-delay:.06s}.sd.in .sdr a:nth-child(3){animation-delay:.12s}.sd.in .sdr a:nth-child(4){animation-delay:.18s}
+.sdw{font-size:13px;color:rgba(255,255,255,.45)}
+.gh{flex:0 0 40%;max-width:190px;display:flex;flex-direction:column;gap:8px}
+.gh .ph,.gh .l1,.gh .l2{display:block;border-radius:12px;background:linear-gradient(90deg,#1f1c19 0%,#2a2622 50%,#1f1c19 100%);background-size:200% 100%;animation:shim 1.4s ease-in-out infinite}
+.gh .ph{aspect-ratio:1}
+.gh .l1{height:12px;width:80%;border-radius:6px}
+.gh .l2{height:12px;width:45%;border-radius:6px}
+@keyframes shim{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.sdm{display:flex;flex-direction:column;gap:14px;padding:6px 16px 0;border-top:1px solid rgba(255,255,255,.1);padding-top:26px}
+.sdm>span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.sdm>div{display:flex;flex-wrap:wrap;gap:10px}
+.sdm button{padding:11px 18px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:14px;color:rgba(255,255,255,.9);transition:background .2s,border-color .2s}
+.sdm button:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4)}
+.picks.out{opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .35s}
+.picks{margin-top:10px}
+@media (min-width:1000px){.gh{flex-basis:30%}.sdm{padding-top:22px}}

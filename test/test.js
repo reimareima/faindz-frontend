@@ -245,15 +245,13 @@ async function start(wish) {
     if (cur >= 0) render();
     return;
   }
-  $('picks').hidden = true;
   const v = { url, items: [], wish };
   versions.push(v); cur = versions.length - 1;
   busy = false;
   render();
-  $('finding').hidden = false;
   try { v.items = await see(url, wish); } catch { v.items = []; }
   if (versions[cur] === v) drawDots();
-  if (!v.items.length) { $('finding').hidden = true; return; }
+  if (!v.items.length) { $('picks').hidden = true; return; }
   const first4 = v.items.slice(0, 4).map(it => lazyShop(v, it));
   drawLook();
   await Promise.all(first4);
@@ -336,15 +334,29 @@ function drawLook() {
   $('look').hidden = false;
 }
 // Desktop: the pieces and their best matches next to the picture
+// One row per piece: products to swipe; while searching a soft placeholder row;
+// pieces nobody asked for yet sit at the end as small links ("Auch im Bild").
 function drawSide() {
   const side = $('side'); if (!side) return;
   const v = versions[cur]; if (!v) return;
-  side.innerHTML = v.items.map((it, i) => {
-    if (it.done && !it.results.length) return '';
-    const head = `<div class="sdh"><b>${esc(it.name)}</b>${it.done ? `<button type="button" data-i="${i}">Alle ${it.results.length} →</button>` : ''}</div>`;
-    if (!it.done) return `<div class="sd">${head}<button type="button" class="sdl" data-load="${i}">${it.busy ? '<span class="spin s"></span> Wird gesucht …' : `Passende ${esc(it.name)} zeigen`}</button></div>`;
-    return `<div class="sd">${head}<div class="sdr">${it.results.slice(0, 8).map(p => `<a href="${esc(p.link)}" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="ph"><img src="${esc(p.image)}" alt="" loading="lazy">${p.oldPrice > p.price ? `<i>−${Math.round((1 - p.price / p.oldPrice) * 100)} %</i>` : ''}</span><span class="t">${esc(p.title)}</span><span class="p">${euro(p.price)}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)}</span></a>`).join('')}</div></div>`;
-  }).join('') + (v.items.some(it => it.done && it.results.length) ? '<p class="ad">Anzeige · Wir bekommen eine kleine Provision, für dich ändert sich der Preis nicht.</p>' : '');
+  const card = p => `<a href="${esc(p.link)}" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="ph"><img src="${esc(p.image)}" alt="" loading="lazy">${p.oldPrice > p.price ? `<i>−${Math.round((1 - p.price / p.oldPrice) * 100)} %</i>` : ''}</span><span class="t">${esc(p.title)}</span><span class="p">${euro(p.price)}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)}</span></a>`;
+  const ghost = '<span class="gh"><span class="ph"></span><span class="l1"></span><span class="l2"></span></span>';
+  let h = '', later = [];
+  v.items.forEach((it, i) => {
+    if (it.done && !it.results.length) return;
+    if (!it.done && !it.busy) { later.push(i); return; }
+    const fresh = it.done && !it.shown; if (it.done) it.shown = true;
+    h += `<div class="sd${fresh ? ' in' : ''}"><div class="sdh"><b>${esc(it.name)}</b>${it.done ? `<button type="button" data-i="${i}">Alle ${it.results.length} →</button>` : '<span class="sdw">wird gesucht</span>'}</div>
+      <div class="sdr">${it.done ? it.results.slice(0, 8).map(card).join('') : ghost + ghost + ghost}</div></div>`;
+  });
+  if (later.length) h += `<div class="sdm"><span>Auch im Bild</span><div>${later.map(i => `<button type="button" data-load="${i}">${esc(v.items[i].name)}</button>`).join('')}</div></div>`;
+  if (v.items.some(it => it.done && it.results.length)) h += '<p class="ad">Anzeige · Wir bekommen eine kleine Provision, für dich ändert sich der Preis nicht.</p>';
+  side.innerHTML = h;
+  // the waiting picks stay until the first real matches are there
+  if (v.items.some(it => it.done && it.results.length) && !$('picks').hidden) {
+    $('picks').classList.add('out');
+    setTimeout(() => { $('picks').hidden = true; $('picks').classList.remove('out'); }, 350);
+  }
 }
 $('side') && $('side').addEventListener('click', e => {
   const l = e.target.closest('button[data-load]');
