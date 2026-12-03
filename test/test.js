@@ -50,7 +50,7 @@ async function preparePhoto(src) {
   return { url, data: url.split(',')[1], mime: 'image/jpeg', ar, w: c.width, h: c.height };
 }
 async function takePhoto(src) {
-  try { photo = await preparePhoto(src); versions = []; cur = -1; }
+  try { photo = await preparePhoto(src); versions = []; cur = -1; style = null; document.querySelectorAll('.st.sel').forEach(x => x.classList.remove('sel')); }
   catch { alert('Das Foto ließ sich nicht öffnen. Bitte ein anderes probieren.'); return; }
   $('wishBg').src = photo.url;
   $('wishThumb').src = photo.url;
@@ -78,16 +78,25 @@ $('newRoom').addEventListener('click', () => { versions = []; cur = -1; $('wishT
 // ── Wunsch ───────────────────────────────────────────────────────
 $('styles').innerHTML = STYLES.map(([n, img], i) =>
   `<button class="st" type="button" data-i="${i}"><img src="/test/img/${img}.jpg" alt=""><span>${esc(n)}</span></button>`).join('');
+// A style is only chosen with a tap; the arrow starts. The text field can add to it.
+let style = null;
 $('styles').addEventListener('click', e => {
   const b = e.target.closest('.st'); if (!b) return;
-  const [n, , d] = STYLES[b.dataset.i];
-  const extra = $('wishText').value.trim();
-  start(`Den ganzen Raum im Stil ${n} gestalten (${d}).${extra ? ' Außerdem: ' + extra : ''}`, `Stil: ${n}`);
+  const i = +b.dataset.i;
+  style = style === i ? null : i;
+  document.querySelectorAll('.st').forEach(x => x.classList.toggle('sel', +x.dataset.i === style));
+  $('wishText').placeholder = style === null ? 'z. B. „nur neues Sofa, beige, bis 800 €“' : `${STYLES[style][0]}, und noch was dazu? (optional)`;
+  $('wishSend').classList.add('on');
 });
 $('wishSend').addEventListener('click', () => {
   const t = $('wishText').value.trim();
+  if (style !== null) {
+    const [n, , d] = STYLES[style];
+    start(`Den ganzen Raum im Stil ${n} gestalten (${d}).${t ? ' Außerdem: ' + t : ''}`);
+    return;
+  }
   if (!t) { $('wishText').focus(); $('wishText').placeholder = 'Schreib kurz, was neu soll, oder tipp einen Stil an'; return; }
-  start(t, t);
+  start(t);
 });
 $('wishText').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('wishSend').click(); } });
 
