@@ -7,7 +7,7 @@
 <title>faindz · Test</title>
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/test/test.css?v=4">
+<link rel="stylesheet" href="/test/test.css?v=5">
 </head>
 <body>
 
@@ -67,10 +67,9 @@
   <div class="stage" id="stage">
     <img id="imgAfter" alt="Nachher">
     <img id="imgBefore" alt="Vorher">
-    <div class="split" id="split"><span>⇆</span></div>
     <div class="dots" id="dots"></div>
     <div class="busy" id="busy"><div class="spin"></div><b id="busyText">Dein Raum wird gestaltet …</b><small>Dauert etwa 20 Sekunden</small></div>
-    <div class="tags"><span>Vorher</span><span>Nachher</span></div>
+    <button class="cmp" id="cmp" type="button" aria-pressed="false"><img id="cmpImg" alt=""><span>Vorher</span></button>
   </div>
   <div class="below">
     <div class="err" id="err" hidden></div>
@@ -97,6 +96,6 @@
   </div>
 </div>
 
-<script src="/test/test.js?v=4"></script>
+<script src="/test/test.js?v=5"></script>
 </body>
 </html>

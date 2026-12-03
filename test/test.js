@@ -215,14 +215,14 @@ function setStage(after, before, wait, text) {
   const st = $('stage');
   st.style.aspectRatio = `${photo.w} / ${photo.h}`;
   $('imgAfter').src = after;
-  if (before) $('imgBefore').src = before;
+  if (before) { $('imgBefore').src = before; $('cmpImg').src = before; }
+  st.classList.remove('before'); $('cmp').setAttribute('aria-pressed', 'false'); $('cmp').querySelector('span').textContent = 'Vorher';
   st.classList.toggle('wait', !!wait);
   if (text) $('busyText').textContent = text;
 }
 function render() {
   const v = versions[cur];
   setStage(v.url, photo.url, false);
-  $('stage').style.setProperty('--x', '22%');
   drawDots(); drawLook();
   $('vars').hidden = versions.length < 2;
   $('varList').innerHTML = versions.map((x, i) => `<img src="${x.url}" data-i="${i}" class="${i === cur ? 'cur' : ''}" alt="Variante ${i + 1}">`).join('');
@@ -331,20 +331,13 @@ $('sheetBody').addEventListener('click', e => {
   }
 });
 
-// ── Vorher/Nachher-Schieber ──────────────────────────────────────
-{
-  const st = $('stage');
-  let drag = false;
-  const move = e => {
-    const r = st.getBoundingClientRect();
-    const x = Math.max(0, Math.min(1, ((e.touches ? e.touches[0].clientX : e.clientX) - r.left) / r.width));
-    st.style.setProperty('--x', (x * 100).toFixed(1) + '%');
-  };
-  st.addEventListener('pointerdown', e => { if (e.target.closest('.dot,.tag') || st.classList.contains('wait')) return; drag = true; move(e); st.setPointerCapture(e.pointerId); });
-  st.addEventListener('pointermove', e => { if (drag) move(e); });
-  st.addEventListener('pointerup', () => { drag = false; });
-  st.addEventListener('pointercancel', () => { drag = false; });
-}
+// ── Vorher/Nachher: ein Tipp auf das kleine Bild wechselt ──
+$('cmp').addEventListener('click', () => {
+  const on = $('stage').classList.toggle('before');
+  $('cmp').setAttribute('aria-pressed', on);
+  $('cmp').querySelector('span').textContent = on ? 'Nachher' : 'Vorher';
+  $('cmpImg').src = on ? versions[cur].url : photo.url;
+});
 
 // ── Weiter ändern ────────────────────────────────────────────────
 $('ask').addEventListener('submit', e => {
