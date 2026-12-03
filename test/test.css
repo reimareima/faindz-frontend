@@ -322,3 +322,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   #sResult .side:empty{display:none}
 }
 #sResult.busy #saveImg{visibility:hidden}
+
+/* the Faindz F instead of a pink dot, breathing softly */
+.pulse{flex:0 0 auto;width:auto;height:auto;margin-top:0;border-radius:0;background:none;box-shadow:none;font-family:'Fraunces','Times New Roman',Georgia,serif;font-variation-settings:"opsz" 144,"SOFT" 50;font-size:28px;line-height:1;color:#fff;animation:breathe 1.8s ease-in-out infinite}
+.sst.small .pulse{margin-top:0;width:auto;height:auto;font-size:20px}
+@keyframes breathe{0%,100%{opacity:.25;transform:scale(.94)}50%{opacity:1;transform:scale(1)}}

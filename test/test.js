@@ -401,7 +401,7 @@ function drawSide() {
   let h = '', later = [];
   if (v.detecting) {
     const ghost = '<span class="gh"><span class="ph"></span><span class="l1"></span><span class="l2"></span></span>';
-    side.innerHTML = `<div class="sst"><span class="pulse"></span><div><b>Wir suchen die Möbel aus deinem Bild</b><small>Sofa, Tisch, Lampe … gleich siehst du, wo es sie gibt.</small></div></div>
+    side.innerHTML = `<div class="sst"><span class="pulse">F</span><div><b>Wir suchen die Möbel aus deinem Bild</b><small>Sofa, Tisch, Lampe … gleich siehst du, wo es sie gibt.</small></div></div>
       <div class="sd"><div class="sdh"><span class="gt"></span></div><div class="sdr">${ghost + ghost + ghost}</div></div>`;
     return;
   }
@@ -413,7 +413,7 @@ function drawSide() {
       <div class="sdr">${it.done ? it.results.slice(0, 16).map(card).join('') : ghost + ghost + ghost}</div></div>`;
   });
   const searching = v.items.filter(it => it.busy && !it.done).length;
-  if (searching) h = `<div class="sst small"><span class="pulse"></span><div><b>Wir suchen passende Produkte in unseren Partnershops …</b></div></div>` + h;
+  if (searching) h = `<div class="sst small"><span class="pulse">F</span><div><b>Wir suchen passende Produkte in unseren Partnershops …</b></div></div>` + h;
   if (later.length) h += `<div class="sdm"><span>Auch im Bild</span><div>${later.map(i => `<button type="button" data-load="${i}">${esc(v.items[i].name)}</button>`).join('')}</div></div>`;
   if (v.items.some(it => it.done && it.results.length)) h += '<p class="ad">Anzeige · Wir bekommen eine kleine Provision, für dich ändert sich der Preis nicht.</p>';
   side.innerHTML = h;
