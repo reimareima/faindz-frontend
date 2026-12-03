@@ -52,7 +52,7 @@ async function preparePhoto(src) {
 }
 async function takePhoto(src) {
   try { photo = await preparePhoto(src); versions = []; cur = -1; style = null; document.querySelectorAll('.st.sel').forEach(x => x.classList.remove('sel')); }
-  catch { alert('Das Foto ließ sich nicht öffnen. Bitte ein anderes probieren.'); return; }
+  catch { alert('Das Foto ließ sich nicht öffnen. Bitte ein JPG oder PNG nehmen, oder das Foto einmal als JPG speichern.'); return; }
   $('wishBg').src = photo.url;
   $('wishThumb').src = photo.url;
   const t = $('startText').value.trim();
@@ -60,13 +60,28 @@ async function takePhoto(src) {
   show('sWish');
   setTimeout(() => $('wishText').focus({ preventScroll: true }), 50);
 }
-$('file').addEventListener('change', e => {
-  const f = e.target.files && e.target.files[0];
+// iPhone photos (HEIC): browsers other than Safari can't open them, so they
+// are turned into JPEG first (same converter as the old app)
+function loadHeic() {
+  return window.heic2any ? Promise.resolve() : new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = '/vendor/heic2any.min.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc);
+  });
+}
+$('file').addEventListener('change', async e => {
+  let f = e.target.files && e.target.files[0];
+  e.target.value = '';
   if (!f) return;
+  if (f.size > 25 * 1024 * 1024) { alert('Das Foto ist zu groß (über 25 MB). Bitte ein kleineres nehmen.'); return; }
+  if (/\.(heic|heif)$/i.test(f.name || '') || /image\/hei[cf]/.test(f.type)) {
+    try {
+      await loadHeic();
+      const out = await window.heic2any({ blob: f, toType: 'image/jpeg', quality: 0.9 });
+      f = Array.isArray(out) ? out[0] : out;
+    } catch (err) { /* Safari can open HEIC itself; otherwise the error below */ }
+  }
   const r = new FileReader();
   r.onload = () => takePhoto(r.result);
   r.readAsDataURL(f);
-  e.target.value = '';
 });
 const pick = () => $('file').click();
 ['startPlus', 'startPhoto', 'startSend', 'wishPlus'].forEach(id => $(id).addEventListener('click', pick));
@@ -182,6 +197,7 @@ async function gemini(model, parts, cfg) {
     body: JSON.stringify({ model, body: { contents: [{ parts }], generationConfig: cfg } }),
   });
   if (r.status === 429) throw new Error('limit');
+  if (r.status === 503 || r.status === 502 || r.status === 504) throw new Error('busy');
   if (!r.ok) throw new Error('gemini ' + r.status);
   return r.json();
 }
@@ -260,6 +276,7 @@ async function shop(url, item) {
 async function start(wish) {
   if (busy) return;
   busy = true;
+  try { window.va && window.va('event', { name: 'generate', data: { kind: startStyle != null ? 'style' : cur >= 0 ? 'edit' : 'text' } }); } catch {}
   show('sResult');
   setStage(cur >= 0 ? versions[cur].url : photo.url, null, true, cur >= 0 ? 'Wird geändert …' : 'Dein Raum wird gestaltet …');
   $('side').innerHTML = '';
@@ -271,7 +288,13 @@ async function start(wish) {
     url = await paint(base ? base.split(',')[1] : photo.data, wish, !base);
   } catch (e) {
     busy = false;
-    fail(e.message === 'limit' ? 'Gerade sind zu viele Anfragen auf einmal. Bitte in einer Minute nochmal.' : 'Das hat leider nicht geklappt.', () => start(wish));
+    const msg = e.message === 'limit' ? 'Gerade sind zu viele Anfragen auf einmal. Bitte in einer Minute nochmal.'
+      : e.message === 'busy' ? 'Der Bilddienst ist gerade überlastet. Bitte gleich nochmal versuchen.'
+      : e.message === 'noimage' ? 'Daraus konnte kein Bild entstehen. Versuch es mit einem anderen Wunsch oder Foto.'
+      : !navigator.onLine ? 'Keine Internetverbindung. Bitte prüfen und nochmal versuchen.'
+      : 'Das hat leider nicht geklappt. Bitte nochmal versuchen.';
+    try { window.va && window.va('event', { name: 'gen_fail', data: { why: e.message } }); } catch {}
+    fail(msg, () => start(wish));
     if (cur >= 0) render();
     return;
   }
