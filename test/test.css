@@ -230,3 +230,5 @@ a{color:inherit;text-decoration:none}
   .picks .sdr .t{display:-webkit-box}
   .picks .sdr .ph i{display:block}
 }
+.tag{width:max-content;max-width:none}
+.tn{white-space:nowrap}
