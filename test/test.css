@@ -329,3 +329,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @keyframes breathe{0%,100%{opacity:.25;transform:scale(.94)}50%{opacity:1;transform:scale(1)}}
 .sdr{scroll-padding-inline:16px}
 @media (min-width:1000px){.sdr{scroll-padding-inline:0}}
+
+/* signature pink (#e91e63) for the actions */
+.plus{padding:0;line-height:0}
+.plus svg{display:block}
+.send.on{background:#e91e63;color:#fff}
+.send.inv{background:#e91e63;color:#fff}
+.st.sel{box-shadow:0 0 0 2px #e91e63}
+.st.sel:before{background:#e91e63;color:#fff}
+.sdh>button{text-decoration-color:#e91e63}
+.sdm button:hover{border-color:#e91e63}
+.cmp[aria-pressed="true"]{background:#e91e63;color:#fff}
+.again button{text-decoration-color:#e91e63}
