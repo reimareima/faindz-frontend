@@ -365,7 +365,7 @@ function drawSide() {
     if (it.done && !it.results.length) return;
     if (!it.done && !it.busy) { later.push(i); return; }
     const fresh = it.done && !it.shown; if (it.done) it.shown = true;
-    h += `<div class="sd${fresh ? ' in' : ''}"><div class="sdh"><b>${esc(it.name)}</b>${it.done ? `<span class="sda"><a class="amzh" href="${esc(AMZ(it.query))}" target="_blank" rel="sponsored noopener" data-shop="amazon" data-title="${esc(it.query)}">Amazon ↗</a><button type="button" data-i="${i}">Alle ${it.results.length} →</button></span>` : '<span class="sdw">wird gesucht</span>'}</div>
+    h += `<div class="sd${fresh ? ' in' : ''}"><div class="sdh"><b>${esc(it.name)}<small class="adl">Anzeige</small></b>${it.done ? `<span class="sda"><a class="amzh" href="${esc(AMZ(it.query))}" target="_blank" rel="sponsored noopener" data-shop="amazon" data-title="${esc(it.query)}">Amazon ↗</a><button type="button" data-i="${i}">Alle ${it.results.length} →</button></span>` : '<span class="sdw">wird gesucht</span>'}</div>
       <div class="sdr">${it.done ? it.results.slice(0, 16).map(card).join('') : ghost + ghost + ghost}</div></div>`;
   });
   const searching = v.items.filter(it => it.busy && !it.done).length;
