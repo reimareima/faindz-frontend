@@ -79,7 +79,7 @@ $('newRoom').addEventListener('click', () => { versions = []; cur = -1; $('wishT
 $('styles').innerHTML = STYLES.map(([n, img], i) =>
   `<button class="st" type="button" data-i="${i}"><img src="/test/img/${img}.jpg" alt=""><span>${esc(n)}</span></button>`).join('');
 // A style is only chosen with a tap; the arrow starts. The text field can add to it.
-let style = null;
+let style = null, startStyle = null;
 $('styles').addEventListener('click', e => {
   const b = e.target.closest('.st'); if (!b) return;
   const i = +b.dataset.i;
@@ -92,13 +92,62 @@ $('wishSend').addEventListener('click', () => {
   const t = $('wishText').value.trim();
   if (style !== null) {
     const [n, , d] = STYLES[style];
+    startStyle = style;
     start(`Den ganzen Raum im Stil ${n} gestalten (${d}).${t ? ' Außerdem: ' + t : ''}`);
     return;
   }
   if (!t) { $('wishText').focus(); $('wishText').placeholder = 'Schreib kurz, was neu soll, oder tipp einen Stil an'; return; }
+  startStyle = null;
   start(t);
 });
 $('wishText').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('wishSend').click(); } });
+
+// ── Während der Wartezeit: Lieblingsstücke aus dem Partnershop (kostet nichts) ──
+const COLL = { 0: 'skandinavisch', 1: 'japandi', 2: 'dunkel-und-gemuetlich', 3: '80er-revival', 4: 'orientalisch' };
+const COLL_NAME = { skandinavisch: 'Skandi', japandi: 'Japandi', 'dunkel-und-gemuetlich': 'Dunkel & warm', '80er-revival': 'Retro', orientalisch: 'Orientalisch', natuerlich: 'Natürlich', minimalistisch: 'Minimalistisch' };
+let picksData = null;
+const loadPicks = () => picksData || (picksData = fetch('/test/picks.json').then(r => r.json()).catch(() => ({})));
+function pickSource(wish, styleIdx) {
+  const w = String(wish || '').toLowerCase();
+  let coll = styleIdx != null ? COLL[styleIdx] : null;
+  if (!coll) {
+    const hit = [[/japandi/, 'japandi'], [/skandi|nordisch/, 'skandinavisch'], [/dunkel|gemütlich|warm/, 'dunkel-und-gemuetlich'], [/retro|80er|70er/, '80er-revival'], [/orient|marokk|boho/, 'orientalisch'], [/natur|holz|rattan|jute/, 'natuerlich'], [/minimal|schlicht|clean/, 'minimalistisch']].find(([re]) => re.test(w));
+    coll = hit ? hit[1] : null;
+  }
+  const kind = /sofa|couch|sessel|stuhl|stühle|bank|hocker|pouf/.test(w) ? 'sitzen' : /tisch|sideboard|regal|kommode|lowboard/.test(w) ? 'tische' : /lampe|leuchte|licht/.test(w) ? 'licht' : /teppich/.test(w) ? 'teppiche' : /deko|vase|kissen|decke|spiegel|bild/.test(w) ? 'deko' : null;
+  return { coll, kind };
+}
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+async function showPicks(wish, styleIdx) {
+  const box = $('picks');
+  box.hidden = true;
+  const all = await loadPicks();
+  const { coll, kind } = pickSource(wish, styleIdx);
+  let pool = coll ? (all[coll] || []) : Object.values(all).flat();
+  if (kind) { const k = pool.filter(p => p.kind === kind); if (k.length >= 4) pool = k; else if (!coll) pool = Object.values(all).flat().filter(p => p.kind === kind); }
+  const list = shuffle(pool.slice()).slice(0, 8);
+  if (!list.length || !$('stage').classList.contains('wait')) return;
+  const title = coll ? `${COLL_NAME[coll]}-Lieblingsstücke` : kind === 'sitzen' ? 'Sofas & Sessel, die wir mögen' : 'Unsere Lieblingsstücke heute';
+  const draw = items => {
+    box.innerHTML = `<div class="pkh"><small>Während wir gestalten</small><b>${esc(title)}</b></div>
+      <div class="sdr">${items.map(p => `<a href="${esc(p.link)}&clickref=warten" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="ph"><img src="${esc(p.image)}" alt="" loading="lazy">${p.oldPrice ? `<i>−${Math.round((1 - p.price / p.oldPrice) * 100)} %</i>` : ''}</span><span class="t">${esc(p.title)}</span><span class="p">${typeof p.price === 'number' ? euro(p.price) : esc(p.price)}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)} · Anzeige</span></a>`).join('')}</div>`;
+    box.hidden = false;
+  };
+  draw(list);
+  // today's prices, and drop what is gone from the feed (feed lookup, no AI)
+  try {
+    const r = await fetch(PROXY + '/shop/prices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: list.map(p => ({ shop: p.shop, link: p.link })) }) });
+    const d = r.ok ? await r.json() : null;
+    if (d && d.ready && $('stage').classList.contains('wait')) {
+      const live = list.map((p, i) => d.results[i] ? { ...p, price: d.results[i].price, oldPrice: d.results[i].oldPrice > d.results[i].price ? d.results[i].oldPrice : 0 } : null).filter(Boolean);
+      if (live.length) draw(live); else box.hidden = true;
+    }
+  } catch {}
+}
+$('picks').addEventListener('click', e => {
+  const a = e.target.closest('a[data-shop]');
+  if (a) try { fetch(PROXY + '/click', { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ shop: a.dataset.shop, where: 'warten', q: '', title: a.dataset.title }) }); } catch {}
+});
 
 // ── Gemini über den Proxy ────────────────────────────────────────
 async function gemini(model, parts, cfg) {
@@ -183,6 +232,8 @@ async function start(wish) {
   busy = true;
   show('sResult');
   setStage(cur >= 0 ? versions[cur].url : photo.url, null, true, cur >= 0 ? 'Wird geändert …' : 'Dein Raum wird gestaltet …');
+  $('side').innerHTML = '';
+  showPicks(wish, startStyle);
   $('err').hidden = true; $('look').hidden = true; $('finding').hidden = true; $('dots').innerHTML = '';
   const base = cur >= 0 ? versions[cur].url : null;
   let url;
@@ -194,6 +245,7 @@ async function start(wish) {
     if (cur >= 0) render();
     return;
   }
+  $('picks').hidden = true;
   const v = { url, items: [], wish };
   versions.push(v); cur = versions.length - 1;
   busy = false;
@@ -208,6 +260,7 @@ async function start(wish) {
   if (versions[cur] === v) { $('finding').hidden = true; drawDots(); drawLook(); }
 }
 function fail(msg, retry) {
+  $('picks').hidden = true;
   const e = $('err');
   e.innerHTML = `${esc(msg)}<br><button type="button">Nochmal versuchen</button>`;
   e.hidden = false;

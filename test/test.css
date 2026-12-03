@@ -216,3 +216,17 @@ a{color:inherit;text-decoration:none}
 }
 .sheetX{position:absolute;right:12px;top:8px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
 .sheet{position:absolute}
+.picks{display:flex;flex-direction:column;gap:12px;margin:4px -16px 0;animation:fadeup .5s ease-out}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+.pkh{display:flex;flex-direction:column;gap:2px;padding:0 16px}
+.pkh small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.pkh b{font-family:Fraunces,serif;font-weight:300;font-size:22px}
+@media (min-width:1000px){
+  .picks{margin:0;grid-column:2}
+  .pkh{padding:0}
+  .picks .sdr{display:flex;overflow-x:auto;padding:0}
+  .picks .sdr a{flex:0 0 42%;display:flex}
+  .picks .sdr a:nth-child(n+4){display:flex}
+  .picks .sdr .t{display:-webkit-box}
+  .picks .sdr .ph i{display:block}
+}
