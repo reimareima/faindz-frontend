@@ -87,7 +87,7 @@
     run();
   });
 
-  var STEPS = ['Wir schauen uns an, was du suchst …', 'Wir durchsuchen über 170.000 Stücke unserer Partnershops …', 'Wir vergleichen die Fotos …', 'Gleich geschafft …'];
+  var STEPS = ['Wir schauen uns an, was du suchst …', 'Wir durchsuchen über 180.000 Stücke unserer Partnershops …', 'Wir vergleichen die Fotos …', 'Gleich geschafft …'];
   function showMsg(html) { results.hidden = false; status.innerHTML = '<p class="fs-msg">' + html + '</p>'; }
 
   var likeOf = null;        // "Mehr wie das hier": the result we search from
