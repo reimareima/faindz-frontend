@@ -115,7 +115,7 @@ function pickSource(wish, styleIdx) {
     const hit = [[/japandi/, 'japandi'], [/skandi|nordisch/, 'skandinavisch'], [/dunkel|gemütlich|warm/, 'dunkel-und-gemuetlich'], [/retro|80er|70er/, '80er-revival'], [/orient|marokk|boho/, 'orientalisch'], [/natur|holz|rattan|jute/, 'natuerlich'], [/minimal|schlicht|clean/, 'minimalistisch']].find(([re]) => re.test(w));
     coll = hit ? hit[1] : null;
   }
-  const kind = /sofa|couch|sessel|stuhl|stühle|bank|hocker|pouf/.test(w) ? 'sitzen' : /tisch|sideboard|regal|kommode|lowboard/.test(w) ? 'tische' : /lampe|leuchte|licht/.test(w) ? 'licht' : /teppich/.test(w) ? 'teppiche' : /deko|vase|kissen|decke|spiegel|bild/.test(w) ? 'deko' : null;
+  const kind = styleIdx != null ? null : /sofa|couch|sessel|stuhl|stühle|bank|hocker|pouf/.test(w) ? 'sitzen' : /tisch|sideboard|regal|kommode|lowboard/.test(w) ? 'tische' : /lampe|leuchte|licht/.test(w) ? 'licht' : /teppich/.test(w) ? 'teppiche' : /deko|vase|kissen|decke|spiegel|bild/.test(w) ? 'deko' : null;
   return { coll, kind };
 }
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -126,7 +126,16 @@ async function showPicks(wish, styleIdx) {
   const { coll, kind } = pickSource(wish, styleIdx);
   let pool = coll ? (all[coll] || []) : Object.values(all).flat();
   if (kind) { const k = pool.filter(p => p.kind === kind); if (k.length >= 4) pool = k; else if (!coll) pool = Object.values(all).flat().filter(p => p.kind === kind); }
-  const list = shuffle(pool.slice()).slice(0, 8);
+  // a mix of kinds (seat, table, light, rug, decor in turn), 14 pieces to scroll
+  const byKind = {};
+  shuffle(pool.slice()).forEach(p => (byKind[p.kind] = byKind[p.kind] || []).push(p));
+  const kinds = shuffle(Object.keys(byKind));
+  let list = [];
+  while (list.length < 14 && kinds.some(k => byKind[k].length)) kinds.forEach(k => { if (byKind[k].length && list.length < 14) list.push(byKind[k].shift()); });
+  if (list.length < 12) {
+    const have = new Set(list.map(p => p.link));
+    list = list.concat(shuffle(Object.values(all).flat().filter(p => !have.has(p.link) && (!kind || p.kind === kind))).slice(0, 14 - list.length));
+  }
   if (!list.length || !$('stage').classList.contains('wait')) return;
   const title = coll ? `${COLL_NAME[coll]}-Lieblingsstücke` : kind === 'sitzen' ? 'Sofas & Sessel, die wir mögen' : 'Unsere Lieblingsstücke heute';
   const draw = items => {
@@ -357,7 +366,7 @@ function drawSide() {
     if (!it.done && !it.busy) { later.push(i); return; }
     const fresh = it.done && !it.shown; if (it.done) it.shown = true;
     h += `<div class="sd${fresh ? ' in' : ''}"><div class="sdh"><b>${esc(it.name)}</b>${it.done ? `<button type="button" data-i="${i}">Alle ${it.results.length} →</button>` : '<span class="sdw">wird gesucht</span>'}</div>
-      <div class="sdr">${it.done ? it.results.slice(0, 8).map(card).join('') + `<a class="amz" href="${esc(AMZ(it.query))}" target="_blank" rel="sponsored noopener" data-shop="amazon" data-title="${esc(it.query)}"><span class="ph"><span>Mehr ${esc(it.name)}<br>bei Amazon</span><em>→</em></span><span class="s">Amazon · Anzeige</span></a>` : ghost + ghost + ghost}</div></div>`;
+      <div class="sdr">${it.done ? it.results.slice(0, 16).map(card).join('') + `<a class="amz" href="${esc(AMZ(it.query))}" target="_blank" rel="sponsored noopener" data-shop="amazon" data-title="${esc(it.query)}"><span class="ph"><span>Mehr ${esc(it.name)}<br>bei Amazon</span><em>→</em></span><span class="s">Amazon · Anzeige</span></a>` : ghost + ghost + ghost}</div></div>`;
   });
   const searching = v.items.filter(it => it.busy && !it.done).length;
   if (searching) h = `<div class="sst small"><span class="pulse"></span><div><b>Wir suchen passende Produkte in unseren Partnershops …</b></div></div>` + h;
