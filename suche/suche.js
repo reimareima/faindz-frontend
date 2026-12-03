@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var PROXY = 'https://reima-proxy-production.up.railway.app';
-  var SHOP = { otto: 'OTTO', hoeffner: 'Höffner', casamoro: 'Casa Moro', teppichde: 'teppich.de', rugvista: 'Rugvista' };
+  var SHOP = { otto: 'OTTO', hoeffner: 'Höffner', lampenwelt: 'Lampenwelt', casamoro: 'Casa Moro', teppichde: 'teppich.de', rugvista: 'Rugvista' };
   var $ = function (id) { return document.getElementById(id); };
   var form = $('fsForm'), input = $('fsInput'), file = $('fsFile'), drop = $('fsDrop');
   var thumb = $('fsThumb'), thumbImg = $('fsThumbImg'), go = $('fsGo');

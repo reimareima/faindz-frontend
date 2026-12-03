@@ -4,7 +4,7 @@ const PROXY = 'https://reima-proxy-production.up.railway.app';
 const IMG_MODEL = 'gemini-nano-banana-2.1';
 const SEE_MODEL = 'gemini-3.5-flash';
 const AMZ = q => `https://www.amazon.de/s?k=${encodeURIComponent(String(q).replace(/\s*bis \d+\s*€/i, ''))}&tag=faindz-21`;
-const SHOPS = { otto: 'OTTO', hoeffner: 'Höffner', teppichde: 'teppich.de', rugvista: 'Rugvista', casamoro: 'Casa Moro' };
+const SHOPS = { otto: 'OTTO', hoeffner: 'Höffner', lampenwelt: 'Lampenwelt', teppichde: 'teppich.de', rugvista: 'Rugvista', casamoro: 'Casa Moro' };
 const STYLES = [
   ['Skandi', 'st-skandi', 'skandinavisch: helles Holz, Weiß und warmes Grau, klare Formen, Leinen und Wolle, viel Licht'],
   ['Japandi', 'st-japandi', 'Japandi: ruhig und aufgeräumt, helles Eichenholz, Beige und Sand, niedrige Möbel, Leinen, Papierleuchten, wenige ausgewählte Dinge'],
