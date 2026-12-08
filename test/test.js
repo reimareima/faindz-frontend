@@ -22,10 +22,20 @@ let versions = [];     // [{ url, items }]
 let cur = -1;
 let busy = false;
 
-function show(id) {
+function show(id, fromHistory) {
   document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id));
   window.scrollTo(0, 0);
+  // the phone's back gesture goes one step back (result → wish → start) instead of leaving faindz
+  if (!fromHistory && (history.state || {}).scr !== id) history.pushState({ scr: id }, '');
 }
+history.replaceState({ scr: 'sStart' }, '');
+window.addEventListener('popstate', e => {
+  if (!$('sheetWrap').hidden) { closeSheet(true); return; }
+  let id = (e.state || {}).scr || 'sStart';
+  if (id === 'sWish' && !photo) id = 'sStart';
+  if (id === 'sResult' && cur < 0 && !busy) id = photo ? 'sWish' : 'sStart';
+  show(id, true);
+});
 
 // ── Foto ─────────────────────────────────────────────────────────
 function closestAR(w, h) {
@@ -100,10 +110,21 @@ $('newRoom').addEventListener('click', () => {
   b.classList.remove('sure'); b.textContent = 'Anderen Raum gestalten';
   versions = []; cur = -1; $('wishText').value = ''; show('sStart');
 });
-$('saveImg').addEventListener('click', () => {
+$('saveImg').addEventListener('click', async () => {
   const v = versions[cur]; if (!v) return;
+  const mime = v.url.slice(5, v.url.indexOf(';')) || 'image/png';
+  const name = 'faindz-raum.' + (mime.includes('jpeg') ? 'jpg' : mime.split('/')[1] || 'png');
+  try {
+    const blob = await (await fetch(v.url)).blob();
+    const file = new File([blob], name, { type: mime });
+    // phones: the share sheet has "Bild sichern" (Fotos); computers: a normal download
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && /iPhone|iPad|Android/i.test(navigator.userAgent)) {
+      await navigator.share({ files: [file] });
+      return;
+    }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
   const a = document.createElement('a');
-  a.href = v.url; a.download = 'faindz-raum.jpg';
+  a.href = v.url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
 });
 
@@ -307,7 +328,10 @@ async function start(wish) {
   try { v.items = await see(url, wish); } catch { v.items = []; }
   v.detecting = false;
   if (versions[cur] === v) drawDots();
-  if (!v.items.length) { $('picks').hidden = true; return; }
+  if (!v.items.length) {
+    if (versions[cur] === v) $('side').innerHTML = '<div class="sst"><div><b>Keine Möbel erkannt</b><small>Zu diesem Bild konnten wir gerade keine passenden Produkte finden. Probier eine Änderung oder ein anderes Foto.</small></div></div>';
+    return;
+  }
   const first4 = v.items.slice(0, 4).map(it => lazyShop(v, it));
   drawLook();
   await Promise.all(first4);
@@ -322,6 +346,7 @@ function fail(msg, retry) {
   e.hidden = false;
   e.querySelector('button').onclick = retry;
   $('stage').classList.remove('wait');
+  $('sResult').classList.remove('busy');
 }
 
 // ── Ergebnis zeichnen ────────────────────────────────────────────
@@ -440,10 +465,16 @@ function openSheet(items) {
   drawSheet();
   $('sheetWrap').hidden = false;
   document.body.style.overflow = 'hidden';
+  history.pushState({ scr: 'sResult', sheet: 1 }, '');
 }
-function closeSheet() { $('sheetWrap').hidden = true; document.body.style.overflow = ''; }
-$('sheetBg').addEventListener('click', closeSheet);
-$('sheetX').addEventListener('click', closeSheet);
+function closeSheet(fromHistory) {
+  if ($('sheetWrap').hidden) return;
+  $('sheetWrap').hidden = true; document.body.style.overflow = '';
+  if (fromHistory !== true && (history.state || {}).sheet) history.back();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+$('sheetBg').addEventListener('click', () => closeSheet());
+$('sheetX').addEventListener('click', () => closeSheet());
 // Swipe the sheet down to close it (only when it is scrolled to the top)
 {
   const sh = $('sheet');
@@ -511,6 +542,7 @@ $('ask').addEventListener('submit', e => {
   const t = $('askText').value.trim();
   if (!t || busy || cur < 0) return;
   $('askText').value = ''; $('askText').blur();
+  startStyle = null;
   start(t);
 });
 })();
