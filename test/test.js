@@ -192,16 +192,18 @@ function pickSource(wish, styleIdx) {
     coll = hit ? hit[1] : null;
   }
   const kind = styleIdx != null ? null : /sofa|couch|sessel|stuhl|stühle|bank|hocker|pouf/.test(w) ? 'sitzen' : /tisch|sideboard|regal|kommode|lowboard/.test(w) ? 'tische' : /lampe|leuchte|licht/.test(w) ? 'licht' : /teppich/.test(w) ? 'teppiche' : /deko|vase|kissen|decke|spiegel|bild/.test(w) ? 'deko' : null;
-  return { coll, kind };
+  // within "sitzen": a wish for a sofa should not show dining chairs, and the other way round
+  const sub = kind !== 'sitzen' ? null : /stuhl|stühle|freischwinger/.test(w) ? /stuhl|freischwinger/i : /hocker|pouf|bank/.test(w) ? /hocker|pouf|sitzw|bank/i : /sofa|couch|sessel/i;
+  return { coll, kind, sub };
 }
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 async function showPicks(wish, styleIdx) {
   const box = $('picks');
   box.hidden = true;
   const all = await loadPicks();
-  const { coll, kind } = pickSource(wish, styleIdx);
+  const { coll, kind, sub } = pickSource(wish, styleIdx);
   let pool = coll ? (all[coll] || []) : Object.values(all).flat();
-  if (kind) { const k = pool.filter(p => p.kind === kind); if (k.length >= 4) pool = k; else if (!coll) pool = Object.values(all).flat().filter(p => p.kind === kind); }
+  if (kind) { const fit = p => p.kind === kind && (!sub || sub.test(p.title)); const k = pool.filter(fit); if (k.length >= 4) pool = k; else if (!coll) pool = Object.values(all).flat().filter(fit); }
   // a mix of kinds (seat, table, light, rug, decor in turn), 14 pieces to scroll
   const byKind = {};
   shuffle(pool.slice()).forEach(p => (byKind[p.kind] = byKind[p.kind] || []).push(p));
@@ -210,10 +212,10 @@ async function showPicks(wish, styleIdx) {
   while (list.length < 14 && kinds.some(k => byKind[k].length)) kinds.forEach(k => { if (byKind[k].length && list.length < 14) list.push(byKind[k].shift()); });
   if (list.length < 12) {
     const have = new Set(list.map(p => p.link));
-    list = list.concat(shuffle(Object.values(all).flat().filter(p => !have.has(p.link) && (!kind || p.kind === kind))).slice(0, 14 - list.length));
+    list = list.concat(shuffle(Object.values(all).flat().filter(p => !have.has(p.link) && (!kind || (p.kind === kind && (!sub || sub.test(p.title)))))).slice(0, 14 - list.length));
   }
   if (!list.length || !$('stage').classList.contains('wait')) return;
-  const title = coll ? `${COLL_NAME[coll]}-Lieblingsstücke` : kind === 'sitzen' ? 'Sofas & Sessel, die wir mögen' : 'Unsere Lieblingsstücke heute';
+  const title = coll ? `${COLL_NAME[coll]}-Lieblingsstücke` : kind === 'sitzen' ? (sub && sub.test('sofa') ? 'Sofas & Sessel, die wir mögen' : 'Sitzplätze, die wir mögen') : 'Unsere Lieblingsstücke heute';
   const draw = items => {
     box.innerHTML = `<div class="pkh"><small>${$('stage').classList.contains('wait') ? 'Während wir gestalten' : 'Bis dahin'}</small><b>${esc(title)}</b></div>
       <div class="sdr">${items.map(p => `<a href="${esc(p.link)}&clickref=warten" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="ph"><img src="${esc(p.image)}" alt="" loading="lazy">${p.oldPrice ? `<i>−${Math.round((1 - p.price / p.oldPrice) * 100)} %</i>` : ''}</span><span class="t">${esc(p.title)}</span><span class="p">${typeof p.price === 'number' ? euro(p.price) : esc(p.price)}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)} · Anzeige</span></a>`).join('')}</div>`;
