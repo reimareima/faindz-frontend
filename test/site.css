@@ -198,3 +198,5 @@ body.fz.fz-text button[type="submit"]{border-radius:0;background:var(--ink);colo
 @media (prefers-reduced-motion:reduce){body.fz .fz-nav a,body.fz .ps-item img{transition:none}}
 @media (min-width:721px){body.fz .cover-text .cover-title,body.fz .era .cover-title,body.fz .try h2{color:#fff}}
 @media (max-width:720px){body.fz .cover-text .pill-white{background:var(--ink);color:#fff}}
+/* the search field shows focus with its outer frame only, no box inside the box */
+body.fz .fs-input:focus,body.fz .fs-input:focus-visible{outline:none;box-shadow:none}
