@@ -532,3 +532,19 @@ $('ask').addEventListener('submit', e => {
   start(t);
 });
 })();
+
+// ── Start page extras ────────────────────────────────────────────
+// header turns solid once the hero is scrolled past
+(() => {
+  const h = $('lpHead'); if (!h) return;
+  const set = () => h.classList.toggle('solid', $('sStart').classList.contains('on') && window.scrollY > window.innerHeight * 0.6);
+  addEventListener('scroll', set, { passive: true }); set();
+})();
+// real pieces from the Japandi look next to the picture
+(async () => {
+  const box = $('lpPicks'); if (!box) return;
+  const d = await loadPicks();
+  const seen = new Set();
+  const items = (d.japandi || []).filter(p => p.image && !seen.has(p.kind) && seen.add(p.kind)).slice(0, 4);
+  box.innerHTML = items.map(p => `<a class="lp-p" href="${esc(p.link)}&clickref=start" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="lp-p-img"><img src="${esc(p.image)}" alt="" loading="lazy"></span><span class="lp-p-row"><b>${esc(p.title)}</b><i>${esc(typeof p.price === 'number' ? euro(p.price) : p.price)}</i></span><span class="lp-p-shop">${esc(SHOPS[p.shop] || p.shop)}</span></a>`).join('');
+})();
