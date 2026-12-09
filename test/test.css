@@ -908,3 +908,4 @@ html,body{background:#fff;color:var(--ed-ink);font-family:var(--ed-sans)}
   .lp-search-f .lp-btn{grid-column:1;grid-row:2;width:100%}
   .lp-cam{grid-column:2;grid-row:2}
 }
+.lp-split-head h2,.lp-tile-t b,.sst b,.sdh b,.pkh b,.sh h3{font-variation-settings:"SOFT" 100,"WONK" 1;font-optical-sizing:auto;letter-spacing:-.01em}

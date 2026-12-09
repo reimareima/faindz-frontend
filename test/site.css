@@ -244,3 +244,9 @@ body.fz .fs-try a{text-decoration-color:var(--sig)}
 body.fz .fs-ways,body.fz .fs-ways *,body.fz .fs-dcard b,body.fz .fs-dcard span,body.fz .fs-dcard s,body.fz .fs-demo-all,body.fz .fs-badge,
 body.fz .fs-sale,body.fz .fs-like,body.fz .fs-split,body.fz .fs-fl,body.fz .fs-input,body.fz .fs-go,body.fz .ps-list-head h2 small{font-family:var(--sans)!important}
 body.fz .ps-list-head h2 small{font-variation-settings:normal}
+/* Fraunces at small sizes: let the optical size follow the text size and open the spacing,
+   otherwise the display cut looks squeezed (card titles, sub headings) */
+body.fz .card .title,body.fz .prose h2,body.fz .ps-style .name,body.fz .next-up .title,body.fz .inline-cta p,
+body.fz .prose > p:first-child,body.fz .fs-try p,body.fz .ps-list-head h2,body.fz .ps-try h2,body.fz .related-head h2,body.fz .shop-head h2{
+  font-variation-settings:"SOFT" 100,"WONK" 1;font-optical-sizing:auto;letter-spacing:-.005em}
+body.fz .card .title{font-size:26px;line-height:1.15}
