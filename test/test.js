@@ -138,7 +138,7 @@ $('saveImg').addEventListener('click', async () => {
 
 // ── Wunsch ───────────────────────────────────────────────────────
 $('styles').innerHTML = STYLES.map(([n, img], i) =>
-  `<button class="st" type="button" data-i="${i}"><img src="/test/img/${img}.jpg" alt=""><span>${esc(n)}</span></button>`).join('');
+  `<button class="st" type="button" data-i="${i}"><img src="/test/img/${img}.jpg?v=2" loading="lazy" alt=""><span>${esc(n)}</span></button>`).join('');
 // A style is only chosen with a tap; the arrow starts. The text field can add to it.
 let style = null, startStyle = null;
 $('styles').addEventListener('click', e => {
