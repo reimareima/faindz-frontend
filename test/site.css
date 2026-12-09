@@ -240,3 +240,7 @@ body.fz .inline-cta .pill-pink{background:#fff;color:var(--sig)}
 body.fz .ps-filter button[aria-pressed="true"]{border-bottom-color:var(--sig)}
 body.fz .fs-filters button[aria-pressed="true"]{background:var(--sig);border-color:var(--sig)}
 body.fz .fs-try a{text-decoration-color:var(--sig)}
+/* last spots that still set Inter by hand */
+body.fz .fs-ways,body.fz .fs-ways *,body.fz .fs-dcard b,body.fz .fs-dcard span,body.fz .fs-dcard s,body.fz .fs-demo-all,body.fz .fs-badge,
+body.fz .fs-sale,body.fz .fs-like,body.fz .fs-split,body.fz .fs-fl,body.fz .fs-input,body.fz .fs-go,body.fz .ps-list-head h2 small{font-family:var(--sans)!important}
+body.fz .ps-list-head h2 small{font-variation-settings:normal}
