@@ -535,7 +535,7 @@ $('ask').addEventListener('submit', e => {
 // header turns solid once the hero is scrolled past
 if ($('lpHead') && 'IntersectionObserver' in window) {
   new IntersectionObserver(([e]) => $('lpHead').classList.toggle('solid', !e.isIntersecting), { rootMargin: '-64px 0px 0px 0px' })
-    .observe(document.querySelector('.lp-hero'));
+    .observe(document.querySelector('.sw-title'));
 }
 // real pieces from the Japandi look next to the picture
 (async () => {
@@ -543,7 +543,7 @@ if ($('lpHead') && 'IntersectionObserver' in window) {
   const d = await loadPicks();
   const seen = new Set();
   const items = (d.japandi || []).filter(p => p.image && !seen.has(p.kind) && seen.add(p.kind)).slice(0, 4);
-  box.innerHTML = items.map(p => `<a class="lp-p" href="${esc(p.link)}&clickref=start" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="lp-p-img"><img src="${esc(p.image)}" alt="" loading="lazy"></span><span class="lp-p-row"><b>${esc(p.title)}</b><i>${esc(typeof p.price === 'number' ? euro(p.price) : p.price)}</i></span><span class="lp-p-shop">${esc(SHOPS[p.shop] || p.shop)}</span></a>`).join('');
+  box.innerHTML = items.map((p, i) => `<a class="sw-item" href="${esc(p.link)}&clickref=start" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="sw-item-img"><img src="${esc(p.image)}" alt="" loading="lazy"></span><span class="sw-item-name">${esc(p.title)}</span><span class="sw-item-shop">${esc(SHOPS[p.shop] || p.shop)}</span><span class="sw-item-price">${esc(typeof p.price === 'number' ? euro(p.price) : p.price)}</span></a>`).join('');
 })();
 
 })();
