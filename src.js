@@ -22,21 +22,21 @@
 
   function tag(a) {
     var h = a.getAttribute('href') || '';
-    if (h.indexOf('awin1.com/cread.php') === -1 || h.indexOf('clickref2=') !== -1) return;
+    if (!/awin1\.com\/(cread|pclick)\.php/.test(h) || h.indexOf('clickref2=') !== -1) return;
     a.setAttribute('href', h + '&clickref2=' + encodeURIComponent(src));
   }
   function tagAll(root) {
-    var links = (root || document).querySelectorAll ? (root || document).querySelectorAll('a[href*="awin1.com/cread.php"]') : [];
+    var links = (root || document).querySelectorAll ? (root || document).querySelectorAll('a[href*="awin1.com/cread.php"], a[href*="awin1.com/pclick.php"]') : [];
     for (var i = 0; i < links.length; i++) tag(links[i]);
   }
   // Links are also built later by scripts (app results, shop prices):
   // tag them right before they are followed.
   document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest && e.target.closest('a[href*="awin1.com/cread.php"]');
+    var a = e.target && e.target.closest && e.target.closest('a[href*="awin1.com/cread.php"], a[href*="awin1.com/pclick.php"]');
     if (a) tag(a);
   }, true);
   document.addEventListener('auxclick', function (e) {
-    var a = e.target && e.target.closest && e.target.closest('a[href*="awin1.com/cread.php"]');
+    var a = e.target && e.target.closest && e.target.closest('a[href*="awin1.com/cread.php"], a[href*="awin1.com/pclick.php"]');
     if (a) tag(a);
   }, true);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { tagAll(); });

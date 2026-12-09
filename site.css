@@ -1,0 +1,252 @@
+/* Faindz, one editorial look for every page (all pages).
+   Same system as the start page: white paper, Instrument Serif for titles,
+   Instrument Sans for everything else, sharp edges, pictures edge to edge.
+   Loaded after each page's own styles and scoped to body.fz. */
+
+@font-face{font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:400 700;src:url(/fonts/instrument-sans-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:400 700;src:url(/fonts/instrument-sans-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/instrument-serif-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/instrument-serif-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --ink:#141210; --grey:#6b665f; --sand:#f2f0ec; --rule:#e6e3de; --sig:#e91e63;
+  --serif:'Fraunces','Times New Roman',Georgia,serif;
+  --sans:'Instrument Sans',Inter,system-ui,sans-serif;
+  /* old page variables, mapped */
+  --paper:#fff; --white:var(--sand); --body:#2b2824; --muted:var(--grey); --line:var(--rule);
+  --cyan:var(--sig); --cyan-text:var(--ink); --pink-soft:var(--sand);
+}
+body.fz{background:#fff;color:var(--ink);font-family:var(--sans);letter-spacing:0;-webkit-font-smoothing:antialiased}
+body.fz button,body.fz input,body.fz textarea,body.fz select{font-family:var(--sans)}
+body.fz ::selection{background:var(--ink);color:#fff}
+body.fz a:focus-visible,body.fz button:focus-visible,body.fz input:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
+body.fz img{border-radius:0!important}
+
+/* titles: one magazine serif, nothing else */
+body.fz h1,body.fz .cover-title,body.fz .home-intro h2,body.fz .try h2,body.fz .prose h2,body.fz .shop-head h2,
+body.fz .related-head h2,body.fz .card .title,body.fz .ps-list-head h2,body.fz .ps-style .name,body.fz .ps-try h2,
+body.fz .about-head h1,body.fz .fs-hero h1,body.fz .ps-head h1,body.fz .ps-intro h1{
+  font-family:var(--serif);font-weight:400;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;letter-spacing:-.03em;color:var(--ink)}
+body.fz h1,body.fz .cover-title,body.fz .ps-head h1,body.fz .ps-intro h1,body.fz .fs-hero h1,body.fz .about-head h1{line-height:.95}
+
+/* ── Header ───────────────────────────────────────────────────── */
+body.fz .fz-head{position:sticky;top:0;z-index:50;padding:0;border:0;background:#fff;border-bottom:1px solid var(--rule)}
+.fz-bar{display:flex;align-items:center;gap:24px;height:64px;padding:0 32px}
+body.fz .fz-logo{font-family:'Fraunces','Times New Roman',Georgia,serif;font-size:26px;font-weight:400;line-height:1;letter-spacing:-.02em;font-variation-settings:"opsz" 144,"SOFT" 50;color:var(--ink);text-decoration:none;text-shadow:none}
+.fz-nav{margin-left:auto;display:flex;align-items:center;gap:28px}
+body.fz .fz-nav a{position:relative;display:inline-flex;align-items:center;height:64px;font-size:14.5px;font-weight:500;color:var(--grey);text-decoration:none;transition:color .15s}
+body.fz .fz-nav a:hover,body.fz .fz-nav a[aria-current=page]{color:var(--ink)}
+body.fz .fz-nav a[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--sig)}
+.fz-nav .s{display:none}
+@media (max-width:720px){
+  .fz-bar{height:56px;padding:0 18px;gap:12px}
+  body.fz .fz-logo{font-size:23px}
+  .fz-nav{gap:15px}
+  body.fz .fz-nav a{height:56px;font-size:13.5px}
+  .fz-nav .l{display:none}.fz-nav .s{display:inline}
+}
+@media (max-width:350px){.fz-nav{gap:11px}body.fz .fz-nav a{font-size:13px}}
+body.fz .mz-header,body.fz .mz-footer{display:none}
+
+/* ── Footer ───────────────────────────────────────────────────── */
+body.fz .fz-foot{margin-top:120px;background:#fff;color:var(--grey);font-size:14px;line-height:1.5;border-top:1px solid var(--ink)}
+.fz-foot-in{padding:48px 32px 40px}
+.fz-foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.fz-foot-brand .fz-logo{font-size:30px}
+.fz-foot-brand p{margin:14px 0 0;max-width:30ch;font-size:15px;line-height:1.55}
+.fz-foot h2{margin:4px 0 14px;font-family:var(--sans);font-size:13.5px;font-weight:500;color:var(--grey);letter-spacing:0;text-transform:none}
+.fz-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+body.fz .fz-foot a{color:var(--ink);text-decoration:none}
+body.fz .fz-foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.fz-foot-note{margin:48px 0 0;padding-top:20px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:12.5px;line-height:1.6}
+.fz-foot-note p{margin:0;max-width:80ch}
+@media (max-width:720px){body.fz .fz-foot{margin-top:80px}.fz-foot-in{padding:40px 18px 32px}.fz-foot-top{grid-template-columns:1fr 1fr;gap:28px 20px}.fz-foot-brand{grid-column:1/-1}}
+
+/* ── Buttons and links: sharp rectangles, black is the action ── */
+body.fz .pill{border-radius:0;font-weight:500;box-shadow:none;letter-spacing:0;min-height:48px}
+body.fz .pill-pink,body.fz .pill-shop{background:var(--ink);color:#fff}
+body.fz .pill-pink:hover,body.fz .pill-shop:hover{background:#000;transform:none;filter:none;box-shadow:none}
+body.fz .pill-white{background:#fff;color:var(--ink);box-shadow:none}
+body.fz .pill-small{min-height:40px}
+
+/* small labels: quiet, sentence case */
+body.fz .card .topic,body.fz .next-up .topic,body.fz .shop-item .what,body.fz .prose .era-kicker,body.fz .back-box strong,
+body.fz .ps-kicker,body.fz .fs-fl,body.fz .fs-split,body.fz .about-kicker{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;color:var(--grey)}
+
+/* ── Product tiles: the piece on sand, name and price in one line ── */
+body.fz .ps-grid{gap:40px 8px}
+body.fz .ps-item .img,body.fz .fs-dcard .im{background:var(--sand);border-radius:0}
+body.fz .ps-item img,body.fz .fs-dcard .im img{mix-blend-mode:multiply}
+body.fz .ps-item .t{font-size:14.5px;font-weight:500;line-height:1.35;color:var(--ink);padding-top:12px}
+body.fz .ps-item .m{color:var(--grey);font-size:14px}
+body.fz .ps-item .m b{color:var(--ink);font-weight:500}
+body.fz .ps-item .ad,body.fz .fs-shop{color:var(--grey);font-size:12.5px}
+body.fz .fs-sale,body.fz .fs-badge{border-radius:0;text-transform:none;letter-spacing:0;font-family:var(--sans)}
+body.fz .fs-sale{background:var(--sig)}
+body.fz .fs-badge{background:#fff;color:var(--ink)}
+body.fz .fs-badge.top{background:var(--ink);color:#fff}
+
+/* ── Suche ──────────────────────────────────────────────────────── */
+body.fz .fs-hero{padding:112px 0 72px}
+body.fz .fs-hero h1{font-size:clamp(64px,8.4vw,136px);margin-bottom:22px}
+body.fz .fz-lead{max-width:44ch;margin:0 auto 40px;font-size:16.5px;line-height:1.55;color:var(--grey)}
+body.fz .fs-drop{border-radius:0;border:1px solid var(--ink);box-shadow:none;background:#fff}
+body.fz .fs-drop:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+body.fz .fs-drop.is-over{border-color:var(--sig);box-shadow:0 0 0 1px var(--sig)}
+body.fz .fs-row{padding:6px 6px 6px 22px}
+body.fz .fs-input{font-family:var(--sans)}
+body.fz .fs-input::placeholder{color:#8a847d}
+body.fz .fs-cam{border-radius:0}
+body.fz .fs-cam:hover{background:var(--sand)}
+body.fz .fs-go{border-radius:0;background:var(--ink);font-family:var(--sans);font-weight:500}
+body.fz .fs-go:hover{background:#000}
+body.fz .fs-thumb img{border-radius:0}
+body.fz .fs-ways,body.fz .fs-ways svg{color:var(--grey)}
+body.fz .fs-dcard .im{border-radius:0}
+body.fz .fs-dcard b{font-weight:500}
+body.fz .fs-demo-all{color:var(--ink);border-bottom:1.5px solid var(--ink)}
+body.fz .fs-results,body.fz .fs-try{border-top:1px solid var(--rule)}
+body.fz .fs-filters button{border-radius:0;background:#fff;border-color:#d6d2cc}
+body.fz .fs-filters button:hover{border-color:var(--ink)}
+body.fz .fs-filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+body.fz .fs-more{border-radius:0;border:1px solid var(--ink);font-family:var(--sans)}
+body.fz .fs-like{border-radius:0;box-shadow:none}
+body.fz .fs-try p{font-family:var(--serif);font-size:30px;color:var(--ink)}
+body.fz .fs-try a{font-family:var(--sans);color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+body.fz .ps-list-head h2{font-size:40px}
+@media (max-width:720px){body.fz .fs-hero{padding:56px 0 40px}body.fz .fs-hero h1{font-size:56px}body.fz .fz-lead{font-size:15px;margin-bottom:28px}body.fz .fs-try p{font-size:24px}body.fz .ps-list-head h2{font-size:30px}}
+
+/* ── Shop ───────────────────────────────────────────────────────── */
+body.fz .ps-wrap{max-width:none;padding:0 32px}
+body.fz .ps-head{padding:88px 0 56px;border-bottom:1px solid var(--rule)!important}
+body.fz .ps-head h1{font-size:clamp(72px,9vw,150px)}
+body.fz .ps-head p,body.fz .ps-style .dek,body.fz .ps-note,body.fz .ps-crumbs,body.fz .ps-crumbs a{color:var(--grey)}
+body.fz .ps-crumbs a:hover{color:var(--ink)}
+body.fz .ps-styles{gap:56px 8px;padding:8px 0 64px}
+body.fz .ps-style .name{font-size:40px;line-height:1;padding-top:14px}
+body.fz .ps-style.big .name{font-size:clamp(52px,5vw,84px)}
+body.fz .ps-style .more,body.fz .ps-link{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-color:var(--ink)}
+body.fz .ps-style:hover .name{color:var(--ink)}
+body.fz .ps-hero{padding:0 0 48px}
+body.fz .ps-intro h1{font-size:clamp(64px,8vw,132px)}
+body.fz .ps-intro .txt{color:#2b2824}
+body.fz .ps-filter button{color:var(--grey)}
+body.fz .ps-filter button:hover,body.fz .ps-filter button[aria-pressed="true"]{color:var(--ink)}
+body.fz .ps-filter button[aria-pressed="true"]{border-bottom-color:var(--ink);font-weight:500}
+body.fz .ps-try{background:var(--sand)}
+body.fz .ps-try h2{font-size:48px}
+@media (max-width:720px){body.fz .ps-wrap{padding:0 18px}body.fz .ps-head{padding:48px 0 32px}body.fz .ps-head h1{font-size:64px}body.fz .ps-intro h1{font-size:60px}body.fz .ps-style .name{font-size:34px}body.fz .ps-style.big .name{font-size:44px}body.fz .ps-grid{gap:28px 6px}}
+
+/* ── Magazin ────────────────────────────────────────────────────── */
+body.fz .wrap{max-width:none;padding-left:32px;padding-right:32px}
+body.fz .cover-title{font-size:clamp(56px,7.4vw,124px);line-height:.92;max-width:14ch}
+body.fz .cover-dek{font-size:17px}
+body.fz .cover-knob{border-radius:0;width:48px;height:48px;margin:-24px 0 0 -24px}
+body.fz .cover-tag,body.fz .swipe-tag,body.fz .era-year{border-radius:0;font-weight:500}
+body.fz .card-grid{gap:56px 8px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+body.fz .card .title{font-size:30px;line-height:1.02}
+body.fz .card .dek{font-size:15px;color:var(--grey)}
+body.fz .articles>h2,body.fz .soon-block h2{font-family:var(--sans);font-size:13.5px;font-weight:500;color:var(--grey)}
+body.fz .home-intro h2,body.fz .try h2{font-size:clamp(44px,5vw,80px);line-height:.95}
+body.fz .next-up li{border-color:var(--rule)}
+body.fz .next-up .title{font-family:var(--serif);font-weight:400;font-size:24px}
+body.fz .byline{color:var(--grey)}
+body.fz .prose{font-family:var(--sans);font-size:18.5px;line-height:1.72;max-width:680px;color:#2b2824}
+body.fz .prose > p:first-child{font-family:var(--serif);font-size:28px;line-height:1.3;color:var(--ink);letter-spacing:-.005em}
+body.fz .prose h2{font-size:44px;line-height:1;margin-top:72px}
+body.fz .prose h3{font-family:var(--sans);font-weight:600;font-size:19px}
+body.fz .prose a:not(.pill){color:var(--ink);text-decoration-color:var(--ink);text-decoration-thickness:1px}
+body.fz .prose li::marker{color:var(--grey)}
+body.fz .inline-cta,body.fz .back-box,body.fz .shop-item,body.fz .about-steps li,body.fz .about-contact{background:var(--sand);border-radius:0;border:0}
+body.fz .inline-cta p{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15}
+body.fz .shop-item .name{font-weight:600}
+body.fz .wide-figure,body.fz .era-fig{max-width:none;padding:0 32px}
+body.fz .wide-figure figcaption,body.fz .era-fig figcaption,body.fz .inline-compare figcaption{color:var(--grey);font-size:14px}
+body.fz .related-all{border-radius:0;border:1px solid var(--ink);color:var(--ink)}
+body.fz .related-all:hover{background:var(--ink);color:#fff}
+body.fz .try{background:#1c1a17}
+body.fz .swipe-nav button,body.fz .era-tabs button{border-radius:0}
+@media (max-width:720px){
+  body.fz .wrap{padding-left:18px;padding-right:18px}
+  body.fz .cover-title{font-size:48px}
+  body.fz .card .title{font-size:28px}
+  body.fz .prose{font-size:17.5px}
+  body.fz .prose > p:first-child{font-size:23px}
+  body.fz .prose h2{font-size:36px;margin-top:56px}
+  body.fz .wide-figure,body.fz .era-fig{padding:0}
+  body.fz .swipe-nav button[aria-pressed="true"],body.fz .era-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+}
+
+/* ── Über Faindz ───────────────────────────────────────────────── */
+body.fz .about-head{max-width:none;padding:96px 32px 24px}
+body.fz .about-head h1{font-size:clamp(56px,7vw,116px);max-width:12ch}
+body.fz .about-steps li::before{border-radius:0;background:var(--ink)}
+@media (max-width:720px){body.fz .about-head{padding:48px 18px 16px}body.fz .about-head h1{font-size:52px}}
+
+/* ── Text pages: Impressum, Datenschutz, Kontakt ───────────────── */
+body.fz.fz-text main{max-width:760px;margin:0;padding:96px 32px 24px}
+body.fz.fz-text h1{font-size:clamp(56px,7vw,112px);line-height:.92;margin-bottom:48px}
+body.fz.fz-text h2{font-family:var(--sans);font-size:17px;font-weight:600;color:var(--ink)}
+body.fz.fz-text p,body.fz.fz-text address,body.fz.fz-text li{font-size:15.5px;line-height:1.7;color:#3b3732}
+body.fz.fz-text main a{color:var(--ink);text-decoration-color:var(--ink)}
+body.fz.fz-text main small{color:var(--grey);border-top-color:var(--rule)}
+body.fz.fz-text input,body.fz.fz-text textarea{border:1px solid #d6d2cc;border-radius:0;background:#fff}
+body.fz.fz-text input:focus,body.fz.fz-text textarea:focus{border-color:var(--ink)}
+body.fz.fz-text button[type="submit"]{border-radius:0;background:var(--ink);color:#fff;border:0}
+@media (max-width:600px){body.fz.fz-text main{padding:48px 18px 16px}body.fz.fz-text h1{font-size:52px}}
+
+@media (prefers-reduced-motion:reduce){body.fz .fz-nav a,body.fz .ps-item img{transition:none}}
+@media (min-width:721px){body.fz .cover-text .cover-title,body.fz .era .cover-title,body.fz .try h2{color:#fff}}
+@media (max-width:720px){body.fz .cover-text .pill-white{background:var(--ink);color:#fff}}
+/* the search field shows focus with its outer frame only, no box inside the box */
+body.fz .fs-input:focus,body.fz .fs-input:focus-visible{outline:none;box-shadow:none}
+
+/* Fraunces is wider than the old serif: titles a size smaller, same rhythm */
+body.fz .next-up .title,body.fz .prose > p:first-child,body.fz .inline-cta p,body.fz .fs-try p{font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;letter-spacing:-.02em}
+body.fz .fs-hero h1{font-size:clamp(56px,6.8vw,112px)}
+body.fz .ps-head h1{font-size:clamp(60px,7.4vw,124px)}
+body.fz .ps-intro h1{font-size:clamp(54px,6.6vw,110px)}
+body.fz .ps-style .name{font-size:34px}
+body.fz .ps-style.big .name{font-size:clamp(44px,4.2vw,70px)}
+body.fz .cover-title{font-size:clamp(48px,6.2vw,104px)}
+body.fz .card .title{font-size:25px;line-height:1.1}
+body.fz .home-intro h2,body.fz .try h2{font-size:clamp(38px,4.2vw,68px)}
+body.fz .prose h2{font-size:36px;line-height:1.08}
+body.fz .prose > p:first-child{font-size:24px;line-height:1.35}
+body.fz .about-head h1{font-size:clamp(48px,6vw,98px)}
+body.fz.fz-text h1{font-size:clamp(48px,6vw,96px);line-height:.95}
+body.fz .ps-list-head h2{font-size:34px}
+body.fz .fs-try p{font-size:26px}
+@media (max-width:720px){
+  body.fz .fs-hero h1{font-size:46px}body.fz .ps-head h1{font-size:54px}body.fz .ps-intro h1{font-size:50px}
+  body.fz .cover-title{font-size:42px}body.fz .card .title{font-size:24px}body.fz .prose h2{font-size:30px}
+  body.fz .prose > p:first-child{font-size:21px}body.fz .about-head h1{font-size:44px}body.fz.fz-text h1{font-size:44px}
+  body.fz .ps-style .name{font-size:30px}body.fz .ps-style.big .name{font-size:38px}body.fz .fs-try p{font-size:22px}
+}
+
+/* ═══ Signature colour: tiefes Himbeer ═══ */
+:root{--sig:#a3154a;--sig-dark:#87103c}
+body.fz .fz-nav a[aria-current=page]::after{background:var(--sig)}
+body.fz .pill-pink,body.fz .fs-go,body.fz.fz-text button[type="submit"]{background:var(--sig);color:#fff}
+body.fz .pill-pink:hover,body.fz .fs-go:hover{background:var(--sig-dark)}
+body.fz .fs-sale,body.fz .fs-badge.top{background:var(--sig);color:#fff}
+body.fz .fs-drop.is-over{border-color:var(--sig);box-shadow:0 0 0 1px var(--sig)}
+body.fz .ps-try{background:var(--sig);color:#fff}
+body.fz .ps-try h2,body.fz .ps-try p{color:#fff}
+body.fz .ps-try .pill-pink{background:#fff;color:var(--sig)}
+body.fz .inline-cta{background:var(--sig)}
+body.fz .inline-cta p{color:#fff}
+body.fz .inline-cta .pill-pink{background:#fff;color:var(--sig)}
+body.fz .ps-filter button[aria-pressed="true"]{border-bottom-color:var(--sig)}
+body.fz .fs-filters button[aria-pressed="true"]{background:var(--sig);border-color:var(--sig)}
+body.fz .fs-try a{text-decoration-color:var(--sig)}
+/* last spots that still set Inter by hand */
+body.fz .fs-ways,body.fz .fs-ways *,body.fz .fs-dcard b,body.fz .fs-dcard span,body.fz .fs-dcard s,body.fz .fs-demo-all,body.fz .fs-badge,
+body.fz .fs-sale,body.fz .fs-like,body.fz .fs-split,body.fz .fs-fl,body.fz .fs-input,body.fz .fs-go,body.fz .ps-list-head h2 small{font-family:var(--sans)!important}
+body.fz .ps-list-head h2 small{font-variation-settings:normal}
+/* Fraunces at small sizes: let the optical size follow the text size and open the spacing,
+   otherwise the display cut looks squeezed (card titles, sub headings) */
+body.fz .card .title,body.fz .prose h2,body.fz .ps-style .name,body.fz .next-up .title,body.fz .inline-cta p,
+body.fz .prose > p:first-child,body.fz .fs-try p,body.fz .ps-list-head h2,body.fz .ps-try h2,body.fz .related-head h2,body.fz .shop-head h2{
+  font-variation-settings:"SOFT" 100,"WONK" 1;font-optical-sizing:auto;letter-spacing:-.005em}
+body.fz .card .title{font-size:26px;line-height:1.15}

@@ -137,12 +137,12 @@
       // detectSessionInUrl logic will pick up the tokens from the hash.
       if (access_token) {
         // Keep the hash so the main app can read it
-        location.replace(location.origin + '/' + location.hash);
+        location.replace(location.origin + '/alt/' + location.hash);
       } else if (error) {
         showError(errorDescription || error);
       } else {
         // No tokens, no error — weird state, redirect home
-        location.replace(location.origin + '/');
+        location.replace(location.origin + '/alt/');
       }
     })();
   </script>

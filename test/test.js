@@ -415,10 +415,12 @@ function minPrice(it) { return it.results && it.results.length ? Math.min(...it.
 // Desktop: the pieces and their best matches next to the picture
 // One row per piece: products to swipe; while searching a soft placeholder row;
 // pieces nobody asked for yet sit at the end as small links ("Auch im Bild").
+// Awin reports show where a sale came from (clickref); the ad source is added by /src.js
+function withRef(l, r) { return l && !/[?&]clickref=/.test(l) ? l + (l.includes('?') ? '&' : '?') + 'clickref=' + r : l; }
 function drawSide() {
   const side = $('side'); if (!side || busy) return; // while a new picture is painted, the old one's pieces stay out
   const v = versions[cur]; if (!v) return;
-  const card = p => `<a href="${esc(p.link)}" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="ph"><img src="${esc(p.image)}" alt="" loading="lazy">${p.oldPrice > p.price ? `<i>−${Math.round((1 - p.price / p.oldPrice) * 100)} %</i>` : ''}</span><span class="t">${esc(p.title)}</span><span class="p">${euro(p.price)}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)}</span></a>`;
+  const card = p => `<a href="${esc(withRef(p.link, 'app'))}" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="ph"><img src="${esc(p.image)}" alt="" loading="lazy">${p.oldPrice > p.price ? `<i>−${Math.round((1 - p.price / p.oldPrice) * 100)} %</i>` : ''}</span><span class="t">${esc(p.title)}</span><span class="p">${euro(p.price)}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)}</span></a>`;
   const ghost = '<span class="gh"><span class="ph"></span><span class="l1"></span><span class="l2"></span></span>';
   let h = '', later = [];
   if (v.detecting) {
@@ -497,7 +499,7 @@ function cards(list) {
 }
 function cards2(l) {
   if (!l.length) return '<p class="empty">Dazu gerade nichts in dieser Preisklasse.</p>';
-  return `<div class="grid">${l.map(p => `<a class="card" href="${esc(p.link)}" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}">
+  return `<div class="grid">${l.map(p => `<a class="card" href="${esc(withRef(p.link, 'app'))}" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}">
     <div class="ph"><img src="${esc(p.image)}" alt="" loading="lazy">${p.score >= 7 ? `<span class="m">${Math.min(99, Math.round(p.score * 10))} % ähnlich</span>` : ''}</div>
     <div class="tx"><span class="t">${esc(p.title)}</span><span class="p">${euro(p.price)}${p.oldPrice ? `<s>${euro(p.oldPrice)}</s>` : ''}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)}</span></div></a>`).join('')}</div>`;
 }

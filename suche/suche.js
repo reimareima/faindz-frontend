@@ -333,6 +333,18 @@
   function retry() { demoBox.hidden = true; if (++tries < 12 && demoOn) setTimeout(loadDemos, 10000); }
   loadDemos();
 
+  // a photo picked on the start page (preview): pick it up and search right away
+  try {
+    var handed = sessionStorage.getItem('fz_search_photo');
+    if (handed) {
+      sessionStorage.removeItem('fz_search_photo');
+      photo = handed.split(',')[1];
+      thumbImg.src = handed; thumb.hidden = false;
+      input.placeholder = 'Optional: was genau? z. B. nur die Lampe, unter 200 €';
+      run();
+    }
+  } catch (e) {}
+
   // ?q=... opens with a search (shareable, and for links from the magazine)
   try {
     var q0 = new URLSearchParams(location.search).get('q');
