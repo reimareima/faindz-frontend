@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<link rel="stylesheet" href="/test/test.css?v=47">
+<link rel="stylesheet" href="/test/test.css?v=48">
 </head>
 <body>
 
@@ -52,11 +52,20 @@
     <div class="wh-form">
       <h2>Was soll anders werden?</h2>
       <p class="wh-sub">Wähl einen Stil für den ganzen Raum oder schreib, was neu soll. Beides zusammen geht auch.</p>
-      <h3 class="wh-h">Stil für den ganzen Raum</h3>
-      <div class="styles" id="styles"></div>
-      <h3 class="wh-h"><label for="wishText">Oder in eigenen Worten</label></h3>
-      <textarea id="wishText" rows="2" placeholder="z. B. nur ein neues Sofa, beige, bis 800 €"></textarea>
-      <button class="st-cta wh-go" id="wishSend" type="button">Raum gestalten</button>
+      <div class="wh-tabs" role="tablist" aria-label="Art des Wunsches">
+        <button type="button" role="tab" data-tab="style" aria-selected="true">Stil wählen</button>
+        <button type="button" role="tab" data-tab="text" aria-selected="false">Selbst beschreiben</button>
+      </div>
+      <div class="wh-pane" data-pane="style">
+        <h3 class="wh-h">Stil für den ganzen Raum</h3>
+        <div class="styles" id="styles"></div>
+      </div>
+      <div class="wh-pane" data-pane="text">
+        <h3 class="wh-h"><label for="wishText">Oder in eigenen Worten</label></h3>
+        <textarea id="wishText" rows="3" placeholder="z. B. nur ein neues Sofa, beige, bis 800 €"></textarea>
+        <div class="wh-chips" id="wishChips"><button type="button">Neues Sofa</button><button type="button">Wand in Salbeigrün</button><button type="button">Neuer Teppich</button><button type="button">Mehr Pflanzen</button><button type="button">Heller und freundlicher</button></div>
+      </div>
+      <div class="wh-bar"><button class="st-cta wh-go" id="wishSend" type="button">Raum gestalten</button></div>
       <p class="wh-priv">Dein Foto wird zur Gestaltung an unseren Server und an Google (Gemini) übermittelt. <a href="/test/datenschutz.html" target="_blank">Datenschutz</a></p>
       <img id="wishThumb" alt="" hidden>
     </div>
@@ -98,6 +107,6 @@
 <p class="disc">Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Links zu Partnershops sind Werbung (Affiliate-Links): Kaufst du darüber, bekommen wir eine Provision, der Preis bleibt für dich gleich. <a href="/test/impressum.html">Impressum</a> · <a href="/test/datenschutz.html">Datenschutz</a></p>
 <script src="/examples/demo/demo-data.js?v=3"></script>
 <script src="/hero-demo.js?v=10" defer></script>
-<script src="/test/test.js?v=42"></script>
+<script src="/test/test.js?v=43"></script>
 </body>
 </html>

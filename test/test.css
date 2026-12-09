@@ -475,3 +475,41 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .wh-sub{font-size:15px;margin-top:10px}
 }
 @media (max-width:900px){#sWish .styles{scroll-padding-inline:20px}#sWish .styles::after{content:"";flex:0 0 10px}}
+
+/* Wish screen, round 2 */
+.wh-tabs{display:none}
+.wh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.wh-chips button{height:36px;padding:0 14px;border:1px solid #dcd8d2;border-radius:999px;font-size:14px;color:#161412;background:#fff;transition:border-color .15s}
+.wh-chips button:hover{border-color:#161412}
+.wh-go.off{background:#d9d5cf;color:#fff}
+.wh-bar{margin-top:24px}
+.wh-bar .wh-go{margin:0}
+
+@media (max-width:900px){
+  #sWish{min-height:100dvh}
+  .wh-main{display:block;padding:0 0 calc(104px + env(safe-area-inset-bottom))}
+  .wh-photo{border-radius:0;margin:0}
+  .wh-photo img{height:38vh;max-height:none;width:100%;object-fit:cover}
+  .wh-change{left:16px;bottom:16px}
+  .wh-form{padding:24px 20px 0}
+  .wh-form h2{font-size:30px;line-height:1.08}
+  .wh-sub{display:none}
+  /* segmented control: one step at a time */
+  .wh-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:20px;padding:4px;border-radius:12px;background:#f3f1ed}
+  .wh-tabs button{height:40px;border-radius:9px;font-size:14.5px;font-weight:500;color:#6e6963;transition:background .2s,color .2s,box-shadow .2s}
+  .wh-tabs button[aria-selected=true]{background:#fff;color:#161412;box-shadow:0 1px 3px rgba(22,20,18,.12)}
+  .wh-pane{display:none}
+  #sWish[data-tab=style] .wh-pane[data-pane=style],#sWish[data-tab=text] .wh-pane[data-pane=text]{display:block}
+  .wh-pane .wh-h{display:none}
+  .wh-pane{padding-top:18px}
+  #sWish .styles{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin:0;padding:0;overflow:visible}
+  #sWish .styles::after{display:none}
+  #sWish .st{flex:none}
+  #sWish .st img{aspect-ratio:1/1;border-radius:8px}
+  #sWish .st span{font-size:14px}
+  #wishText{font-size:16px;min-height:112px}
+  .wh-priv{margin-top:22px;font-size:12px}
+  /* a real bottom bar, not a floating pill over the content */
+  .wh-bar{position:fixed;left:0;right:0;bottom:0;z-index:10;margin:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid #ece9e4}
+  .wh-bar .wh-go{position:static;width:100%;height:52px;box-shadow:none}
+}

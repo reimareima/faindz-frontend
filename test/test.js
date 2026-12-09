@@ -67,7 +67,7 @@ async function takePhoto(src) {
   catch { alert('Das Foto ließ sich nicht öffnen. Bitte ein JPG oder PNG nehmen, oder das Foto einmal als JPG speichern.'); return; }
   $('wishBg').src = photo.url;
   $('wishThumb').src = photo.url;
-  show('sWish');
+  show('sWish'); wishReady();
   // no keyboard popping up on phones: there the styles come first
   if (matchMedia('(pointer: fine)').matches) setTimeout(() => $('wishText').focus({ preventScroll: true }), 50);
 }
@@ -148,7 +148,23 @@ $('styles').addEventListener('click', e => {
   document.querySelectorAll('.st').forEach(x => x.classList.toggle('sel', +x.dataset.i === style));
   $('wishText').placeholder = style === null ? 'z. B. nur ein neues Sofa, beige, bis 800 €' : `Optional: noch etwas dazu, z. B. Sofa in Grün`;
   $('wishSend').classList.add('on');
+  wishReady();
 });
+// phones: one step at a time (style or own words); computers show both
+document.querySelectorAll('.wh-tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.wh-tabs button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+  $('sWish').dataset.tab = b.dataset.tab;
+  if (b.dataset.tab === 'text') setTimeout(() => $('wishText').focus(), 50);
+}));
+$('sWish').dataset.tab = 'style';
+$('wishChips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const t = $('wishText').value.trim();
+  $('wishText').value = t ? `${t}, ${b.textContent.toLowerCase()}` : b.textContent;
+  wishReady();
+});
+function wishReady() { $('wishSend').classList.toggle('off', style === null && !$('wishText').value.trim()); }
+$('wishText').addEventListener('input', wishReady);
 $('wishSend').addEventListener('click', () => {
   const t = $('wishText').value.trim();
   if (style !== null) {
