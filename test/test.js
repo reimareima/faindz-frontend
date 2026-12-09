@@ -320,6 +320,7 @@ async function shop(url, item) {
 }
 
 // ── Ablauf ───────────────────────────────────────────────────────
+let pendingWish = null;
 async function start(wish) {
   if (busy) return;
   busy = true;
@@ -334,7 +335,7 @@ async function start(wish) {
   try {
     url = await paint(base ? base.split(',')[1] : photo.data, base ? base.slice(5, base.indexOf(';')) : photo.mime, wish, !base);
   } catch (e) {
-    busy = false;
+    busy = false; pendingWish = null;
     const msg = e.message === 'limit' ? 'Gerade sind zu viele Anfragen auf einmal. Bitte in einer Minute nochmal.'
       : e.message === 'busy' ? 'Der Bilddienst ist gerade überlastet. Bitte gleich nochmal versuchen.'
       : e.message === 'noimage' ? 'Daraus konnte kein Bild entstehen. Versuch es mit einem anderen Wunsch oder Foto.'
@@ -349,20 +350,22 @@ async function start(wish) {
   versions.push(v); cur = versions.length - 1;
   busy = false;
   render();
+  // a change was sent while this picture was painted: do it now, skip the shopping for this in-between picture
+  if (pendingWish) { const next = pendingWish; pendingWish = null; startStyle = null; start(next); return; }
   v.detecting = true; drawSide();
   const pk = $('picks').querySelector('.pkh small'); if (pk) pk.textContent = 'Bis dahin';
   try { v.items = await see(url, wish); } catch { v.items = []; }
   v.detecting = false;
   if (!v.items.length) {
-    if (versions[cur] === v) $('side').innerHTML = '<div class="sst"><div><b>Keine Möbel erkannt</b><small>Zu diesem Bild konnten wir gerade keine passenden Produkte finden. Probier eine Änderung oder ein anderes Foto.</small></div></div>';
+    if (versions[cur] === v && !busy) $('side').innerHTML = '<div class="sst"><div><b>Keine Möbel erkannt</b><small>Zu diesem Bild konnten wir gerade keine passenden Produkte finden. Probier eine Änderung oder ein anderes Foto.</small></div></div>';
     return;
   }
   const first4 = v.items.slice(0, 4).map(it => lazyShop(v, it));
-  drawSide();
+  if (versions[cur] === v && !busy) drawSide();
   await Promise.all(first4);
   v.items = v.items.filter(it => !it.done || it.results.length);
   // the other pieces wait under "Auch im Bild"; they are searched only when someone taps them (costs)
-  if (versions[cur] === v) drawSide();
+  if (versions[cur] === v && !busy) drawSide();
 }
 function fail(msg, retry) {
   $('picks').hidden = true;
@@ -409,7 +412,7 @@ function minPrice(it) { return it.results && it.results.length ? Math.min(...it.
 // One row per piece: products to swipe; while searching a soft placeholder row;
 // pieces nobody asked for yet sit at the end as small links ("Auch im Bild").
 function drawSide() {
-  const side = $('side'); if (!side) return;
+  const side = $('side'); if (!side || busy) return; // while a new picture is painted, the old one's pieces stay out
   const v = versions[cur]; if (!v) return;
   const card = p => `<a href="${esc(p.link)}" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="ph"><img src="${esc(p.image)}" alt="" loading="lazy">${p.oldPrice > p.price ? `<i>−${Math.round((1 - p.price / p.oldPrice) * 100)} %</i>` : ''}</span><span class="t">${esc(p.title)}</span><span class="p">${euro(p.price)}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)}</span></a>`;
   const ghost = '<span class="gh"><span class="ph"></span><span class="l1"></span><span class="l2"></span></span>';
@@ -528,9 +531,15 @@ $('cmp').addEventListener('click', () => {
 $('ask').addEventListener('submit', e => {
   e.preventDefault();
   const t = $('askText').value.trim();
-  if (!t || busy || cur < 0) return;
+  if (!t || cur < 0 && !busy) return;
   $('askText').value = ''; $('askText').blur();
   startStyle = null;
+  // still painting: the change waits and runs right after (nothing gets lost or mixed up)
+  if (busy) {
+    pendingWish = t;
+    $('busyText').textContent = 'Gleich danach: „' + t + '“';
+    return;
+  }
   start(t);
 });
 // ── Start page extras ────────────────────────────────────────────
