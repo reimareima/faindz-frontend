@@ -474,3 +474,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .wh-form h2{font-size:34px}
   .wh-sub{font-size:15px;margin-top:10px}
 }
+@media (max-width:900px){#sWish .styles{scroll-padding-inline:20px}#sWish .styles::after{content:"";flex:0 0 10px}}
