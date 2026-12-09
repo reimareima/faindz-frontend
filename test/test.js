@@ -228,7 +228,7 @@ const PRESERVE = `PRESERVE EXACTLY (identical to the input photo):
 - Built-in furniture with its exact colour and finish.
 - Direction and colour of the natural light, with matching shadows.
 - Everything the wish does not ask to change.`;
-async function paint(baseData, wish, first) {
+async function paint(baseData, baseMime, wish, first) {
   const prompt = `${first ? 'Edit this photograph of a real room.' : 'Edit this picture of a room (image 1). Image 2 is the original photo, only a reference.'} Return one photorealistic image from the identical camera position.
 
 ${PRESERVE}
@@ -237,7 +237,7 @@ THE PERSON'S WISH (German): "${wish}"
 How to read it: if it names one or a few pieces (e.g. "neues Sofa", "andere Lampe", "Wand grün"), change only those and keep everything else pixel-identical. If it names a style or the whole room, restyle the loose furniture, textiles, lighting and decor in that style while the architecture stays. Ignore prices and budgets for the picture. Keep the position and size of large furniture unless the wish says otherwise.
 
 New pieces look like real products you could order: correct proportions, visible construction details (legs, seams, handles), true-to-life materials, shadows that match the room. A believable photo, not a 3D render. No text, no people.`;
-  const parts = [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: baseData } }];
+  const parts = [{ text: prompt }, { inline_data: { mime_type: baseMime, data: baseData } }];
   if (!first) parts.push({ inline_data: { mime_type: photo.mime, data: photo.data } });
   const j = await gemini(IMG_MODEL, parts, { responseModalities: ['Image'], imageConfig: { aspectRatio: photo.ar } });
   const p = (j?.candidates?.[0]?.content?.parts || []).find(x => x.inline_data || x.inlineData);
@@ -302,11 +302,11 @@ async function start(wish) {
   setStage(cur >= 0 ? versions[cur].url : photo.url, null, true, cur >= 0 ? 'Wird geändert …' : 'Dein Raum wird gestaltet …');
   $('side').innerHTML = '';
   showPicks(wish, startStyle);
-  $('err').hidden = true; $('look').hidden = true; $('finding').hidden = true; $('dots').innerHTML = '';
+  $('err').hidden = true;
   const base = cur >= 0 ? versions[cur].url : null;
   let url;
   try {
-    url = await paint(base ? base.split(',')[1] : photo.data, wish, !base);
+    url = await paint(base ? base.split(',')[1] : photo.data, base ? base.slice(5, base.indexOf(';')) : photo.mime, wish, !base);
   } catch (e) {
     busy = false;
     const msg = e.message === 'limit' ? 'Gerade sind zu viele Anfragen auf einmal. Bitte in einer Minute nochmal.'
@@ -327,17 +327,16 @@ async function start(wish) {
   const pk = $('picks').querySelector('.pkh small'); if (pk) pk.textContent = 'Bis dahin';
   try { v.items = await see(url, wish); } catch { v.items = []; }
   v.detecting = false;
-  if (versions[cur] === v) drawDots();
   if (!v.items.length) {
     if (versions[cur] === v) $('side').innerHTML = '<div class="sst"><div><b>Keine Möbel erkannt</b><small>Zu diesem Bild konnten wir gerade keine passenden Produkte finden. Probier eine Änderung oder ein anderes Foto.</small></div></div>';
     return;
   }
   const first4 = v.items.slice(0, 4).map(it => lazyShop(v, it));
-  drawLook();
+  drawSide();
   await Promise.all(first4);
   v.items = v.items.filter(it => !it.done || it.results.length);
-  // the other pieces get a dot; they are searched only when someone taps it (costs)
-  if (versions[cur] === v) { $('finding').hidden = true; drawDots(); drawLook(); }
+  // the other pieces wait under "Auch im Bild"; they are searched only when someone taps them (costs)
+  if (versions[cur] === v) drawSide();
 }
 function fail(msg, retry) {
   $('picks').hidden = true;
@@ -363,58 +362,23 @@ function setStage(after, before, wait, text) {
 function render() {
   const v = versions[cur];
   setStage(v.url, photo.url, false);
-  drawDots(); drawLook();
+  drawSide();
   $('vars').hidden = versions.length < 2;
   $('varList').innerHTML = versions.map((x, i) => `<img src="${x.url}" data-i="${i}" class="${i === cur ? 'cur' : ''}" alt="Variante ${i + 1}">`).join('');
 }
 $('varList').addEventListener('click', e => {
   const i = e.target.dataset?.i; if (i == null || busy) return;
-  cur = +i; render(); $('finding').hidden = true;
+  cur = +i; render();
 });
 async function lazyShop(v, it) {
   if (it.done) return;
   if (!it.busy) it.busy = shop(v.url, it).then(() => {
     if (!it.results.length) v.items = v.items.filter(x => x !== it);
-    if (versions[cur] === v) { drawDots(); drawLook(); }
+    if (versions[cur] === v) drawSide();
   });
   return it.busy;
 }
 function minPrice(it) { return it.results && it.results.length ? Math.min(...it.results.map(p => p.price)) : 0; }
-function drawDots() {
-  const v = versions[cur]; if (!v) return;
-  const has = it => it.results && it.results.length;
-  let first = v.items.findIndex(it => it.asked && has(it));
-  if (first < 0) first = v.items.findIndex(has);
-  $('dots').innerHTML = v.items.map((it, i) => {
-    if (it.done && !it.results.length) return '';
-    const cx = (it.box[1] + it.box[3]) / 20, cy = (it.box[0] + it.box[2]) / 20;
-    const side = cx > 70 ? ' r' : cx < 30 ? ' l' : '';
-    const tag = i === first ? `<button class="tag${side}" data-i="${i}" style="left:${cx}%;top:${cy}%"><img src="${esc(it.results[0].image)}" alt=""><span class="tn">${esc(it.name)}</span><b>ab ${euro(minPrice(it))}</b></button>` : '';
-    return `<button class="dot" data-i="${i}" style="left:${cx}%;top:${cy}%" aria-label="${esc(it.name)}"></button>${tag}`;
-  }).join('');
-}
-$('dots').addEventListener('click', e => {
-  const b = e.target.closest('[data-i]'); if (!b) return;
-  const v = versions[cur], it = v.items[b.dataset.i];
-  if (!it) return;
-  if (!it.done) {
-    b.classList.add('load');
-    lazyShop(v, it).then(() => { b.classList.remove('load'); if (it.results.length) openSheet([it]); });
-    return;
-  }
-  openSheet([it]);
-});
-function drawLook() {
-  const items = versions[cur].items.filter(it => it.results && it.results.length);
-  drawSide();
-  if (!items.length) { $('look').hidden = true; return; }
-  const all = items.flatMap(it => it.results);
-  $('circ').innerHTML = items.slice(0, 4).map(it => `<img src="${esc(it.results[0].image)}" alt="">`).join('');
-  const tops = items.map(it => it.results[0].price);
-  $('lookText').innerHTML = `${items.length} ${items.length === 1 ? 'Teil' : 'Teile'} · ${all.length} Produkte`;
-  drawSide();
-  $('look').hidden = false;
-}
 // Desktop: the pieces and their best matches next to the picture
 // One row per piece: products to swipe; while searching a soft placeholder row;
 // pieces nobody asked for yet sit at the end as small links ("Auch im Bild").
@@ -425,7 +389,6 @@ function drawSide() {
   const ghost = '<span class="gh"><span class="ph"></span><span class="l1"></span><span class="l2"></span></span>';
   let h = '', later = [];
   if (v.detecting) {
-    const ghost = '<span class="gh"><span class="ph"></span><span class="l1"></span><span class="l2"></span></span>';
     side.innerHTML = `<div class="sst"><span class="pulse">F</span><div><b>Wir suchen die Möbel aus deinem Bild</b><small>Sofa, Tisch, Lampe … gleich siehst du, wo es sie gibt.</small></div></div>
       <div class="sd"><div class="sdh"><span class="gt"></span></div><div class="sdr">${ghost + ghost + ghost}</div></div>`;
     return;
@@ -456,7 +419,6 @@ $('side') && $('side').addEventListener('click', e => {
   const a = e.target.closest('a[data-shop]');
   if (a) try { fetch(PROXY + '/click', { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ shop: a.dataset.shop, where: 'test', q: versions[cur]?.wish || '', title: a.dataset.title }) }); } catch {}
 });
-$('look').addEventListener('click', () => openSheet(versions[cur].items.filter(it => it.results && it.results.length)));
 
 // ── Produkt-Fenster ──────────────────────────────────────────────
 let sheetItems = [], sort = 'match';

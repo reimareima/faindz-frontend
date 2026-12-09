@@ -58,16 +58,9 @@ a{color:inherit;text-decoration:none}
 .stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 #imgBefore{opacity:0;transition:opacity .25s}
 .stage.before #imgBefore{opacity:1}
-.stage.before .dots{display:none}
 .stage.wait .cmp,.stage.wait #imgBefore{display:none}
 .stage.wait #imgAfter{filter:blur(6px) brightness(.55);transform:scale(1.04)}
-.dots{position:absolute;inset:0;z-index:3;pointer-events:none}
-.dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;pointer-events:auto;display:flex;align-items:center;justify-content:center}
-.dot:before{content:"";width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.35),0 2px 8px rgba(0,0,0,.3);animation:pulse 2.4s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,255,255,.18),0 2px 8px rgba(0,0,0,.3)}}
-.tag{position:absolute;transform:translate(-50%,calc(-100% - 22px));display:flex;align-items:center;gap:8px;background:#fff;color:#1f1c18;border-radius:22px;padding:4px 12px 4px 4px;font-size:13px;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:auto}
-.tag img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#f3efe8}
-.tag b{font-weight:600}
 .tn{font-weight:500}.tn:after{content:"·";margin-left:8px;color:#8a8278}
 .busy{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px}
 .stage.wait .busy{display:flex}
@@ -78,17 +71,6 @@ a{color:inherit;text-decoration:none}
 @keyframes sp{to{transform:rotate(360deg)}}
 
 .below{padding:14px 16px 0;display:flex;flex-direction:column;gap:14px}
-.look{width:100%;text-align:left;background:#1d1a17;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.lh{display:flex;justify-content:space-between;align-items:baseline}
-.lh b{font-size:17px}.lh small{font-size:12px;color:rgba(255,255,255,.55)}
-.lr{display:flex;align-items:center;gap:12px}
-.circ{display:flex}
-.circ img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #1d1a17;margin-left:-12px}
-.circ img:first-child{margin-left:0}
-.lt{font-size:13px;color:rgba(255,255,255,.8);white-space:nowrap}
-.lt b{color:#fff}
-.arr{font-size:18px}
-.finding{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.75);padding:4px 2px}
 .vars{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.6)}
 #varList{display:flex;gap:8px;overflow-x:auto}
 #varList img{width:56px;height:42px;object-fit:cover;border-radius:8px;opacity:.75;cursor:pointer}
@@ -126,7 +108,6 @@ a{color:inherit;text-decoration:none}
 .sec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);margin:6px 0 10px}
 .ad{font-size:11px;color:rgba(255,255,255,.45);text-align:center;margin:0}
 
-.dot.load:before{animation:sp 1s linear infinite;border:2px solid #fff;border-top-color:transparent;background:transparent;box-shadow:none}
 
 /* ── Phone width stays a column; on wide screens the start and wish screens keep
    the photo full-bleed with the input centred, the result goes side by side ── */
@@ -151,7 +132,6 @@ a{color:inherit;text-decoration:none}
   #sResult .stage{grid-column:1;grid-row:1 / span 2;border-radius:14px;max-height:calc(100vh - 124px);position:sticky;top:84px}
   #sResult .stage>img{object-fit:contain;background:#1d1a17}
   #sResult .below{grid-column:2;grid-row:1;padding:0}
-  #sResult .look{display:none}
   #sResult .side{display:flex;flex-direction:column;gap:22px;grid-column:2;grid-row:2;padding:18px 0 110px}
   .ask{left:auto;right:40px;transform:none;width:400px;bottom:28px}
   .sd{display:flex;flex-direction:column;gap:10px}
@@ -173,12 +153,6 @@ a{color:inherit;text-decoration:none}
 .cmp[aria-pressed="true"]{background:#fff;color:#1f1c18}
 .st.sel{box-shadow:0 0 0 2px #fff}
 .st.sel:before{content:"✓";position:absolute;right:8px;top:8px;z-index:2;width:22px;height:22px;border-radius:50%;background:#fff;color:#1f1c18;font-size:12px;display:flex;align-items:center;justify-content:center}
-.tag.r{transform:translate(calc(-100% + 24px),calc(-100% - 22px))}
-.tag.l{transform:translate(-24px,calc(-100% - 22px))}
-.tag:after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px}
-.tag.r:after{left:auto;right:18px;transform:rotate(45deg)}
-.tag.l:after{left:18px;transform:rotate(45deg)}
-.tag img{position:relative;z-index:1}
 
 /* Product list under the picture (phone) / next to it (desktop): one row per piece, swipe sideways */
 .side{display:flex;flex-direction:column;gap:26px;padding:22px 0 120px}
@@ -196,9 +170,7 @@ a{color:inherit;text-decoration:none}
 .sdr .p{font-size:15px;font-weight:600}
 .sdr .s{color:rgba(255,255,255,.55)}
 .side .ad{padding:0 16px}
-#sResult .look{display:none}
 #sResult{padding-bottom:0}
-.dots{display:none}
 @media (min-width:1000px){
   #sResult .side{padding:18px 0 110px}
   .sdh,.sdr,.side .ad,.sdm{padding-left:0;padding-right:0}
@@ -228,7 +200,6 @@ a{color:inherit;text-decoration:none}
   .picks .sdr .t{display:-webkit-box}
   .picks .sdr .ph i{display:block}
 }
-.tag{width:max-content;max-width:none}
 .tn{white-space:nowrap}
 
 /* calmer list: more air, soft entrances, placeholders while searching */
