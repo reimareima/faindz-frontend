@@ -20,7 +20,7 @@
     fetch(PROXY + '/shop/prices', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items: cards.map(function (el) { return { shop: el.dataset.shop, link: el.dataset.link }; }) })
+      body: JSON.stringify({ items: cards.map(function (el) { return { shop: el.dataset.shop, link: (el.dataset.link || '').replace(/&clickref=[^&]*/g, '') }; }) })
     })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
