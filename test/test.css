@@ -944,3 +944,10 @@ html,body{background:#fff;color:var(--ed-ink);font-family:var(--ed-sans)}
   .lp-split-img{height:100%}
   .lp-split-img img{height:100%;aspect-ratio:auto;object-fit:cover;object-position:60% 55%}
 }
+
+/* start screen: way back to the room you were working on */
+.lp-resume{display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin-top:22px;padding:6px 18px 6px 6px;border:0;background:#fff;color:#141210;font:500 14.5px/1.2 var(--ed-sans);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.lp-resume[hidden]{display:none}
+.lp-resume img{width:44px;height:44px;object-fit:cover;display:block}
+.lp-resume:hover span{text-decoration:underline;text-underline-offset:3px}
+.lp-resume:focus-visible{outline:2px solid #fff;outline-offset:3px}

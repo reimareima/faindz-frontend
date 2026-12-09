@@ -22,10 +22,20 @@ let versions = [];     // [{ url, items }]
 let cur = -1;
 let busy = false;
 
+let scr = 'sStart';
+// start screen: a way back to the room you were working on
+function resumeLink() {
+  const b = $('lpResume'); if (!b) return;
+  const v = versions[cur];
+  b.hidden = !photo;
+  if (photo) $('lpResumeImg').src = v && v.url || photo.url;
+}
+function resume() { if (cur >= 0 || busy) { show('sResult'); render(); } else { show('sWish'); wishReady(); } }
 function show(id, fromHistory) {
   document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id));
   // the demo on the start screen only runs while it is visible
   document.body.dataset.state = id === 'sStart' ? 'empty' : 'uploaded';
+  scr = id; if (id === 'sStart') resumeLink(); try { saveSession(); } catch {}
   window.scrollTo(0, 0);
   // the phone's back gesture goes one step back (result → wish → start) instead of leaving faindz
   if (!fromHistory && (history.state || {}).scr !== id) history.pushState({ scr: id }, '');
@@ -559,7 +569,7 @@ function saveSession() {
   clearTimeout(saveT);
   saveT = setTimeout(() => {
     const data = photo ? {
-      at: Date.now(), cur, photo,
+      at: Date.now(), cur, photo, scr,
       versions: versions.map(v => ({ url: v.url, wish: v.wish, items: (v.items || []).map(it => ({ name: it.name, query: it.query, box: it.box, asked: it.asked, done: !!it.done, results: it.results || [], note: it.note || '' })) })),
     } : null;
     idbDo('readwrite', s => data ? s.put(data, SID) : s.delete(SID)).catch(() => {});
@@ -573,9 +583,13 @@ async function restoreSession() {
   $('wishBg').src = photo.url; $('wishThumb').src = photo.url;
   versions = (d.versions || []).map(v => ({ ...v, items: v.items.filter(it => !it.done || it.results.length) }));
   cur = Math.min(d.cur, versions.length - 1);
-  if (cur >= 0) { show('sResult'); render(); } else { show('sWish'); wishReady(); }
+  if (d.scr === 'sStart') { resumeLink(); return; } // they had gone back to the start page
+  resume();
 }
 restoreSession();
+if ($('lpResume')) $('lpResume').addEventListener('click', resume);
+// the logo inside the app leads to the start page; the room stays and can be picked up again there
+document.querySelectorAll('.st-head .logo, .top .logo').forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (!$('sheetWrap').hidden) closeSheet(true); show('sStart'); }));
 
 // ── Start page extras ────────────────────────────────────────────
 // header turns solid once the hero is scrolled past
