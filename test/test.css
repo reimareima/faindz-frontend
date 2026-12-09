@@ -913,3 +913,8 @@ html,body{background:#fff;color:var(--ed-ink);font-family:var(--ed-sans)}
 .wh-tabs{padding:0;gap:0;background:var(--ed-sand)}
 .wh-tabs button{height:48px;border:0;color:var(--ed-grey)}
 .wh-tabs button[aria-selected=true]{background:var(--sig);color:#fff;border:0;box-shadow:none}
+/* hero demo: no blinking dot in the chip; the "Anzeige" label is shown on phones too */
+.lp-stage .hd-chip::before,.lp-stage .hd-chip.is-wish::before,.lp-stage .hd-chip.is-after::before{display:none;animation:none}
+@media (max-width:720px){
+  .lp-stage .hd-ad{display:inline-flex;align-items:center;height:22px;padding:0 7px;margin:0;background:rgba(255,255,255,.92);color:var(--ed-ink);font:500 11px/1 var(--ed-sans);text-shadow:none;align-self:center}
+}
