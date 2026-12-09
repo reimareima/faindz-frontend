@@ -930,7 +930,7 @@ html,body{background:#fff;color:var(--ed-ink);font-family:var(--ed-sans)}
   .lp-split-intro{display:block;grid-column:1 / -1;padding:112px 0 40px;max-width:760px}
   .lp-split-intro p{margin-bottom:0}
   .lp-split-desk{display:none}
-  .lp-split-img{position:relative}
+  .lp-split-img{position:relative;top:auto}
   .lp-split-side{padding:0}
   .lp-grid-h{margin-top:0}
   .lp-grid{gap:20px 12px}
