@@ -269,3 +269,4 @@ body.fz .about-head h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 3
 body.fz .about-steps li { background: var(--stube); border: 1px solid var(--fuge); border-radius: 14px; color: #d9d2c8; }
 body.fz .about-steps li::before { background: var(--leinen); color: var(--abend); }
 body.fz .about-contact { background: var(--stube); border: 1px solid var(--fuge); border-radius: 14px; }
+@media (max-width: 720px) { body.fz .cover, body.fz .cover.cover-inline { background: none; } }
