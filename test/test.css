@@ -404,3 +404,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .st-foot{padding:16px 20px 28px;flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){.st-stage .hd-slide,.st-stage .hd-after,.st-stage .hd-p{transition:none!important}.st-stage .hd-chip.is-wish::before{animation:none}}
+.fz-nav .s{display:none}
+@media (max-width:720px){.fz-nav .l{display:none}.fz-nav .s{display:inline}}
+.st-copy h1{max-width:none}
