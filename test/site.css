@@ -250,3 +250,10 @@ body.fz .card .title,body.fz .prose h2,body.fz .ps-style .name,body.fz .next-up 
 body.fz .prose > p:first-child,body.fz .fs-try p,body.fz .ps-list-head h2,body.fz .ps-try h2,body.fz .related-head h2,body.fz .shop-head h2{
   font-variation-settings:"SOFT" 100,"WONK" 1;font-optical-sizing:auto;letter-spacing:-.005em}
 body.fz .card .title{font-size:26px;line-height:1.15}
+/* Magazin: the signature colour in the places a reader acts or orients */
+body.fz .card .topic,body.fz .next-up .topic{color:var(--sig)}
+body.fz .pill-shop{background:var(--sig);color:#fff}
+body.fz .pill-shop:hover{background:var(--sig-dark)}
+body.fz .prose a:not(.pill){text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
+body.fz .prose a:not(.pill):hover{color:var(--sig)}
+body.fz .prose li::marker{color:var(--sig)}
