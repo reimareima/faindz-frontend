@@ -312,3 +312,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sdm button:hover{border-color:#e91e63}
 .cmp[aria-pressed="true"]{background:#e91e63;color:#fff}
 .again button{text-decoration-color:#e91e63}
+
+/* one header for every page (same as /test/site.css) */
+.top .fz-nav{margin-left:auto;display:flex;align-items:center;gap:28px}
+.top .fz-nav a{position:relative;font-size:14px;font-weight:500;color:rgba(255,255,255,.78);padding:8px 0;text-shadow:0 1px 10px rgba(0,0,0,.35);transition:color .15s}
+.top .fz-nav a:hover,.top .fz-nav a[aria-current=page]{color:#fff}
+.top .fz-nav a[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:#e91e63}
+@media (max-width:720px){.top .fz-nav{gap:16px}.top .fz-nav a{font-size:13.5px}}
+@media (max-width:350px){.top .fz-nav{gap:11px}.top .fz-nav a{font-size:13px}}
+@media (min-width:721px){#sStart .top{height:64px;padding:0 max(32px,calc((100vw - 1320px)/2 + 32px))}}
+@media (max-width:720px){#sStart .top{height:56px;padding:0 18px;padding-top:env(safe-area-inset-top)}#sStart .top .logo{font-size:23px}}

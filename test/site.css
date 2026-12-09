@@ -1,0 +1,257 @@
+/* Faindz, one look for every page (preview under /test).
+   Loaded after each page's own styles; everything is scoped to body.fz so it
+   wins over the old light rules without !important. */
+
+:root {
+  --abend: #15120f;      /* page */
+  --stube: #1e1a16;      /* quiet surfaces, footer */
+  --leinen: #efe9e1;     /* text */
+  --stein: #9c9389;      /* secondary text */
+  --galerie: #ece7df;    /* product tiles */
+  --fuge: rgba(239, 233, 225, 0.12); /* hairlines */
+  --pink: #e91e63;
+  --pink-hell: #f06292;  /* pink as text on dark (contrast) */
+
+  /* the old magazine variables, turned dark */
+  --paper: var(--abend);
+  --white: var(--stube);
+  --ink: var(--leinen);
+  --body: #d9d2c8;
+  --muted: var(--stein);
+  --line: var(--fuge);
+  --cyan: var(--pink);
+  --cyan-text: var(--pink-hell);
+  --pink-soft: var(--stube);
+}
+
+body.fz {
+  background: var(--abend);
+  color: var(--leinen);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body.fz ::selection { background: var(--pink); color: #fff; }
+body.fz a:focus-visible, body.fz button:focus-visible, body.fz input:focus-visible {
+  outline: 2px solid var(--leinen); outline-offset: 3px;
+}
+
+/* ── Header: the same on every page ─────────────────────────────── */
+body.fz .fz-head {
+  position: sticky; top: 0; z-index: 50;
+  padding: 0; border: 0;
+  background: rgba(21, 18, 15, 0.86);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid var(--fuge);
+}
+.fz-bar {
+  max-width: 1320px; margin: 0 auto;
+  display: flex; align-items: center; gap: 24px;
+  height: 64px; padding: 0 32px;
+}
+body.fz .fz-logo {
+  font-family: 'Fraunces', 'Times New Roman', Georgia, serif;
+  font-size: 26px; font-weight: 400; line-height: 1; letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+  color: var(--leinen); text-decoration: none;
+}
+.fz-nav { margin-left: auto; display: flex; align-items: center; gap: 28px; }
+body.fz .fz-nav a {
+  position: relative; display: inline-flex; align-items: center; height: 64px;
+  font-size: 14px; font-weight: 500; letter-spacing: -0.005em;
+  color: rgba(239, 233, 225, 0.66); text-decoration: none;
+  transition: color .15s ease;
+}
+body.fz .fz-nav a:hover { color: var(--leinen); }
+body.fz .fz-nav a[aria-current="page"] { color: var(--leinen); }
+body.fz .fz-nav a[aria-current="page"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 18px;
+  height: 2px; border-radius: 2px; background: var(--pink);
+}
+@media (max-width: 720px) {
+  .fz-bar { height: 56px; padding: 0 18px; gap: 12px; }
+  body.fz .fz-logo { font-size: 23px; }
+  .fz-nav { gap: 16px; }
+  body.fz .fz-nav a { height: 56px; font-size: 13.5px; }
+  body.fz .fz-nav a[aria-current="page"]::after { bottom: 14px; }
+}
+@media (max-width: 350px) { .fz-nav { gap: 11px; } body.fz .fz-nav a { font-size: 13px; } }
+
+/* ── Footer: the same on every page ─────────────────────────────── */
+body.fz .fz-foot {
+  margin-top: 96px; background: var(--stube); color: var(--stein);
+  font-size: 14px; line-height: 1.5; border-top: 1px solid var(--fuge);
+}
+.fz-foot-in { max-width: 1320px; margin: 0 auto; padding: 56px 32px 40px; }
+.fz-foot-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+.fz-foot-brand .fz-logo { font-size: 30px; }
+.fz-foot-brand p { margin: 14px 0 0; max-width: 30ch; color: var(--stein); font-size: 15px; line-height: 1.55; }
+.fz-foot h2 { margin: 4px 0 14px; font-size: 14px; font-weight: 500; color: var(--leinen); letter-spacing: 0; text-transform: none; }
+.fz-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+body.fz .fz-foot a { color: var(--stein); text-decoration: none; }
+body.fz .fz-foot a:hover { color: var(--leinen); }
+.fz-foot-note {
+  margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--fuge);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px;
+  font-size: 12.5px; line-height: 1.6; color: rgba(156, 147, 137, 0.85);
+}
+.fz-foot-note p { margin: 0; max-width: 78ch; }
+@media (max-width: 720px) {
+  body.fz .fz-foot { margin-top: 72px; }
+  .fz-foot-in { padding: 44px 20px 32px; }
+  .fz-foot-top { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .fz-foot-brand { grid-column: 1 / -1; }
+}
+
+/* the old header and footer are replaced in the markup; in case one is left */
+body.fz .mz-header, body.fz .mz-footer { display: none; }
+
+/* ── Buttons ────────────────────────────────────────────────────── */
+body.fz .pill { border-radius: 999px; font-weight: 600; letter-spacing: -0.005em; }
+body.fz .pill-pink { background: var(--pink); color: #fff; box-shadow: none; }
+body.fz .pill-pink:hover { transform: none; background: #d81b60; filter: none; }
+body.fz .pill-white { background: var(--leinen); color: var(--abend); box-shadow: none; }
+body.fz .pill-shop { background: var(--leinen); color: var(--abend); }
+body.fz .pill-shop:hover { background: #fff; transform: none; }
+
+/* ── Small labels: quiet sentence case instead of tracked capitals ── */
+body.fz .card .topic, body.fz .next-up .topic, body.fz .shop-item .what,
+body.fz .prose .era-kicker, body.fz .back-box strong, body.fz .ps-kicker,
+body.fz .fs-fl, body.fz .fs-split {
+  text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; color: var(--stein);
+}
+
+/* ── Product tiles: light pieces in a dark room ─────────────────── */
+body.fz .ps-item { color: var(--leinen); }
+body.fz .ps-item .img, body.fz .fs-dcard .im { background: var(--galerie); border-radius: 10px; }
+body.fz .ps-item img { mix-blend-mode: multiply; }
+body.fz .fs-dcard .im img { mix-blend-mode: multiply; }
+body.fz .ps-item .t { color: var(--leinen); font-size: 15px; line-height: 1.4; padding-top: 10px; }
+body.fz .ps-item .m { color: var(--stein); }
+body.fz .ps-item .m b { color: var(--leinen); font-weight: 500; }
+body.fz .ps-item .m s { color: rgba(156, 147, 137, .7); }
+body.fz .ps-item .ad, body.fz .fs-shop { color: var(--stein); font-size: 12.5px; }
+body.fz .ps-item:hover .t { color: #fff; }
+body.fz .fs-sale { background: var(--pink); border-radius: 6px; font-weight: 600; }
+body.fz .fs-badge { background: var(--abend); color: var(--leinen); text-transform: none; letter-spacing: 0; font-size: 12px; border-radius: 6px; }
+body.fz .fs-badge.top { background: var(--pink); color: #fff; }
+
+/* ── Suche ──────────────────────────────────────────────────────── */
+body.fz .fs-hero { padding: 88px 0 64px; }
+body.fz .fs-hero h1 { font-weight: 300; color: var(--leinen); letter-spacing: -0.03em; }
+body.fz .fs-hero h1 em { font-style: normal; }
+body.fz .fs-drop {
+  background: var(--leinen); border: 0;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 24px 60px rgba(0,0,0,.45);
+}
+body.fz .fs-drop:focus-within { box-shadow: 0 0 0 2px rgba(239,233,225,.5), 0 24px 60px rgba(0,0,0,.45); }
+body.fz .fs-drop.is-over { background: #fff; box-shadow: 0 0 0 2px var(--pink), 0 24px 60px rgba(0,0,0,.45); }
+body.fz .fs-input { color: var(--abend); }
+body.fz .fs-input::placeholder { color: #7d746a; }
+body.fz .fs-cam { color: var(--abend); }
+body.fz .fs-cam:hover { background: rgba(21,18,15,.07); }
+body.fz .fs-go { background: var(--pink); }
+body.fz .fs-ways { color: var(--stein); }
+body.fz .fs-ways svg { color: var(--stein); }
+body.fz .fs-dcard { color: var(--leinen); }
+body.fz .fs-dcard b { font-weight: 500; }
+body.fz .fs-dcard b s { color: var(--stein); }
+body.fz .fs-dcard span { color: var(--stein); }
+body.fz .fs-demo-all { color: var(--leinen); border-bottom-color: rgba(239,233,225,.3); }
+body.fz .fs-demo-all:hover { border-color: var(--leinen); }
+body.fz .fs-results, body.fz .fs-try { border-top-color: var(--fuge); }
+body.fz .fs-loading, body.fz .fs-msg, body.fz .fs-hint, body.fz .fs-source { color: var(--stein); }
+body.fz .fs-msg strong { color: var(--leinen); }
+body.fz .fs-spin { border-color: rgba(239,233,225,.15); border-top-color: var(--pink); }
+body.fz .fs-split::after { background: var(--fuge); }
+body.fz .fs-filters button { background: transparent; border-color: rgba(239,233,225,.2); color: var(--leinen); }
+body.fz .fs-filters button small { color: var(--stein); }
+body.fz .fs-filters button:hover { border-color: rgba(239,233,225,.45); }
+body.fz .fs-filters button[aria-pressed="true"] { background: var(--leinen); border-color: var(--leinen); color: var(--abend); }
+body.fz .fs-filters button[aria-pressed="true"] small { color: #6d655c; }
+body.fz .fs-more { border: 1px solid rgba(239,233,225,.3); color: var(--leinen); border-radius: 999px; padding: 14px 30px; }
+body.fz .fs-more:hover { background: var(--leinen); color: var(--abend); border-color: var(--leinen); }
+body.fz .fs-like { background: rgba(21,18,15,.86); color: var(--leinen); box-shadow: none; }
+body.fz .fs-source img { background: var(--galerie); }
+body.fz .fs-thumb-x { background: var(--abend); }
+body.fz .fs-try p { color: var(--stein); }
+body.fz .fs-try a { color: var(--leinen); text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* ── Shop ───────────────────────────────────────────────────────── */
+body.fz .ps-rule { border-top-color: var(--fuge); }
+body.fz .ps-head p, body.fz .ps-style .dek, body.fz .ps-intro .txt, body.fz .ps-note,
+body.fz .ps-crumbs, body.fz .ps-crumbs a, body.fz .ps-list-head h2 small { color: var(--stein); }
+body.fz .ps-intro .txt { color: #d9d2c8; }
+body.fz .ps-crumbs a:hover { color: var(--leinen); }
+body.fz .ps-style { color: var(--leinen); }
+body.fz .ps-style img, body.fz .ps-hero img { border-radius: 10px; background: var(--stube); }
+body.fz .ps-style:hover .name { color: #fff; }
+body.fz .ps-style .more, body.fz .ps-link { color: var(--leinen); text-decoration-color: var(--pink); text-decoration-thickness: 2px; }
+body.fz .ps-filter button { color: var(--stein); }
+body.fz .ps-filter button:hover { color: var(--leinen); }
+body.fz .ps-filter button[aria-pressed="true"] { color: var(--leinen); border-bottom-color: var(--pink); font-weight: 500; }
+body.fz .ps-try { background: var(--stube); border-top: 1px solid var(--fuge); border-bottom: 1px solid var(--fuge); }
+body.fz .ps-try p { color: var(--stein); }
+
+/* ── Magazin ────────────────────────────────────────────────────── */
+body.fz .cover { background: var(--stube); }
+body.fz .cover-knob { background: var(--leinen); color: var(--abend); }
+body.fz .cover-line { background: var(--leinen); }
+body.fz .cover-title { font-weight: 300; }
+body.fz .home-intro p, body.fz .card .dek, body.fz .byline,
+body.fz .wide-figure figcaption, body.fz .inline-compare figcaption, body.fz .era-fig figcaption { color: var(--stein); }
+body.fz .card { color: var(--leinen); }
+body.fz .card img, body.fz .wide-figure img, body.fz .era-fig img, body.fz .cover.cover-inline { border-radius: 12px; }
+body.fz .card .title { color: var(--leinen); }
+body.fz .card:hover .title { color: #fff; }
+body.fz .prose { color: #d9d2c8; font-size: 18.5px; line-height: 1.75; max-width: 660px; }
+body.fz .prose > p:first-child { color: var(--leinen); }
+body.fz .prose h2, body.fz .prose h3, body.fz .prose strong { color: var(--leinen); }
+body.fz .prose a:not(.pill) { color: var(--leinen); text-decoration-color: var(--pink); text-decoration-thickness: 1.5px; }
+body.fz .prose li::marker { color: var(--stein); }
+body.fz .prose td:first-child { color: var(--leinen); }
+body.fz .inline-cta { background: var(--stube); border: 1px solid var(--fuge); border-radius: 14px; }
+body.fz .inline-cta p { color: var(--leinen); font-weight: 500; }
+body.fz .back-box { background: var(--stube); border-radius: 14px; }
+body.fz .shop-item { background: var(--stube); border-radius: 14px; border: 1px solid var(--fuge); }
+body.fz .shop-item .mat { color: var(--stein); }
+body.fz .try { background: var(--stube); }
+body.fz .try img { opacity: .45; }
+body.fz .related-all { color: var(--leinen); border-color: rgba(239,233,225,.25); }
+body.fz .related-all:hover { background: var(--stube); }
+body.fz .next-up li, body.fz .next-up li:last-child { border-color: var(--fuge); }
+body.fz .era { background: var(--stube); }
+body.fz .era-tabs button[aria-selected="true"] { background: var(--leinen); color: var(--abend); border-color: var(--leinen); }
+@media (max-width: 720px) {
+  body.fz .cover-text { color: var(--leinen); }
+  body.fz .cover-text .pill-white { background: var(--leinen); color: var(--abend); }
+  body.fz .swipe-slide img { border-radius: 12px; }
+  body.fz .swipe-tag { background: rgba(21,18,15,.7); }
+  body.fz .swipe-slide.after .swipe-tag { background: var(--leinen); color: var(--abend); }
+  body.fz .swipe-nav button { border-color: rgba(239,233,225,.2); color: var(--stein); }
+  body.fz .swipe-nav button[aria-pressed="true"] { background: var(--leinen); border-color: var(--leinen); color: var(--abend); }
+  body.fz .era { background: none; color: var(--leinen); }
+  body.fz .era-tabs button { color: var(--stein); border-color: rgba(239,233,225,.2); }
+  body.fz .era-tabs button[aria-selected="true"] { background: var(--leinen); color: var(--abend); border-color: var(--leinen); }
+  body.fz .sticky-try .pill { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+}
+
+/* ── Text pages: Impressum, Datenschutz, Kontakt ───────────────── */
+body.fz.fz-text main { max-width: 720px; margin: 0 auto; padding: 72px 32px 24px; }
+body.fz.fz-text h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(38px, 5vw, 56px); letter-spacing: -0.025em; line-height: 1.05; color: var(--leinen); margin-bottom: 36px; }
+body.fz.fz-text h2 { color: var(--leinen); font-size: 18px; font-weight: 600; }
+body.fz.fz-text h3 { color: var(--leinen); }
+body.fz.fz-text p, body.fz.fz-text address, body.fz.fz-text li { color: #cfc8be; font-size: 15.5px; line-height: 1.7; }
+body.fz.fz-text main a { color: var(--leinen); text-decoration-color: rgba(233,30,99,.8); }
+body.fz.fz-text main small { color: var(--stein); border-top-color: var(--fuge); }
+body.fz.fz-text input, body.fz.fz-text textarea, body.fz.fz-text select {
+  background: var(--stube); color: var(--leinen); border: 1px solid rgba(239,233,225,.18); border-radius: 10px;
+}
+body.fz.fz-text input::placeholder, body.fz.fz-text textarea::placeholder { color: var(--stein); }
+body.fz.fz-text label { color: var(--leinen); }
+body.fz.fz-text button[type="submit"], body.fz.fz-text .send-btn { background: var(--pink); color: #fff; border: 0; }
+@media (max-width: 600px) { body.fz.fz-text main { padding: 48px 20px 16px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  body.fz .fz-nav a, body.fz .ps-item img { transition: none; }
+}
