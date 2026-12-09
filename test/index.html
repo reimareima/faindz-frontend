@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<link rel="stylesheet" href="/test/test.css?v=45">
+<link rel="stylesheet" href="/test/test.css?v=46">
 </head>
 <body>
 
@@ -43,25 +43,23 @@
 
 <!-- 2 · Wunsch -->
 <section class="scr" id="sWish">
-  <img class="bg" id="wishBg" alt="">
-  <div class="shade wish"></div>
-  <div class="top"><a class="logo" href="/test/">Faindz</a><span class="sp"></span><button class="txt" id="wishCancel" type="button">Abbrechen</button></div>
-  <div class="bottom">
-    <h2>Was soll anders werden?</h2>
-    <div class="lab">Ganzer Raum im Stil</div>
-    <div class="styles" id="styles"></div>
-    <div class="glass box">
-      <div class="field">
-        <div class="att"><img id="wishThumb" alt=""><textarea id="wishText" rows="2" placeholder="z. B. „nur neues Sofa, beige, bis 800 €“"></textarea></div>
-        <div class="row">
-          <button class="plus" id="wishPlus" type="button" aria-label="Anderes Foto"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-          <span class="hint">Ein Teil oder der ganze Raum</span>
-          <span class="sp"></span>
-          <button class="send on" id="wishSend" type="button" aria-label="Los">↑</button>
-        </div>
-      </div>
+  <header class="st-head"><a class="logo" href="/test/">Faindz</a><button class="wh-back" id="wishCancel" type="button">Abbrechen</button></header>
+  <div class="wh-main">
+    <figure class="wh-photo">
+      <img id="wishBg" alt="Dein Foto">
+      <button class="wh-change" id="wishPlus" type="button">Anderes Foto</button>
+    </figure>
+    <div class="wh-form">
+      <h2>Was soll anders werden?</h2>
+      <p class="wh-sub">Wähl einen Stil für den ganzen Raum oder schreib, was neu soll. Beides zusammen geht auch.</p>
+      <h3 class="wh-h">Stil für den ganzen Raum</h3>
+      <div class="styles" id="styles"></div>
+      <h3 class="wh-h"><label for="wishText">Oder in eigenen Worten</label></h3>
+      <textarea id="wishText" rows="2" placeholder="z. B. nur ein neues Sofa, beige, bis 800 €"></textarea>
+      <button class="st-cta wh-go" id="wishSend" type="button">Raum gestalten</button>
+      <p class="wh-priv">Dein Foto wird zur Gestaltung an unseren Server und an Google (Gemini) übermittelt. <a href="/test/datenschutz.html" target="_blank">Datenschutz</a></p>
+      <img id="wishThumb" alt="" hidden>
     </div>
-    <p class="priv">Dein Foto wird zur Gestaltung an unseren Server und an Google (Gemini) übermittelt. <a href="/test/datenschutz.html" target="_blank">Datenschutz</a></p>
   </div>
 </section>
 
@@ -100,6 +98,6 @@
 <p class="disc">Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Links zu Partnershops sind Werbung (Affiliate-Links): Kaufst du darüber, bekommen wir eine Provision, der Preis bleibt für dich gleich. <a href="/test/impressum.html">Impressum</a> · <a href="/test/datenschutz.html">Datenschutz</a></p>
 <script src="/examples/demo/demo-data.js?v=3"></script>
 <script src="/hero-demo.js?v=10" defer></script>
-<script src="/test/test.js?v=40"></script>
+<script src="/test/test.js?v=41"></script>
 </body>
 </html>

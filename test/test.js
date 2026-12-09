@@ -145,7 +145,7 @@ $('styles').addEventListener('click', e => {
   const i = +b.dataset.i;
   style = style === i ? null : i;
   document.querySelectorAll('.st').forEach(x => x.classList.toggle('sel', +x.dataset.i === style));
-  $('wishText').placeholder = style === null ? 'z. B. „nur neues Sofa, beige, bis 800 €“' : `${STYLES[style][0]}, und noch was dazu? (optional)`;
+  $('wishText').placeholder = style === null ? 'z. B. nur ein neues Sofa, beige, bis 800 €' : `Optional: noch etwas dazu, z. B. Sofa in Grün`;
   $('wishSend').classList.add('on');
 });
 $('wishSend').addEventListener('click', () => {
@@ -156,7 +156,7 @@ $('wishSend').addEventListener('click', () => {
     start(`Den ganzen Raum im Stil ${n} gestalten (${d}).${t ? ' Außerdem: ' + t : ''}`);
     return;
   }
-  if (!t) { $('wishText').focus(); $('wishText').placeholder = 'Schreib kurz, was neu soll, oder tipp einen Stil an'; return; }
+  if (!t) { $('wishText').focus(); $('wishText').placeholder = 'Wähl oben einen Stil oder schreib hier, was neu soll'; return; }
   startStyle = null;
   start(t);
 });

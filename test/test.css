@@ -430,3 +430,47 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .st-alt{font-size:15px}
   .st-note{margin-top:14px;font-size:13px}
 }
+
+/* ══ Wish screen: light, your photo next to two clear choices ══ */
+#sWish{background:#fff;color:#161412;display:none;flex-direction:column;min-height:100vh;min-height:100dvh}
+#sWish.on{display:flex}
+.wh-back{margin-left:auto;font-size:14.5px;color:#6e6963;padding:8px 0}
+.wh-back:hover{color:#161412}
+.wh-main{flex:1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start;width:100%;max-width:1320px;margin:0 auto;padding:48px 32px 48px}
+.wh-photo{position:sticky;top:104px;margin:0;border-radius:8px;overflow:hidden;background:#f3f1ed}
+.wh-photo img{display:block;width:100%;max-height:calc(100dvh - 160px);object-fit:contain;background:#f3f1ed}
+.wh-change{position:absolute;left:16px;bottom:16px;height:36px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.94);color:#161412;font-size:13.5px;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.wh-change:hover{background:#fff}
+.wh-form h2{margin:0;font-family:Fraunces,'Times New Roman',Georgia,serif;font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 30;font-size:clamp(38px,3.6vw,54px);line-height:1.02;letter-spacing:-.03em}
+.wh-sub{margin:16px 0 0;font-size:16.5px;line-height:1.55;color:#55504a;max-width:30em}
+.wh-h{margin:36px 0 12px;font-size:14px;font-weight:500;color:#161412;letter-spacing:0}
+#sWish .styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;overflow:visible}
+#sWish .st{flex:none;height:auto;border-radius:6px;overflow:visible;display:flex;flex-direction:column;gap:8px;text-align:left;box-shadow:none}
+#sWish .st img{aspect-ratio:4/3;height:auto;border-radius:6px;transition:opacity .15s}
+#sWish .st:after{display:none}
+#sWish .st span{position:static;font-size:13.5px;font-weight:450;color:#55504a}
+#sWish .st:hover img{opacity:.88}
+#sWish .st.sel{box-shadow:none}
+#sWish .st.sel img{outline:2px solid #161412;outline-offset:2px}
+#sWish .st.sel span{color:#161412;font-weight:500}
+#sWish .st.sel:before{content:"✓";position:absolute;right:8px;top:8px;z-index:2;width:22px;height:22px;border-radius:50%;background:#161412;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+#wishText{display:block;width:100%;resize:none;border:1px solid #dcd8d2;border-radius:10px;padding:14px 16px;font:inherit;font-size:16px;line-height:1.45;color:#161412;background:#fff;outline:0;transition:border-color .15s}
+#wishText:focus{border-color:#161412}
+#wishText::placeholder{color:#8b857e}
+.wh-go{display:block;width:100%;margin-top:24px}
+.wh-priv{margin:16px 0 0;font-size:12.5px;line-height:1.5;color:#8a847d}
+.wh-priv a{color:#6e6963;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){
+  .wh-main{grid-template-columns:1fr;gap:28px;padding:20px 20px calc(96px + env(safe-area-inset-bottom))}
+  .wh-photo{position:relative;top:0}
+  .wh-photo img{max-height:42vh;object-fit:cover}
+  .wh-h{margin:28px 0 10px}
+  #sWish .styles{display:flex;overflow-x:auto;gap:10px;margin:0 -20px;padding:0 20px;scrollbar-width:none;scroll-snap-type:x proximity}
+  #sWish .styles::-webkit-scrollbar{display:none}
+  #sWish .st{flex:0 0 38%;scroll-snap-align:start}
+  .wh-go{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:auto;margin:0;z-index:10;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+}
+@media (max-width:720px){
+  .wh-form h2{font-size:34px}
+  .wh-sub{font-size:15px;margin-top:10px}
+}
