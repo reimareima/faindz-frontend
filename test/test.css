@@ -513,3 +513,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .wh-bar{position:fixed;left:0;right:0;bottom:0;z-index:10;margin:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid #ece9e4}
   .wh-bar .wh-go{position:static;width:100%;height:52px;box-shadow:none}
 }
+
+/* Start screen on phones: the demo first and edge to edge, then one line and one button */
+@media (max-width:720px){
+  .st-main{display:flex;flex-direction:column;gap:0;padding:0 0 8px}
+  .st-stage{order:-1;width:100%;aspect-ratio:auto;height:min(50vh,440px);border-radius:0}
+  .st-stage .hd-tray{inset:14px 14px 16px}
+  .st-stage .hd-products{gap:6px}
+  .st-stage .hd-p:nth-child(n+3){display:none}
+  .st-copy{padding:26px 20px 0}
+  .st-copy h1{font-size:40px;line-height:1;letter-spacing:-.035em}
+  .st-lead{margin:12px 0 22px;font-size:16px;line-height:1.5}
+  .st-actions{flex-direction:column;align-items:stretch;gap:6px}
+  .st-cta{flex:none;width:100%}
+  .st-alt{align-self:center;border-bottom:0;padding:12px 0;color:#161412;text-decoration:underline;text-decoration-color:rgba(22,20,18,.3);text-underline-offset:4px}
+  .st-note{text-align:center;margin-top:2px}
+  .st-foot{margin-top:28px;border-top:1px solid #efece8;font-size:12px;gap:8px}
+  .st-foot nav{gap:16px}
+}
