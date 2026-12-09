@@ -812,3 +812,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sw-btn::after{display:none}
 .sw-title{font-size:clamp(64px,11.4vw,200px);padding:2.4vw 0 2vw}
 @media (max-width:720px){.sw-title{font-size:17.5vw}}
+@media (max-width:720px){
+  .sw-title{font-size:13.4vw;line-height:.88;padding:20px 0 16px}
+  .sw-title span:last-child{align-self:flex-start}
+  .sw-actions{order:-1;padding:0 0 28px}
+  .sw-free{order:-1;margin:-18px 0 28px}
+}
