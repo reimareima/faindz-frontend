@@ -255,3 +255,10 @@ body.fz.fz-text button[type="submit"], body.fz.fz-text .send-btn { background: v
 @media (prefers-reduced-motion: reduce) {
   body.fz .fz-nav a, body.fz .ps-item img { transition: none; }
 }
+
+/* Nav labels: full words on wide screens, short ones on phones */
+.fz-nav .s { display: none; }
+@media (max-width: 720px) { .fz-nav .l { display: none; } .fz-nav .s { display: inline; } }
+/* One plain sentence under a page title */
+body.fz .fz-lead { max-width: 46ch; margin: -6px auto 32px; font-size: 17px; line-height: 1.55; color: var(--stein); }
+@media (max-width: 720px) { body.fz .fz-lead { font-size: 15.5px; margin: -8px auto 24px; } }

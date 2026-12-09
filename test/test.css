@@ -322,3 +322,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:350px){.top .fz-nav{gap:11px}.top .fz-nav a{font-size:13px}}
 @media (min-width:721px){#sStart .top{height:64px;padding:0 max(32px,calc((100vw - 1320px)/2 + 32px))}}
 @media (max-width:720px){#sStart .top{height:56px;padding:0 18px;padding-top:env(safe-area-inset-top)}#sStart .top .logo{font-size:23px}}
+
+.top .fz-nav .s{display:none}
+@media (max-width:720px){.top .fz-nav .l{display:none}.top .fz-nav .s{display:inline}}
