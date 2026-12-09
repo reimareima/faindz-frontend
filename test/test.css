@@ -924,3 +924,18 @@ html,body{background:#fff;color:var(--ed-ink);font-family:var(--ed-sans)}
   .lp-split-img{position:sticky;top:72px;align-self:start}
   .lp-split-img img{height:auto;min-height:0;aspect-ratio:16/10;object-fit:cover}
 }
+/* example section on computers: intro across the top, then picture and pieces of the same height */
+@media (min-width:901px){
+  .lp-split{grid-template-columns:minmax(0,8fr) minmax(0,4fr);column-gap:32px;row-gap:0;padding:0 32px 8px}
+  .lp-split-intro{display:block;grid-column:1 / -1;padding:112px 0 40px;max-width:760px}
+  .lp-split-intro p{margin-bottom:0}
+  .lp-split-desk{display:none}
+  .lp-split-img{position:static}
+  .lp-split-side{padding:0}
+  .lp-grid-h{margin-top:0}
+  .lp-grid{gap:20px 12px}
+  .lp-p-row{font-size:13.5px;margin-top:8px}
+  .lp-p-shop{font-size:12.5px}
+  .lp-split-cta{margin-top:24px}
+  .lp-ad{padding-top:14px}
+}
