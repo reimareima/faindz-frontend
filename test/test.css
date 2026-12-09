@@ -918,3 +918,9 @@ html,body{background:#fff;color:var(--ed-ink);font-family:var(--ed-sans)}
 @media (max-width:720px){
   .lp-stage .hd-ad{display:inline-flex;align-items:center;height:22px;padding:0 7px;margin:0;background:rgba(255,255,255,.92);color:var(--ed-ink);font:500 11px/1 var(--ed-sans);text-shadow:none;align-self:center}
 }
+/* example picture on computers: the whole room in its own format, sharp, and it stays while the pieces scroll */
+@media (min-width:901px){
+  .lp-split{align-items:start}
+  .lp-split-img{position:sticky;top:72px;align-self:start}
+  .lp-split-img img{height:auto;min-height:0;aspect-ratio:16/10;object-fit:cover}
+}
