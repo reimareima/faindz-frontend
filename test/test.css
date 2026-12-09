@@ -909,3 +909,7 @@ html,body{background:#fff;color:var(--ed-ink);font-family:var(--ed-sans)}
   .lp-cam{grid-column:2;grid-row:2}
 }
 .lp-split-head h2,.lp-tile-t b,.sst b,.sdh b,.pkh b,.sh h3{font-variation-settings:"SOFT" 100,"WONK" 1;font-optical-sizing:auto;letter-spacing:-.01em}
+/* segmented control: the chosen side is filled, not just outlined */
+.wh-tabs{padding:0;gap:0;background:var(--ed-sand)}
+.wh-tabs button{height:48px;border:0;color:var(--ed-grey)}
+.wh-tabs button[aria-selected=true]{background:var(--sig);color:#fff;border:0;box-shadow:none}
