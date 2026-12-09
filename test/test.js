@@ -68,7 +68,8 @@ async function takePhoto(src) {
   $('wishBg').src = photo.url;
   $('wishThumb').src = photo.url;
   show('sWish');
-  setTimeout(() => $('wishText').focus({ preventScroll: true }), 50);
+  // no keyboard popping up on phones: there the styles come first
+  if (matchMedia('(pointer: fine)').matches) setTimeout(() => $('wishText').focus({ preventScroll: true }), 50);
 }
 // iPhone photos (HEIC): browsers other than Safari can't open them, so they
 // are turned into JPEG first (same converter as the old app)
