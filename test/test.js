@@ -67,6 +67,7 @@ async function takePhoto(src) {
   catch { alert('Das Foto ließ sich nicht öffnen. Bitte ein JPG oder PNG nehmen, oder das Foto einmal als JPG speichern.'); return; }
   $('wishBg').src = photo.url;
   $('wishThumb').src = photo.url;
+  saveSession();
   show('sWish'); wishReady();
   // no keyboard popping up on phones: there the styles come first
   if (matchMedia('(pointer: fine)').matches) setTimeout(() => $('wishText').focus({ preventScroll: true }), 50);
@@ -116,7 +117,7 @@ $('newRoom').addEventListener('click', () => {
     return;
   }
   b.classList.remove('sure'); b.textContent = 'Anderen Raum gestalten';
-  versions = []; cur = -1; $('wishText').value = ''; show('sStart');
+  versions = []; cur = -1; photo = null; saveSession(); $('wishText').value = ''; show('sStart');
 });
 $('saveImg').addEventListener('click', async () => {
   const v = versions[cur]; if (!v) return;
@@ -356,6 +357,7 @@ async function start(wish) {
   const pk = $('picks').querySelector('.pkh small'); if (pk) pk.textContent = 'Bis dahin';
   try { v.items = await see(url, wish); } catch { v.items = []; }
   v.detecting = false;
+  saveSession();
   if (!v.items.length) {
     if (versions[cur] === v && !busy) $('side').innerHTML = '<div class="sst"><div><b>Keine Möbel erkannt</b><small>Zu diesem Bild konnten wir gerade keine passenden Produkte finden. Probier eine Änderung oder ein anderes Foto.</small></div></div>';
     return;
@@ -389,6 +391,7 @@ function setStage(after, before, wait, text) {
   if (text) $('busyText').textContent = text;
 }
 function render() {
+  saveSession();
   const v = versions[cur];
   setStage(v.url, photo.url, false);
   drawSide();
@@ -404,6 +407,7 @@ async function lazyShop(v, it) {
   if (!it.busy) it.busy = shop(v.url, it).then(() => {
     if (!it.results.length) v.items = v.items.filter(x => x !== it);
     if (versions[cur] === v) drawSide();
+    saveSession();
   });
   return it.busy;
 }
@@ -542,6 +546,35 @@ $('ask').addEventListener('submit', e => {
   }
   start(t);
 });
+// ── Keep the session over a reload ───────────────────────────────
+// Same tab only (the id lives in sessionStorage): a reload brings the room,
+// all versions and the found pieces back; a new visit still starts clean.
+const SID = (() => { try { let s = sessionStorage.getItem('fz_sid'); if (!s) { s = Math.random().toString(36).slice(2); sessionStorage.setItem('fz_sid', s); } return s; } catch { return 'x'; } })();
+const idb = () => new Promise((res, rej) => { const r = indexedDB.open('faindz-test', 1); r.onupgradeneeded = () => r.result.createObjectStore('sess'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+const idbDo = (mode, fn) => idb().then(db => new Promise((res, rej) => { const t = db.transaction('sess', mode); const q = fn(t.objectStore('sess')); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }));
+let saveT = null;
+function saveSession() {
+  clearTimeout(saveT);
+  saveT = setTimeout(() => {
+    const data = photo ? {
+      at: Date.now(), cur, photo,
+      versions: versions.map(v => ({ url: v.url, wish: v.wish, items: (v.items || []).map(it => ({ name: it.name, query: it.query, box: it.box, asked: it.asked, done: !!it.done, results: it.results || [], note: it.note || '' })) })),
+    } : null;
+    idbDo('readwrite', s => data ? s.put(data, SID) : s.delete(SID)).catch(() => {});
+  }, 400);
+}
+async function restoreSession() {
+  let d = null;
+  try { d = await idbDo('readonly', s => s.get(SID)); } catch {}
+  if (!d || !d.photo || Date.now() - d.at > 24 * 3600e3) return;
+  photo = d.photo;
+  $('wishBg').src = photo.url; $('wishThumb').src = photo.url;
+  versions = (d.versions || []).map(v => ({ ...v, items: v.items.filter(it => !it.done || it.results.length) }));
+  cur = Math.min(d.cur, versions.length - 1);
+  if (cur >= 0) { show('sResult'); render(); } else { show('sWish'); wishReady(); }
+}
+restoreSession();
+
 // ── Start page extras ────────────────────────────────────────────
 // header turns solid once the hero is scrolled past
 if ($('lpHead') && 'IntersectionObserver' in window) {
