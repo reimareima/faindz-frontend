@@ -262,3 +262,10 @@ body.fz.fz-text button[type="submit"], body.fz.fz-text .send-btn { background: v
 /* One plain sentence under a page title */
 body.fz .fz-lead { max-width: 46ch; margin: -6px auto 32px; font-size: 17px; line-height: 1.55; color: var(--stein); }
 @media (max-width: 720px) { body.fz .fz-lead { font-size: 15.5px; margin: -8px auto 24px; } }
+
+/* Über Faindz */
+body.fz .about-kicker { color: var(--stein); font-weight: 500; }
+body.fz .about-head h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 300; letter-spacing: -0.025em; line-height: 1.05; color: var(--leinen); font-variation-settings: "opsz" 144, "SOFT" 30; }
+body.fz .about-steps li { background: var(--stube); border: 1px solid var(--fuge); border-radius: 14px; color: #d9d2c8; }
+body.fz .about-steps li::before { background: var(--leinen); color: var(--abend); }
+body.fz .about-contact { background: var(--stube); border: 1px solid var(--fuge); border-radius: 14px; }
