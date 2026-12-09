@@ -257,3 +257,4 @@ body.fz .pill-shop:hover{background:var(--sig-dark)}
 body.fz .prose a:not(.pill){text-decoration-color:var(--sig);text-decoration-thickness:1.5px;text-underline-offset:3px}
 body.fz .prose a:not(.pill):hover{color:var(--sig)}
 body.fz .prose li::marker{color:var(--sig)}
+body.fz .ps-filter button[hidden]{display:none}

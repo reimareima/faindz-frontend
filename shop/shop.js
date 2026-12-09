@@ -38,6 +38,12 @@
           stamp.textContent = 'Stand: heute, ' + t.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
         }
         updateCount();
+        // a type with nothing left (all sold out) loses its filter button
+        document.querySelectorAll('.ps-filter button').forEach(function (b) {
+          var k = b.dataset.kind;
+          if (k === 'alle') return;
+          b.hidden = !cards.some(function (el) { return el.dataset.kind === k && !el.dataset.gone; });
+        });
       })
       .catch(function () { /* keep the prices written in the page */ });
   }

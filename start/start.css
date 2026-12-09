@@ -951,3 +951,9 @@ html,body{background:#fff;color:var(--ed-ink);font-family:var(--ed-sans)}
 .lp-resume img{width:44px;height:44px;object-fit:cover;display:block}
 .lp-resume:hover span{text-decoration:underline;text-underline-offset:3px}
 .lp-resume:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* result side: everything on one left edge */
+@media (min-width:1000px){.side .sdm,.side .ad{padding-left:0;padding-right:0;text-align:left}}
+/* product pictures: always square, tall photos fit inside instead of stretching the card */
+.card .ph{overflow:hidden}
+.card .ph img{position:absolute;inset:0}
+.sdr .ph{position:relative}.sdr .ph img{position:absolute;inset:0}
