@@ -10,7 +10,7 @@
 
 :root{
   --ink:#141210; --grey:#6b665f; --sand:#f2f0ec; --rule:#e6e3de; --sig:#e91e63;
-  --serif:'Instrument Serif','Times New Roman',serif;
+  --serif:'Fraunces','Times New Roman',Georgia,serif;
   --sans:'Instrument Sans',Inter,system-ui,sans-serif;
   /* old page variables, mapped */
   --paper:#fff; --white:var(--sand); --body:#2b2824; --muted:var(--grey); --line:var(--rule);
@@ -26,7 +26,7 @@ body.fz img{border-radius:0!important}
 body.fz h1,body.fz .cover-title,body.fz .home-intro h2,body.fz .try h2,body.fz .prose h2,body.fz .shop-head h2,
 body.fz .related-head h2,body.fz .card .title,body.fz .ps-list-head h2,body.fz .ps-style .name,body.fz .ps-try h2,
 body.fz .about-head h1,body.fz .fs-hero h1,body.fz .ps-head h1,body.fz .ps-intro h1{
-  font-family:var(--serif);font-weight:400;font-variation-settings:normal;letter-spacing:-.015em;color:var(--ink)}
+  font-family:var(--serif);font-weight:400;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;letter-spacing:-.03em;color:var(--ink)}
 body.fz h1,body.fz .cover-title,body.fz .ps-head h1,body.fz .ps-intro h1,body.fz .fs-hero h1,body.fz .about-head h1{line-height:.95}
 
 /* ── Header ───────────────────────────────────────────────────── */
@@ -200,3 +200,26 @@ body.fz.fz-text button[type="submit"]{border-radius:0;background:var(--ink);colo
 @media (max-width:720px){body.fz .cover-text .pill-white{background:var(--ink);color:#fff}}
 /* the search field shows focus with its outer frame only, no box inside the box */
 body.fz .fs-input:focus,body.fz .fs-input:focus-visible{outline:none;box-shadow:none}
+
+/* Fraunces is wider than the old serif: titles a size smaller, same rhythm */
+body.fz .next-up .title,body.fz .prose > p:first-child,body.fz .inline-cta p,body.fz .fs-try p{font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;letter-spacing:-.02em}
+body.fz .fs-hero h1{font-size:clamp(56px,6.8vw,112px)}
+body.fz .ps-head h1{font-size:clamp(60px,7.4vw,124px)}
+body.fz .ps-intro h1{font-size:clamp(54px,6.6vw,110px)}
+body.fz .ps-style .name{font-size:34px}
+body.fz .ps-style.big .name{font-size:clamp(44px,4.2vw,70px)}
+body.fz .cover-title{font-size:clamp(48px,6.2vw,104px)}
+body.fz .card .title{font-size:25px;line-height:1.1}
+body.fz .home-intro h2,body.fz .try h2{font-size:clamp(38px,4.2vw,68px)}
+body.fz .prose h2{font-size:36px;line-height:1.08}
+body.fz .prose > p:first-child{font-size:24px;line-height:1.35}
+body.fz .about-head h1{font-size:clamp(48px,6vw,98px)}
+body.fz.fz-text h1{font-size:clamp(48px,6vw,96px);line-height:.95}
+body.fz .ps-list-head h2{font-size:34px}
+body.fz .fs-try p{font-size:26px}
+@media (max-width:720px){
+  body.fz .fs-hero h1{font-size:46px}body.fz .ps-head h1{font-size:54px}body.fz .ps-intro h1{font-size:50px}
+  body.fz .cover-title{font-size:42px}body.fz .card .title{font-size:24px}body.fz .prose h2{font-size:30px}
+  body.fz .prose > p:first-child{font-size:21px}body.fz .about-head h1{font-size:44px}body.fz.fz-text h1{font-size:44px}
+  body.fz .ps-style .name{font-size:30px}body.fz .ps-style.big .name{font-size:38px}body.fz .fs-try p{font-size:22px}
+}

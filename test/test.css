@@ -832,3 +832,17 @@ html,body{background:#fff;color:var(--ed-ink);font-family:var(--ed-sans)}
 .card .p{font-weight:500}
 .card .s{color:var(--ed-grey)}
 .sheet a[href*="amazon"]{color:var(--ed-ink)}
+
+/* Titles: Fraunces, soft and a little bolder (warmer than the condensed serif) */
+:root{--ed-serif:'Fraunces','Times New Roman',Georgia,serif}
+.lp-hero-copy h1,.lp-split-head h2,.lp-tile-t b,.lp-search h2,.wh-form h2,.busy b,.sst b,.sdh b,.pkh b,.sh h3{
+  font-family:'Fraunces','Times New Roman',Georgia,serif;font-weight:400;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;letter-spacing:-.03em}
+.lp-hero-copy h1{font-size:clamp(52px,6.8vw,112px);line-height:.95}
+.lp-split-head h2{font-size:clamp(32px,2.9vw,46px);line-height:1.04}
+.lp-tile-t b{font-size:clamp(30px,2.7vw,44px)}
+.lp-search h2{font-size:clamp(40px,4.4vw,72px);line-height:1}
+.wh-form h2{font-size:clamp(38px,3.7vw,60px);line-height:1}
+.busy b{font-size:clamp(26px,2.5vw,38px)}
+.sst b,.sdh b,.pkh b{font-size:24px}
+.sh h3{font-size:28px}
+@media (max-width:720px){.lp-hero-copy h1{font-size:48px}.lp-split-head h2{font-size:32px}.lp-tile-t b{font-size:32px}.lp-search h2{font-size:40px}.wh-form h2{font-size:34px}}
