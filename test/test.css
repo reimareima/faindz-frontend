@@ -939,3 +939,8 @@ html,body{background:#fff;color:var(--ed-ink);font-family:var(--ed-sans)}
   .lp-split-cta{margin-top:24px}
   .lp-ad{padding-top:14px}
 }
+@media (min-width:901px){
+  .lp-split{align-items:stretch}
+  .lp-split-img{height:100%}
+  .lp-split-img img{height:100%;aspect-ratio:auto;object-fit:cover;object-position:60% 55%}
+}
