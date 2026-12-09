@@ -408,3 +408,25 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:720px){.fz-nav .l{display:none}.fz-nav .s{display:inline}}
 .st-copy h1{max-width:none}
 .st-example{text-align:left}
+
+/* Start screen, round 2: one headline, one sentence, one action */
+.st-main{gap:72px;padding-top:56px;padding-bottom:40px}
+.st-copy h1{font-size:clamp(52px,5.4vw,84px);line-height:.98;letter-spacing:-.035em}
+.st-lead{margin:28px 0 40px;max-width:24em;font-size:19px;line-height:1.55;color:#55504a;letter-spacing:-.005em}
+.st-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.st-cta{height:56px;padding:0 32px;border-radius:999px;background:#161412;color:#fff;font-size:16px;font-weight:500;letter-spacing:-.01em;transition:background .15s ease,transform .15s ease}
+.st-cta:hover{background:#000}
+.st-cta:active{transform:scale(.98)}
+.st-alt{font-size:16px;font-weight:500;color:#161412;padding:8px 0;border-bottom:1px solid rgba(22,20,18,.3);transition:border-color .15s}
+.st-alt:hover{border-color:#161412}
+.st-note{margin:22px 0 0;font-size:14px;color:#8a847d}
+#sStart.drop .st-stage{outline:2px dashed #161412;outline-offset:6px}
+@media (max-width:900px){.st-main{gap:36px;padding-top:32px}}
+@media (max-width:720px){
+  .st-copy h1{font-size:44px;line-height:1}
+  .st-lead{margin:16px 0 26px;font-size:16.5px}
+  .st-actions{gap:12px 22px}
+  .st-cta{height:52px;padding:0 28px;flex:1 1 100%}
+  .st-alt{font-size:15px}
+  .st-note{margin-top:14px;font-size:13px}
+}

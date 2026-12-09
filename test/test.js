@@ -67,8 +67,6 @@ async function takePhoto(src) {
   catch { alert('Das Foto ließ sich nicht öffnen. Bitte ein JPG oder PNG nehmen, oder das Foto einmal als JPG speichern.'); return; }
   $('wishBg').src = photo.url;
   $('wishThumb').src = photo.url;
-  const t = $('startText').value.trim();
-  if (t && !$('wishText').value) $('wishText').value = t;
   show('sWish');
   setTimeout(() => $('wishText').focus({ preventScroll: true }), 50);
 }
@@ -96,9 +94,16 @@ $('file').addEventListener('change', async e => {
   r.readAsDataURL(f);
 });
 const pick = () => $('file').click();
-['startPlus', 'startPhoto', 'startSend', 'wishPlus'].forEach(id => $(id).addEventListener('click', pick));
-$('startText').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); pick(); } });
-$('startText').addEventListener('input', e => $('startSend').classList.toggle('on', !!e.target.value.trim()));
+['startPhoto', 'wishPlus'].forEach(id => $(id).addEventListener('click', pick));
+// computers: a photo can also be dropped anywhere on the start screen
+['dragenter', 'dragover'].forEach(t => $('sStart').addEventListener(t, e => { e.preventDefault(); $('sStart').classList.add('drop'); }));
+['dragleave', 'drop'].forEach(t => $('sStart').addEventListener(t, e => { e.preventDefault(); if (t === 'drop' || e.target === $('sStart')) $('sStart').classList.remove('drop'); }));
+$('sStart').addEventListener('drop', e => {
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (!f || !/^image\//.test(f.type || 'image/')) return;
+  const dt = new DataTransfer(); dt.items.add(f); $('file').files = dt.files;
+  $('file').dispatchEvent(new Event('change'));
+});
 $('useExample').addEventListener('click', () => takePhoto('/test/img/beispiel.jpg'));
 $('wishCancel').addEventListener('click', () => show('sStart'));
 // Start over only after a second tap: the result would be gone
