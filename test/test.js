@@ -537,6 +537,7 @@ if ($('lpHead') && 'IntersectionObserver' in window) {
   new IntersectionObserver(([e]) => $('lpHead').classList.toggle('solid', !e.isIntersecting), { rootMargin: '-64px 0px 0px 0px' })
     .observe(document.querySelector('.lp-hero'));
 }
+if ($('lpTry')) $('lpTry').addEventListener('click', pick);
 // real pieces from the Japandi look next to the picture
 (async () => {
   const box = $('lpPicks'); if (!box) return;

@@ -846,3 +846,32 @@ html,body{background:#fff;color:var(--ed-ink);font-family:var(--ed-sans)}
 .sst b,.sdh b,.pkh b{font-size:24px}
 .sh h3{font-size:28px}
 @media (max-width:720px){.lp-hero-copy h1{font-size:48px}.lp-split-head h2{font-size:32px}.lp-tile-t b{font-size:32px}.lp-search h2{font-size:40px}.wh-form h2{font-size:34px}}
+
+/* example section: say what it is, then picture, then the pieces */
+.lp-eyebrow{display:block;margin-bottom:12px;font:500 13.5px/1 var(--ed-sans);color:var(--ed-grey)}
+.lp-split-intro{display:none}
+.lp-split-img{position:relative}
+.lp-img-tag{position:absolute;left:16px;bottom:16px;height:32px;padding:0 12px;display:inline-flex;align-items:center;background:#fff;color:var(--ed-ink);font:500 13px/1 var(--ed-sans)}
+.lp-grid-h{margin:0 0 14px;font:500 13.5px/1 var(--ed-sans);color:var(--ed-grey)}
+.lp-split-head p{margin-bottom:40px}
+.lp-split-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:36px}
+.lp-more{font:500 15px/1 var(--ed-sans);color:var(--ed-ink);border-bottom:1.5px solid var(--ed-ink);padding-bottom:3px}
+.lp-ad{padding-top:24px}
+/* style tiles: picture format that matches the photos (sharp on phones) */
+.lp-tile{aspect-ratio:4/3;max-height:none}
+@media (max-width:900px){
+  .lp-split-intro{display:block;padding:56px 12px 24px}
+  .lp-split-desk{display:none}
+  .lp-split-img img{aspect-ratio:4/3;min-height:0}
+  .lp-split-side{padding:28px 12px 32px}
+  .lp-tile{aspect-ratio:4/3}
+}
+@media (max-width:720px){
+  .lp-split-intro{padding:48px 12px 20px}
+  .lp-split-cta{flex-direction:column;align-items:stretch;gap:16px}
+  .lp-split-cta .lp-btn{width:100%}
+  .lp-more{align-self:center}
+  /* search: a real field again (it collapsed in the column layout) */
+  .lp-search-f input{flex:none;height:58px;padding:0 18px;font-size:17px}
+  .lp-search-f .lp-btn{height:56px}
+}
