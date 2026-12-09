@@ -899,3 +899,12 @@ html,body{background:#fff;color:var(--ed-ink);font-family:var(--ed-sans)}
 .wh-tabs button[aria-selected=true]{border-color:var(--sig);color:var(--sig)}
 .sdr .ph i{background:var(--sig)}
 .again button.sure{color:var(--sig)}
+.lp-cam{display:inline-flex;align-items:center;gap:8px;padding:0 18px;height:54px;color:var(--ed-ink);font:500 15px/1 var(--ed-sans);border-left:1px solid var(--ed-rule)}
+.lp-cam:hover{background:var(--ed-sand)}
+@media (max-width:720px){
+  .lp-search-f{display:grid;grid-template-columns:1fr auto;gap:8px}
+  .lp-search-f input{grid-column:1 / -1}
+  .lp-cam{height:56px;background:#fff;border:0;justify-content:center}
+  .lp-search-f .lp-btn{grid-column:1;grid-row:2;width:100%}
+  .lp-cam{grid-column:2;grid-row:2}
+}

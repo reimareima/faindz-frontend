@@ -538,6 +538,26 @@ if ($('lpHead') && 'IntersectionObserver' in window) {
     .observe(document.querySelector('.lp-hero'));
 }
 if ($('lpTry')) $('lpTry').addEventListener('click', pick);
+// search band: a photo goes to the search page and is searched there
+if ($('lpCam')) {
+  $('lpCam').addEventListener('click', () => $('lpCamFile').click());
+  $('lpCamFile').addEventListener('change', async e => {
+    let f = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    if (/\.(heic|heif)$/i.test(f.name || '') || /image\/hei[cf]/.test(f.type)) {
+      try { await loadHeic(); const out = await window.heic2any({ blob: f, toType: 'image/jpeg', quality: 0.9 }); f = Array.isArray(out) ? out[0] : out; } catch {}
+    }
+    try {
+      const img = await loadImg(URL.createObjectURL(f));
+      const s = Math.min(1, 1024 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      sessionStorage.setItem('fz_search_photo', c.toDataURL('image/jpeg', 0.85));
+      location.href = '/test/suche/';
+    } catch { alert('Das Foto ließ sich nicht öffnen. Bitte ein JPG oder PNG nehmen.'); }
+  });
+}
 // real pieces from the Japandi look next to the picture
 (async () => {
   const box = $('lpPicks'); if (!box) return;
