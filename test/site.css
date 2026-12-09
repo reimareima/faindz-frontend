@@ -223,3 +223,20 @@ body.fz .fs-try p{font-size:26px}
   body.fz .prose > p:first-child{font-size:21px}body.fz .about-head h1{font-size:44px}body.fz.fz-text h1{font-size:44px}
   body.fz .ps-style .name{font-size:30px}body.fz .ps-style.big .name{font-size:38px}body.fz .fs-try p{font-size:22px}
 }
+
+/* ═══ Signature colour: tiefes Himbeer ═══ */
+:root{--sig:#a3154a;--sig-dark:#87103c}
+body.fz .fz-nav a[aria-current=page]::after{background:var(--sig)}
+body.fz .pill-pink,body.fz .fs-go,body.fz.fz-text button[type="submit"]{background:var(--sig);color:#fff}
+body.fz .pill-pink:hover,body.fz .fs-go:hover{background:var(--sig-dark)}
+body.fz .fs-sale,body.fz .fs-badge.top{background:var(--sig);color:#fff}
+body.fz .fs-drop.is-over{border-color:var(--sig);box-shadow:0 0 0 1px var(--sig)}
+body.fz .ps-try{background:var(--sig);color:#fff}
+body.fz .ps-try h2,body.fz .ps-try p{color:#fff}
+body.fz .ps-try .pill-pink{background:#fff;color:var(--sig)}
+body.fz .inline-cta{background:var(--sig)}
+body.fz .inline-cta p{color:#fff}
+body.fz .inline-cta .pill-pink{background:#fff;color:var(--sig)}
+body.fz .ps-filter button[aria-pressed="true"]{border-bottom-color:var(--sig)}
+body.fz .fs-filters button[aria-pressed="true"]{background:var(--sig);border-color:var(--sig)}
+body.fz .fs-try a{text-decoration-color:var(--sig)}

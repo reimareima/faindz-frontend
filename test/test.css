@@ -875,3 +875,27 @@ html,body{background:#fff;color:var(--ed-ink);font-family:var(--ed-sans)}
   .lp-search-f input{flex:none;height:58px;padding:0 18px;font-size:17px}
   .lp-search-f .lp-btn{height:56px}
 }
+
+/* ═══ Signature colour: tiefes Himbeer. Every main action, the "you are here" mark, one colour band ═══ */
+:root{--sig:#a3154a;--sig-dark:#87103c;--ed-sig:#a3154a}
+.lp-btn.solid,.lp-btn.solid.dark,.st-cta,.wh-go,.sw-btn{background:var(--sig);color:#fff}
+.lp-btn.solid:hover,.lp-btn.solid.dark:hover,.st-cta:hover,.wh-go:hover{background:var(--sig-dark);color:#fff}
+.wh-go.off{background:#d8c3cb}
+.lp-head .fz-nav a[aria-current=page]::after,#sStart .lp-head .fz-nav a[aria-current=page]::after{background:var(--sig)}
+.lp-stage .hd-chip.is-wish::before,.lp-stage .hd-chip.is-after::before{background:var(--sig)}
+/* the search band carries the colour */
+.lp-search{background:var(--sig);color:#fff;border-bottom:0}
+.lp-search h2,.lp-search p{color:#fff}
+.lp-search p{color:rgba(255,255,255,.86)}
+.lp-search-f{border-color:#fff;background:#fff}
+.lp-search-f .lp-btn.solid{background:var(--ed-ink);color:#fff}
+.lp-search-f .lp-btn.solid:hover{background:#000}
+@media (max-width:720px){.lp-search-f{background:none}.lp-search-f input{border-color:#fff}.lp-search-f .lp-btn.solid{background:#fff;color:var(--sig)}}
+/* result + sheet */
+.ask .send,.ask .send.on,.ask .send.inv{background:var(--sig)}
+.sorts button.on{background:var(--sig);border-color:var(--sig)}
+#sWish .st.sel:before{background:var(--sig)}
+#sWish .st.sel img{outline-color:var(--sig)}
+.wh-tabs button[aria-selected=true]{border-color:var(--sig);color:var(--sig)}
+.sdr .ph i{background:var(--sig)}
+.again button.sure{color:var(--sig)}
