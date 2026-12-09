@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<link rel="stylesheet" href="/test/test.css?v=55">
+<link rel="stylesheet" href="/test/test.css?v=56">
 </head>
 <body>
 
@@ -17,49 +17,43 @@
 <section class="scr on" id="sStart">
   <header class="lp-head" id="lpHead"><a class="logo" href="/test/">Faindz</a><nav class="fz-nav" aria-label="Hauptnavigation"><a href="/test/" aria-current="page"><span class="l">Raum gestalten</span><span class="s">Gestalten</span></a><a href="/test/suche/"><span class="l">Möbel suchen</span><span class="s">Suchen</span></a><a href="/test/shop/"><span class="l">Shop</span><span class="s">Shop</span></a><a href="/test/magazin/"><span class="l">Magazin</span><span class="s">Magazin</span></a></nav></header>
 
-  <div class="sw-hero">
-    <h1 class="sw-title"><span>dein raum.</span><span>neu gestaltet.</span></h1>
-    <div class="sw-grid">
-      <div class="sw-side">
-        <ol class="sw-steps">
-          <li><b>Foto hochladen</b><span>Ein Handyfoto von deinem Raum reicht.</span></li>
-          <li><b>Wunsch sagen</b><span>Ein Stil oder ein Satz, z. B. „neues Sofa, beige“.</span></li>
-          <li><b>Möbel kaufen</b><span>Alles im neuen Bild gibt es wirklich, mit Preis und Shop.</span></li>
-        </ol>
-        <div class="sw-actions">
-          <button class="sw-btn" id="startPhoto" type="button">Foto hochladen</button>
-          <button class="sw-link" id="useExample" type="button">Mit Beispielraum testen</button>
-        </div>
-        <p class="sw-free">Kostenlos, ohne Anmeldung.</p>
+  <div class="lp-hero">
+    <div class="lp-stage" id="heroBg" aria-label="Beispiel: ein leerer Raum wird mit Faindz eingerichtet">
+      <div class="hero-bg-overlay"></div>
+      <div class="hd-tray" id="hdTray"><span class="hd-chip"><span class="hd-chip-t">Vorher</span></span><div class="hd-products"></div></div>
+    </div>
+    <div class="lp-hero-copy">
+      <h1>Dein Raum.<br>Neu gestaltet.</h1>
+      <p>Foto hochladen, Wunsch sagen. Du siehst deinen Raum neu und kannst alles darin kaufen.</p>
+      <div class="lp-actions">
+        <button class="lp-btn solid" id="startPhoto" type="button">Foto hochladen</button>
+        <button class="lp-btn line" id="useExample" type="button">Mit Beispielraum testen</button>
       </div>
-      <div class="lp-stage sw-stage" id="heroBg" aria-label="Beispiel: ein leerer Raum wird mit Faindz eingerichtet">
-        <div class="hero-bg-overlay"></div>
-        <div class="hd-tray" id="hdTray"><span class="hd-chip"><span class="hd-chip-t">Vorher</span></span><div class="hd-products"></div></div>
-      </div>
+      <span class="lp-free">Kostenlos, ohne Anmeldung</span>
     </div>
   </div>
 
-  <section class="sw-look" aria-labelledby="swLookT">
-    <div class="sw-look-head">
-      <h2 id="swLookT">Ein Foto.<br>Ein Raum.<br>Alles darin zu kaufen.</h2>
-      <p>Faindz erkennt jedes Stück im Bild und findet es bei OTTO, Höffner, Lampenwelt und weiteren Shops. Hier der Japandi-Raum und was darin steht.</p>
-    </div>
-    <a class="sw-look-img" href="/test/shop/japandi/"><img src="/magazin/img/japandi-nachher-1200.jpg?v=hq2" srcset="/magazin/img/japandi-nachher-1200.jpg?v=hq2 1200w, /magazin/img/japandi-nachher-2400.jpg?v=hq2 2400w" sizes="(max-width:900px) 100vw, 58vw" alt="Wohnzimmer im Japandi-Stil mit hellem Holz, Leinensofa und Papierleuchte" loading="lazy"></a>
-    <div class="sw-list-wrap">
-      <div class="sw-list" id="lpPicks"></div>
-      <span class="sw-ad">Anzeige. Links zu Partnershops: Kaufst du darüber, bekommen wir eine Provision.</span>
+  <section class="lp-split" aria-labelledby="lpSplitT">
+    <a class="lp-split-img" href="/test/shop/japandi/"><img src="/magazin/img/japandi-nachher-1200.jpg?v=hq2" srcset="/magazin/img/japandi-nachher-1200.jpg?v=hq2 1200w, /magazin/img/japandi-nachher-2400.jpg?v=hq2 2400w" sizes="(max-width:900px) 100vw, 50vw" alt="Wohnzimmer im Japandi-Stil mit hellem Holz, Leinensofa und Papierleuchte" loading="lazy"></a>
+    <div class="lp-split-side">
+      <div class="lp-split-head">
+        <h2 id="lpSplitT">Ein Foto. Ein neuer Raum. Und alles darin zu kaufen.</h2>
+        <p>Faindz erkennt jedes Stück im Bild und sucht es bei OTTO, Höffner, Lampenwelt und weiteren Shops.</p>
+      </div>
+      <div class="lp-grid" id="lpPicks"></div>
+      <span class="lp-ad">Anzeige: Links zu Partnershops. Kaufst du darüber, bekommen wir eine Provision.</span>
     </div>
   </section>
 
-  <section class="sw-duo" aria-label="Stile im Shop">
-    <a class="sw-tile" href="/test/shop/dunkel-und-gemuetlich/"><span class="sw-vert">Stil</span><img src="/magazin/img/gruen-dunkel-1200.jpg?v=hq2" srcset="/magazin/img/gruen-dunkel-1200.jpg?v=hq2 1200w, /magazin/img/gruen-dunkel-2400.jpg?v=hq2 2400w" sizes="(max-width:900px) 100vw, 50vw" alt="Dunkles, gemütliches Wohnzimmer mit grünem Sofa" loading="lazy"><span class="sw-tile-t"><b>Dunkel und gemütlich</b><span>Stücke im Shop</span></span></a>
-    <a class="sw-tile" href="/test/shop/minimalistisch/"><span class="sw-vert">Stil</span><img src="/shop/img/minimalistisch-1200.jpg?v=hq1" srcset="/shop/img/minimalistisch-1200.jpg?v=hq1 1200w, /shop/img/minimalistisch-2400.jpg?v=hq1 2400w" sizes="(max-width:900px) 100vw, 50vw" alt="Helles, minimalistisches Wohnzimmer" loading="lazy"><span class="sw-tile-t"><b>Minimalistisch</b><span>Stücke im Shop</span></span></a>
+  <section class="lp-duo" aria-label="Stile im Shop">
+    <a class="lp-tile" href="/test/shop/dunkel-und-gemuetlich/"><img src="/magazin/img/gruen-dunkel-1200.jpg?v=hq2" srcset="/magazin/img/gruen-dunkel-1200.jpg?v=hq2 1200w, /magazin/img/gruen-dunkel-2400.jpg?v=hq2 2400w" sizes="(max-width:900px) 100vw, 50vw" alt="Dunkles, gemütliches Wohnzimmer mit grünem Sofa" loading="lazy"><span class="lp-tile-t"><b>Dunkel und gemütlich</b><span class="lp-btn line">Stücke ansehen</span></span></a>
+    <a class="lp-tile" href="/test/shop/minimalistisch/"><img src="/shop/img/minimalistisch-1200.jpg?v=hq1" srcset="/shop/img/minimalistisch-1200.jpg?v=hq1 1200w, /shop/img/minimalistisch-2400.jpg?v=hq1 2400w" sizes="(max-width:900px) 100vw, 50vw" alt="Helles, minimalistisches Wohnzimmer" loading="lazy"><span class="lp-tile-t"><b>Minimalistisch</b><span class="lp-btn line">Stücke ansehen</span></span></a>
   </section>
 
-  <section class="sw-search">
-    <h2>irgendwo gesehen?</h2>
-    <form class="sw-search-f" action="/test/suche/" method="get" role="search"><input name="q" type="search" placeholder="grünes Samtsofa unter 900 €" aria-label="Möbel suchen"><button class="sw-btn" type="submit">Suchen</button></form>
-    <p>Beschreib ein Möbelstück oder lade ein Foto davon hoch. Wir suchen in über 180.000 Produkten.</p>
+  <section class="lp-search">
+    <h2>Irgendwo gesehen?</h2>
+    <p>Beschreib ein Möbelstück oder lade ein Foto davon hoch. Wir finden es in über 180.000 Produkten.</p>
+    <form class="lp-search-f" action="/test/suche/" method="get" role="search"><input name="q" type="search" placeholder="z. B. grünes Samtsofa unter 900 €" aria-label="Möbel suchen"><button class="lp-btn solid dark" type="submit">Suchen</button></form>
   </section>
 
   <footer class="lp-foot">
@@ -139,6 +133,6 @@
 <p class="disc">Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Links zu Partnershops sind Werbung (Affiliate-Links): Kaufst du darüber, bekommen wir eine Provision, der Preis bleibt für dich gleich. <a href="/test/impressum.html">Impressum</a> · <a href="/test/datenschutz.html">Datenschutz</a></p>
 <script src="/examples/demo/demo-data.js?v=3"></script>
 <script src="/hero-demo.js?v=10" defer></script>
-<script src="/test/test.js?v=46"></script>
+<script src="/test/test.js?v=47"></script>
 </body>
 </html>
