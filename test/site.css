@@ -196,3 +196,4 @@ body.fz.fz-text button[type="submit"]{border-radius:0;background:var(--ink);colo
 @media (max-width:600px){body.fz.fz-text main{padding:48px 18px 16px}body.fz.fz-text h1{font-size:52px}}
 
 @media (prefers-reduced-motion:reduce){body.fz .fz-nav a,body.fz .ps-item img{transition:none}}
+@media (min-width:721px){body.fz .cover-text .cover-title,body.fz .era .cover-title,body.fz .try h2{color:#fff}}
