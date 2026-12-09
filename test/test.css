@@ -531,3 +531,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .st-foot{margin-top:28px;border-top:1px solid #efece8;font-size:12px;gap:8px}
   .st-foot nav{gap:16px}
 }
+@media (max-width:900px){.wh-photo img{height:30vh}}
