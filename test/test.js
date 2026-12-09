@@ -24,6 +24,8 @@ let busy = false;
 
 function show(id, fromHistory) {
   document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id));
+  // the demo on the start screen only runs while it is visible
+  document.body.dataset.state = id === 'sStart' ? 'empty' : 'uploaded';
   window.scrollTo(0, 0);
   // the phone's back gesture goes one step back (result → wish → start) instead of leaving faindz
   if (!fromHistory && (history.state || {}).scr !== id) history.pushState({ scr: id }, '');

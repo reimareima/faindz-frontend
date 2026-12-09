@@ -9,35 +9,43 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<link rel="stylesheet" href="/test/test.css?v=41">
+<link rel="stylesheet" href="/test/test.css?v=42">
 </head>
 <body>
 
 <!-- 1 · Start -->
 <section class="scr on" id="sStart">
-  <img class="bg" src="/test/img/hero-nachher.jpg" alt="">
-  <div class="shade start"></div>
-  <div class="top"><a class="logo" href="/test/">Faindz</a><nav class="fz-nav" aria-label="Hauptnavigation"><a href="/test/" aria-current="page"><span class="l">Raum gestalten</span><span class="s">Gestalten</span></a><a href="/test/suche/"><span class="l">Möbel suchen</span><span class="s">Suchen</span></a><a href="/test/shop/"><span class="l">Shop</span><span class="s">Shop</span></a><a href="/test/magazin/"><span class="l">Magazin</span><span class="s">Magazin</span></a></nav></div>
-  <div class="hero">
-    <h1>Dein Raum,<br><em>wie du ihn willst.</em></h1>
-    <p>Foto rein, Wunsch dazu. Und alles im Bild kannst du direkt kaufen.</p>
-  </div>
-  <div class="dock">
-    <div class="glass box">
-      <div class="field">
-        <textarea id="startText" rows="1" placeholder="Foto hinzufügen oder beschreiben …"></textarea>
-        <div class="row">
-          <button class="plus" id="startPlus" type="button" aria-label="Foto hinzufügen"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-          <button class="lbl" id="startPhoto" type="button">Foto von deinem Raum</button>
-          <span class="sp"></span>
-          <button class="send" id="startSend" type="button" aria-label="Weiter">↑</button>
+  <header class="st-head">
+    <a class="logo" href="/test/">Faindz</a>
+    <nav class="fz-nav" aria-label="Hauptnavigation"><a href="/test/" aria-current="page"><span class="l">Raum gestalten</span><span class="s">Gestalten</span></a><a href="/test/suche/"><span class="l">Möbel suchen</span><span class="s">Suchen</span></a><a href="/test/shop/"><span class="l">Shop</span><span class="s">Shop</span></a><a href="/test/magazin/"><span class="l">Magazin</span><span class="s">Magazin</span></a></nav>
+  </header>
+  <div class="st-main">
+    <div class="st-copy">
+      <h1>Dein Raum, neu gestaltet.</h1>
+      <p class="st-lead">Lade ein Foto hoch und sag, was anders werden soll. Faindz zeigt dir den Raum neu und findet die Möbel dazu, die es wirklich zu kaufen gibt.</p>
+      <div class="st-box">
+        <div class="field">
+          <textarea id="startText" rows="1" placeholder="Foto hinzufügen oder beschreiben …"></textarea>
+          <div class="row">
+            <button class="plus" id="startPlus" type="button" aria-label="Foto hinzufügen"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+            <button class="lbl" id="startPhoto" type="button">Foto von deinem Raum</button>
+            <span class="sp"></span>
+            <button class="send" id="startSend" type="button" aria-label="Weiter">↑</button>
+          </div>
         </div>
       </div>
-      <div class="note">Kostenlos, ohne Anmeldung</div>
+      <p class="st-note">Kostenlos und ohne Anmeldung.</p>
+      <button class="st-example" id="useExample" type="button"><img src="/test/img/beispiel.jpg" alt="">Kein Foto zur Hand? Mit einem Beispielraum ausprobieren</button>
     </div>
-    <button class="example" id="useExample" type="button"><img src="/test/img/beispiel.jpg" alt="">Mit einem Beispielraum ausprobieren</button>
-    <nav class="legal"><a href="/test/impressum.html">Impressum</a><a href="/test/datenschutz.html">Datenschutz</a></nav>
+    <div class="st-stage" id="heroBg" aria-label="Beispiel: ein Raum wird mit Faindz neu gestaltet">
+      <div class="hero-bg-overlay"></div>
+      <div class="hd-tray" id="hdTray"><span class="hd-chip"><span class="hd-chip-t">Vorher</span></span><div class="hd-products"></div></div>
+    </div>
   </div>
+  <footer class="st-foot">
+    <p>Möbel von OTTO, Möbel Höffner, Lampenwelt, teppich.de, Rugvista und Casa Moro</p>
+    <nav><a href="/test/ueber-faindz/">Über Faindz</a><a href="/test/impressum.html">Impressum</a><a href="/test/datenschutz.html">Datenschutz</a></nav>
+  </footer>
   <input type="file" id="file" accept="image/*" hidden>
 </section>
 
@@ -98,6 +106,8 @@
 </div>
 
 <p class="disc">Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Links zu Partnershops sind Werbung (Affiliate-Links): Kaufst du darüber, bekommen wir eine Provision, der Preis bleibt für dich gleich. <a href="/test/impressum.html">Impressum</a> · <a href="/test/datenschutz.html">Datenschutz</a></p>
-<script src="/test/test.js?v=38"></script>
+<script src="/examples/demo/demo-data.js?v=3"></script>
+<script src="/hero-demo.js?v=10" defer></script>
+<script src="/test/test.js?v=39"></script>
 </body>
 </html>
