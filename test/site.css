@@ -3,8 +3,8 @@
    wins over the old light rules without !important. */
 
 :root {
-  --abend: #15120f;      /* page */
-  --stube: #1e1a16;      /* quiet surfaces, footer */
+  --abend: #28221e;      /* page */
+  --stube: #322b26;      /* quiet surfaces, footer */
   --leinen: #efe9e1;     /* text */
   --stein: #9c9389;      /* secondary text */
   --galerie: #ece7df;    /* product tiles */
@@ -39,7 +39,7 @@ body.fz a:focus-visible, body.fz button:focus-visible, body.fz input:focus-visib
 body.fz .fz-head {
   position: sticky; top: 0; z-index: 50;
   padding: 0; border: 0;
-  background: rgba(21, 18, 15, 0.86);
+  background: rgba(40, 34, 30, 0.88);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   border-bottom: 1px solid var(--fuge);
@@ -149,7 +149,7 @@ body.fz .fs-drop.is-over { background: #fff; box-shadow: 0 0 0 2px var(--pink), 
 body.fz .fs-input { color: var(--abend); }
 body.fz .fs-input::placeholder { color: #7d746a; }
 body.fz .fs-cam { color: var(--abend); }
-body.fz .fs-cam:hover { background: rgba(21,18,15,.07); }
+body.fz .fs-cam:hover { background: rgba(40,34,30,.07); }
 body.fz .fs-go { background: var(--pink); }
 body.fz .fs-ways { color: var(--stein); }
 body.fz .fs-ways svg { color: var(--stein); }
@@ -171,7 +171,7 @@ body.fz .fs-filters button[aria-pressed="true"] { background: var(--leinen); bor
 body.fz .fs-filters button[aria-pressed="true"] small { color: #6d655c; }
 body.fz .fs-more { border: 1px solid rgba(239,233,225,.3); color: var(--leinen); border-radius: 999px; padding: 14px 30px; }
 body.fz .fs-more:hover { background: var(--leinen); color: var(--abend); border-color: var(--leinen); }
-body.fz .fs-like { background: rgba(21,18,15,.86); color: var(--leinen); box-shadow: none; }
+body.fz .fs-like { background: rgba(40,34,30,.86); color: var(--leinen); box-shadow: none; }
 body.fz .fs-source img { background: var(--galerie); }
 body.fz .fs-thumb-x { background: var(--abend); }
 body.fz .fs-try p { color: var(--stein); }
@@ -226,7 +226,7 @@ body.fz .era-tabs button[aria-selected="true"] { background: var(--leinen); colo
   body.fz .cover-text { color: var(--leinen); }
   body.fz .cover-text .pill-white { background: var(--leinen); color: var(--abend); }
   body.fz .swipe-slide img { border-radius: 12px; }
-  body.fz .swipe-tag { background: rgba(21,18,15,.7); }
+  body.fz .swipe-tag { background: rgba(40,34,30,.7); }
   body.fz .swipe-slide.after .swipe-tag { background: var(--leinen); color: var(--abend); }
   body.fz .swipe-nav button { border-color: rgba(239,233,225,.2); color: var(--stein); }
   body.fz .swipe-nav button[aria-pressed="true"] { background: var(--leinen); border-color: var(--leinen); color: var(--abend); }
