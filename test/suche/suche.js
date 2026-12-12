@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var PROXY = 'https://reima-proxy-production.up.railway.app';
-  var SHOP = { otto: 'OTTO', hoeffner: 'Höffner', lampenwelt: 'Lampenwelt', casamoro: 'Casa Moro', teppichde: 'teppich.de', rugvista: 'Rugvista' };
+  var SHOP = { otto: 'OTTO', ikea: 'IKEA', hoeffner: 'Höffner', lampenwelt: 'Lampenwelt', casamoro: 'Casa Moro', teppichde: 'teppich.de', rugvista: 'Rugvista' };
   var $ = function (id) { return document.getElementById(id); };
   var form = $('fsForm'), input = $('fsInput'), file = $('fsFile'), drop = $('fsDrop');
   var thumb = $('fsThumb'), thumbImg = $('fsThumbImg'), go = $('fsGo');
@@ -31,7 +31,10 @@
         body: JSON.stringify({ shop: shop.split(' · ')[0] || 'unbekannt', where: where, q: where === 'suche' ? input.value : '', title: t.textContent || t.alt || '' }) });
     } catch (err) {}
   }, true);
-  function withRef(l) { return l + (l.indexOf('?') >= 0 ? '&' : '?') + 'clickref=suche'; }
+  function withRef(l) {
+    if (/tradedoubler\.com\/click/.test(l)) return /epi\(/.test(l) ? l : l.replace('url(', 'epi(suche)url(');
+    return l + (l.indexOf('?') >= 0 ? '&' : '?') + 'clickref=suche';
+  }
 
   // ── Photo in: picker, drag & drop, paste ──────────────────────────
   $('fsCam').addEventListener('click', function () { file.click(); });

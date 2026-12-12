@@ -4,7 +4,7 @@ const PROXY = 'https://reima-proxy-production.up.railway.app';
 const IMG_MODEL = 'gemini-nano-banana-2.1';
 const SEE_MODEL = 'gemini-3.5-flash';
 const AMZ = q => `https://www.amazon.de/s?k=${encodeURIComponent(String(q).replace(/\s*bis \d+\s*€/i, ''))}&tag=faindz-21`;
-const SHOPS = { otto: 'OTTO', hoeffner: 'Höffner', lampenwelt: 'Lampenwelt', teppichde: 'teppich.de', rugvista: 'Rugvista', casamoro: 'Casa Moro' };
+const SHOPS = { otto: 'OTTO', ikea: 'IKEA', hoeffner: 'Höffner', lampenwelt: 'Lampenwelt', teppichde: 'teppich.de', rugvista: 'Rugvista', casamoro: 'Casa Moro' };
 const STYLES = [
   ['Skandi', 'st-skandi', 'skandinavisch: helles Holz, Weiß und warmes Grau, klare Formen, Leinen und Wolle, viel Licht'],
   ['Japandi', 'st-japandi', 'Japandi: ruhig und aufgeräumt, helles Eichenholz, Beige und Sand, niedrige Möbel, Leinen, Papierleuchten, wenige ausgewählte Dinge'],
@@ -229,7 +229,7 @@ async function showPicks(wish, styleIdx) {
   const title = coll ? `${COLL_NAME[coll]}-Lieblingsstücke` : kind === 'sitzen' ? (sub && sub.test('sofa') ? 'Sofas & Sessel, die wir mögen' : 'Sitzplätze, die wir mögen') : 'Unsere Lieblingsstücke heute';
   const draw = items => {
     box.innerHTML = `<div class="pkh"><small>${$('stage').classList.contains('wait') ? 'Während wir gestalten' : 'Bis dahin'}</small><b>${esc(title)}</b></div>
-      <div class="sdr">${items.map(p => `<a href="${esc(p.link)}&clickref=warten" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="ph"><img src="${esc(p.image)}" alt="" loading="lazy">${p.oldPrice ? `<i>−${Math.round((1 - p.price / p.oldPrice) * 100)} %</i>` : ''}</span><span class="t">${esc(p.title)}</span><span class="p">${typeof p.price === 'number' ? euro(p.price) : esc(p.price)}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)} · Anzeige</span></a>`).join('')}</div>`;
+      <div class="sdr">${items.map(p => `<a href="${esc(withRef(p.link, 'warten'))}" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="ph"><img src="${esc(p.image)}" alt="" loading="lazy">${p.oldPrice ? `<i>−${Math.round((1 - p.price / p.oldPrice) * 100)} %</i>` : ''}</span><span class="t">${esc(p.title)}</span><span class="p">${typeof p.price === 'number' ? euro(p.price) : esc(p.price)}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)} · Anzeige</span></a>`).join('')}</div>`;
     box.hidden = false;
   };
   draw(list);
@@ -425,8 +425,12 @@ function minPrice(it) { return it.results && it.results.length ? Math.min(...it.
 // Desktop: the pieces and their best matches next to the picture
 // One row per piece: products to swipe; while searching a soft placeholder row;
 // pieces nobody asked for yet sit at the end as small links ("Auch im Bild").
-// Awin reports show where a sale came from (clickref); the ad source is added by /src.js
-function withRef(l, r) { return l && !/[?&]clickref=/.test(l) ? l + (l.includes('?') ? '&' : '?') + 'clickref=' + r : l; }
+// Awin and TradeDoubler reports show where a sale came from (Awin: clickref, TradeDoubler/IKEA: epi); the ad source is added by /src.js
+function withRef(l, r) {
+  if (!l) return l;
+  if (/tradedoubler\.com\/click/.test(l)) return /epi\(/.test(l) ? l : l.replace('url(', 'epi(' + r + ')url(');
+  return !/[?&]clickref=/.test(l) ? l + (l.includes('?') ? '&' : '?') + 'clickref=' + r : l;
+}
 function drawSide() {
   const side = $('side'); if (!side || busy) return; // while a new picture is painted, the old one's pieces stay out
   const v = versions[cur]; if (!v) return;
@@ -624,7 +628,7 @@ if ($('lpCam')) {
   const d = await loadPicks();
   const seen = new Set();
   const items = (d.japandi || []).filter(p => p.image && !seen.has(p.kind) && seen.add(p.kind)).slice(0, 4);
-  box.innerHTML = items.map(p => `<a class="lp-p" href="${esc(p.link)}&clickref=start" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="lp-p-img"><img src="${esc(p.image)}" alt="" loading="lazy"></span><span class="lp-p-row"><b>${esc(p.title)}</b><i>${esc(typeof p.price === 'number' ? euro(p.price) : p.price)}</i></span><span class="lp-p-shop">${esc(SHOPS[p.shop] || p.shop)}</span></a>`).join('');
+  box.innerHTML = items.map(p => `<a class="lp-p" href="${esc(withRef(p.link, 'start'))}" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="lp-p-img"><img src="${esc(p.image)}" alt="" loading="lazy"></span><span class="lp-p-row"><b>${esc(p.title)}</b><i>${esc(typeof p.price === 'number' ? euro(p.price) : p.price)}</i></span><span class="lp-p-shop">${esc(SHOPS[p.shop] || p.shop)}</span></a>`).join('');
 })();
 
 })();
