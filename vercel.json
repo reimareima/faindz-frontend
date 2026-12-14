@@ -90,5 +90,11 @@
         "hostname": "www.ikea.com"
       }
     ]
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/px/debug/:path*",
+      "destination": "https://reima-proxy-production.up.railway.app/debug/:path*"
+    }
+  ]
 }
