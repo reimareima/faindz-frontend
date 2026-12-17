@@ -1,0 +1,10 @@
+foto-0 https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2F58454078E5EB%2Fk_b1721c8aaefad39cca38ed48fa62df6b%3Bw_1600%3Bh_1600%3Bq_70%2F10012475.jpg&feedId=23157&k=971264180e28ed4b5d124bc2f7535e8cc7267d5a
+foto-1 https://i.otto.de/i/otto/55beef68-c3fc-5a73-a45d-2abb2d468adf?w=600&h=600
+foto-2 https://images2.productserve.com/?w=400&h=400&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2FED95D94DD817%2Fk_11b790bc7e22b91f6e95fd6df75e7731%3Bw_1600%3Bh_1600%3Bq_70%2F10027518.jpg&feedId=23157&k=f20f529e1140d3e9f04bf607ee195789cc5ffc85
+link-0 https://media.hoeffner.de/medias/small/40322532_4-202512021437.jpg
+link-1 https://media.hoeffner.de/medias/small/40322776_1-202607020814.jpg
+link-2 https://i.otto.de/i/otto/792d99fa-f873-4cd1-be69-86bfed8650d3?w=600&h=600
+text-0 https://i.otto.de/i/otto/c588443e-da3b-5abb-b7d3-9065e77b00fb?w=600&h=600
+text-1 https://i.otto.de/i/otto/9f142363-5086-5196-a9b5-6c01732cf7f8?w=600&h=600
+text-2 https://media.hoeffner.de/medias/small/70404233_2-202601201648.jpg
+link-src https://i.otto.de/i/otto/d4b4df0b-35a1-57ca-b618-b95d3597c0e8?w=600&h=600

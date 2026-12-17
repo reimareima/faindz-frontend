@@ -1,0 +1,24 @@
+name: fetch-ad-assets
+on:
+  push:
+    branches: [ad-assets]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    if: "!contains(github.event.head_commit.message, 'images')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download
+        run: |
+          mkdir -p img
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            curl -sfL -A "Mozilla/5.0" -H "Accept: image/jpeg,image/*" "$url" -o "img/$name.jpg" || echo "fail $name"
+          done < want.txt
+          ls -la img
+      - name: commit
+        run: |
+          git config user.name ad-bot && git config user.email ad-bot@users.noreply.github.com
+          git add img && git commit -m "images" && git push
