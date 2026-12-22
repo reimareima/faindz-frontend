@@ -284,6 +284,7 @@ New pieces look like real products you could order: correct proportions, visible
 }
 async function see(afterUrl, wish) {
   const prompt = `Image 1 is a redesigned room, image 2 the original photo. The person's wish was: "${wish}".
+Image 2 only tells you what changed. Describe every piece exactly as it looks in image 1, never as it looked in image 2: if image 2 had a corner sofa and image 1 shows a straight sofa, it is a straight sofa ("Sofa 3-Sitzer", not "Ecksofa"). Same for shape, colour, material and size. Only list pieces you can see in image 1.
 List every piece in image 1 a shopper could buy, at most 10: the pieces the wish asked for first, then other new or changed pieces, then the rest. Include furniture, rugs, lamps, curtains, and the small things too: cushions, throws/blankets, plants (as artificial plant or plant pot), vases, bowls, candles, mirrors, wall art, baskets, books are not needed. Never walls, floors, windows, doors, radiators or built-ins. Each piece once.
 For each piece return:
 - "name": short German name, e.g. "Sofa", "Teppich", "Stehleuchte"
