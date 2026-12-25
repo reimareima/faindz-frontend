@@ -239,6 +239,7 @@
         (p.image2 ? ' data-alt="' + esc(pimg(p.image2)) + '" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=\'\'}"' : '') + '></span>' +
         '<span class="t">' + esc(p.title) + '</span>' +
         '<span class="m">' + (p.price ? '<b>' + euro(p.price) + '*</b>' : '') + (p.oldPrice ? '<s>' + euro(p.oldPrice) + '</s>' : '') + '</span>' +
+        (p.size === 'fit' ? '<span class="fs-fit">Maße passen</span>' : '') +
         '<span class="fs-shop">' + esc(SHOP[p.shop] || p.shop) + ' · Anzeige</span></a>';
     })[0];
   }

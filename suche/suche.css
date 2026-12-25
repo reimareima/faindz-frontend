@@ -52,6 +52,7 @@
 .ps-item .img { position: relative; border-radius: 14px; }
 .ps-item .m { margin-top: 2px; }
 .fs-shop { font-size: 13px; color: #8a7f74; }
+.fs-fit { display: block; font-size: 12.5px; color: #2f6b3a; margin: 2px 0 1px; }
 .fs-badge { position: absolute; top: 10px; left: 10px; background: #1a1a1a; color: #fff; font: 600 11px/1 'Inter', sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; }
 .fs-badge.top { background: #e91e63; }
 
