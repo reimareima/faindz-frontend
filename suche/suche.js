@@ -16,8 +16,8 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function euro(n) { return n ? (Math.round(n * 100) / 100).toLocaleString('de-DE', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €' : ''; }
   function pimg(u, w) {
-    if (!u || !/^https?:\/\//i.test(u)) return u;
-    return '/_vercel/image?url=' + encodeURIComponent(u) + '&w=' + (w || 640) + '&q=75';
+    // Straight from the shop's image server: Vercel's image service is over the free quota (402)
+    return u;
   }
   // Count shop clicks (Vercel Analytics: event "shop_click"), so we see what people open
   document.addEventListener('click', function (e) {
