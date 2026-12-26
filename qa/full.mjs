@@ -18,7 +18,7 @@ for (const [name, engine] of [['webkit', webkit], ['chromium', chromium]]) {
     const u = new URL(r.request().url());
     if (SHOP.test(u.hostname) && r.request().resourceType() === 'document') { shopUrls.push(r.request().url()); return r.fulfill({ status: 200, contentType: 'text/html', body: '<h1>Shop (Test)</h1>' }); }
     if (/railway\.app$|faindz\.de$/.test(u.hostname) && /\/click$/.test(u.pathname)) { logs++; return r.fulfill({ status: 204 }); }
-    if (u.hostname === 'www.faindz.de' && NEW[u.pathname]) return r.fulfill({ status: 200, contentType: NEW[u.pathname][1], body: readFileSync(NEW[u.pathname][0]) });
+    if (false && NEW[u.pathname]) return r.fulfill({ status: 200, contentType: NEW[u.pathname][1], body: readFileSync(NEW[u.pathname][0]) });
     return r.continue();
   });
   const page = await ctx.newPage();
