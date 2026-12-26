@@ -1,0 +1,15 @@
+name: Live-Check faindz.de
+on:
+  push:
+    branches: [qa-check]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps webkit chromium
+      - run: node qa/full.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots, path: qa/out-*.jpg }
