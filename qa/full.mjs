@@ -41,14 +41,15 @@ for (const [name, engine] of [['webkit', webkit], ['chromium', chromium]]) {
     const noRef = hrefs.filter(h => !(/clickref=|epi\(/.test(h)));
     ok(noRef.length === 0, `${name}: ${hrefs.length} Produktlinks, alle mit clickref/epi${noRef.length ? ' – OHNE: ' + noRef.slice(0, 2).join(' ') : ''}`);
     // 4) 6 quick taps on one product, right while the list may still be redrawn
-    const a1 = page.locator('#side a[data-shop]').first();
+    const t1 = await page.locator('#side a[data-shop]').first().getAttribute('data-title');
+    const a1 = page.locator(`#side a[data-shop][data-title="${t1.replace(/"/g, '\\"')}"]`).first();
     const b0 = shopUrls.length;
     await a1.tap({ force: true }); await page.waitForTimeout(120);
     const label = await page.evaluate(() => { const el = document.querySelector('#side a.is-opening'); return el ? getComputedStyle(el, '::after').content : '-'; });
     await page.screenshot({ path: `qa/out-tap-${name}.jpg`, quality: 70 });
     await tapCount(a1, 5, 200);
     const n1 = shopUrls.length - b0;
-    ok(n1 === 1 && label !== '-', `${name}: 6x schnell getippt -> Shop ${n1}x geöffnet, Hinweis ${label}`);
+    ok(n1 === 1 && label !== '-', `${name}: 6x schnell auf "${t1.slice(0, 40)}" getippt -> Shop ${n1}x geöffnet, Hinweis ${label}`);
     ok(refOk(shopUrls[shopUrls.length - 1] || ''), `${name}: geöffneter Link hat Ref + Werbequelle: ${(shopUrls[shopUrls.length - 1] || '').replace(/.*?(clickref[^&]*&?clickref2=[^&]*|epi\([^)]*\)epi2\([^)]*\)).*/, '$1')}`);
     // 5) a second product opens normally, single tap
     await page.waitForTimeout(3500);
