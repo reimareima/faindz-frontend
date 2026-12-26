@@ -473,12 +473,14 @@ function drawSide() {
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
   if (!a) return;
-  const now = Date.now();
-  if (a._opening && now - a._opening < 3000) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-  a._opening = now; a.classList.add('is-opening');
-  setTimeout(() => { a.classList.remove('is-opening'); a._opening = 0; }, 5000);
+  // remembered by product, not by element: the list may be redrawn in between
+  const key = a.dataset.shop + '|' + (a.dataset.title || a.getAttribute('href')), now = Date.now();
+  if (now - (openingAt.get(key) || 0) < 3000) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+  openingAt.set(key, now); a.classList.add('is-opening');
+  setTimeout(() => a.classList.remove('is-opening'), 5000);
 }, true);
-window.addEventListener('pageshow', () => document.querySelectorAll('.is-opening').forEach(x => { x.classList.remove('is-opening'); x._opening = 0; }));
+const openingAt = new Map();
+window.addEventListener('pageshow', () => { openingAt.clear(); document.querySelectorAll('.is-opening').forEach(x => x.classList.remove('is-opening')); });
 $('side') && ['pointerdown', 'touchstart'].forEach(t => $('side').addEventListener(t, () => { sideTouchAt = Date.now(); }, { passive: true }));
 $('side') && $('side').addEventListener('click', e => {
   const l = e.target.closest('button[data-load]');
