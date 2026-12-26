@@ -432,8 +432,13 @@ function withRef(l, r) {
   if (/tradedoubler\.com\/click/.test(l)) return /epi\(/.test(l) ? l : l.replace('url(', 'epi(' + r + ')url(');
   return !/[?&]clickref=/.test(l) ? l + (l.includes('?') ? '&' : '?') + 'clickref=' + r : l;
 }
+// The list is redrawn while more products come in. A redraw in the middle of a tap
+// swallows the tap (the link under the finger is replaced), so wait until the finger is off.
+let sideTouchAt = 0, sideRedrawLater = 0;
 function drawSide() {
   const side = $('side'); if (!side || busy) return; // while a new picture is painted, the old one's pieces stay out
+  const since = Date.now() - sideTouchAt;
+  if (since < 900) { clearTimeout(sideRedrawLater); sideRedrawLater = setTimeout(drawSide, 900 - since); return; }
   const v = versions[cur]; if (!v) return;
   const card = p => `<a href="${esc(withRef(p.link, 'app'))}" target="_blank" rel="sponsored noopener" data-shop="${esc(p.shop)}" data-title="${esc(p.title)}"><span class="ph"><img src="${esc(p.image)}" alt="" loading="lazy">${p.oldPrice > p.price ? `<i>−${Math.round((1 - p.price / p.oldPrice) * 100)} %</i>` : ''}</span><span class="t">${esc(p.title)}</span><span class="p">${euro(p.price)}</span><span class="s">${esc(SHOPS[p.shop] || p.shop)}</span></a>`;
   const ghost = '<span class="gh"><span class="ph"></span><span class="l1"></span><span class="l2"></span></span>';
@@ -461,6 +466,22 @@ function drawSide() {
     setTimeout(() => { $('picks').hidden = true; $('picks').classList.remove('out'); }, 350);
   }
 }
+// Tapped a product: the way to the shop runs over the partner network and can take a
+// few seconds, in the Facebook/Instagram browser with nothing to see meanwhile. Show that
+// it is opening, and swallow repeat taps so the shop does not open several times.
+// (The links keep their clickref/epi; src.js adds the ad source on the same click.)
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
+  if (!a) return;
+  // remembered by product, not by element: the list may be redrawn in between
+  const key = a.dataset.shop + '|' + (a.dataset.title || a.getAttribute('href')), now = Date.now();
+  if (now - (openingAt.get(key) || 0) < 3000) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+  openingAt.set(key, now); a.classList.add('is-opening');
+  setTimeout(() => a.classList.remove('is-opening'), 5000);
+}, true);
+const openingAt = new Map();
+window.addEventListener('pageshow', () => { openingAt.clear(); document.querySelectorAll('.is-opening').forEach(x => x.classList.remove('is-opening')); });
+$('side') && ['pointerdown', 'touchstart'].forEach(t => $('side').addEventListener(t, () => { sideTouchAt = Date.now(); }, { passive: true }));
 $('side') && $('side').addEventListener('click', e => {
   const l = e.target.closest('button[data-load]');
   if (l) { const v = versions[cur], it = v.items[l.dataset.load]; if (it) { lazyShop(v, it); drawSide(); } return; }

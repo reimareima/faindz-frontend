@@ -957,3 +957,8 @@ html,body{background:#fff;color:var(--ed-ink);font-family:var(--ed-sans)}
 .card .ph{overflow:hidden}
 .card .ph img{position:absolute;inset:0}
 .sdr .ph{position:relative}.sdr .ph img{position:absolute;inset:0}
+
+/* tapped a product: the shop is on its way */
+a.is-opening{position:relative}
+a.is-opening:after{content:"Shop wird geöffnet …";position:absolute;left:6px;right:6px;top:6px;z-index:5;background:rgba(26,26,26,.86);color:#fff;font:500 12px/1.2 'Inter',sans-serif;padding:8px 8px;text-align:center;border-radius:2px;pointer-events:none}
+a.is-opening img{opacity:.75}
