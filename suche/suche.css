@@ -145,3 +145,8 @@ html, body { overflow-x: clip; }
 @media (max-width:720px){.fs-filters{flex-wrap:nowrap;overflow-x:auto;margin:-4px -20px 18px;padding:0 20px;scrollbar-width:none}.fs-filters::-webkit-scrollbar{display:none}.fs-filters button{white-space:nowrap}}
 .fs-sale{position:absolute;top:10px;right:10px;z-index:2;background:#e91e63;color:#fff;font:600 12px/1 'Inter',sans-serif;padding:6px 9px;border-radius:999px}
 @media (max-width:720px){.fs-sale{top:8px;right:8px;font-size:11px;padding:5px 7px}}
+
+/* tapped a product: the shop is on its way */
+.ps-item.is-opening .img{position:relative}
+.ps-item.is-opening .img:after{content:"Shop wird geöffnet …";position:absolute;left:8px;right:8px;bottom:8px;z-index:3;background:rgba(26,26,26,.86);color:#fff;font:500 12.5px/1.2 'Inter',sans-serif;padding:9px 10px;text-align:center}
+.ps-item.is-opening img{opacity:.75}

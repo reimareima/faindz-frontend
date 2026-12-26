@@ -23,6 +23,21 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
     if (!a || e.target.closest('.fs-like')) return;
+    // The way to the shop runs over the partner network and can take a few seconds,
+    // in the Facebook/Instagram browser with nothing to see meanwhile. Show that it is
+    // opening, and swallow repeat taps so the shop does not open several times.
+    var now = Date.now();
+    if (a._opening && now - a._opening < 3000) { e.preventDefault(); return; }
+    a._opening = now; a.classList.add('is-opening');
+    setTimeout(function () { a.classList.remove('is-opening'); a._opening = 0; }, 5000);
+  }, true);
+  // back from the shop: no "opening" left over
+  window.addEventListener('pageshow', function () {
+    [].forEach.call(document.querySelectorAll('.is-opening'), function (x) { x.classList.remove('is-opening'); x._opening = 0; });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
+    if (!a || e.target.closest('.fs-like') || e.defaultPrevented) return;
     var shop = (a.querySelector('.fs-shop') || a.lastElementChild || {}).textContent || '';
     var where = grid.contains(a) ? 'suche' : 'demo';
     var t = (a.querySelector('.t') || a.querySelector('img') || {});
