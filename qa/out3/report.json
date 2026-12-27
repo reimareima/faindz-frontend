@@ -3,13 +3,13 @@
   "OK     chromium: Adresse ohne Schrägstrich leitet weiter (https://www.faindz.de/test/raum/)",
   "OK     chromium: noindex gesetzt",
   "OK     chromium: Stil-Bilder geladen",
-  "OK     chromium: Raum fertig nach 6 s",
-  "OK     chromium: KI hat den Wunsch gelesen: Homeoffice / Arbeitsplatz, Grünes Sofa, Wand salbeigrün, Runder Esstisch für vier Personen",
+  "OK     chromium: Raum fertig nach 2 s",
+  "OK     chromium: KI hat den Wunsch gelesen: Arbeitsplatz, Sofa grün, Wand salbeigrün, runder Esstisch für vier",
   "OK     chromium: Arbeitsplatz drin",
-  "OK     chromium: Extra-Stück drin: x0:Runder Esstisch für vier:Selsey Esstisch rund Hexa",
+  "OK     chromium: Extra-Stück drin: x0:Runder Esstisch:Selsey Esstisch rund Hexa",
   "OK     chromium: Sofa grün",
   "OK     chromium: 11 Shop-Links, alle mit Ref",
-  "OK     chromium: KI-Foto da nach 17 s ",
+  "OK     chromium: KI-Foto da nach 72 s ",
   "OK     chromium: zurück zum 3D",
   "OK     chromium: kein echter Shop-Klick",
   "OK     chromium: keine JS-Fehler ",
@@ -78,13 +78,13 @@
  "result": {
   "ai": true,
   "heard": [
-   "Homeoffice / Arbeitsplatz",
-   "Grünes Sofa",
+   "Arbeitsplatz",
+   "Sofa grün",
    "Wand salbeigrün",
-   "Runder Esstisch für vier Personen"
+   "runder Esstisch für vier"
   ],
   "miss": [],
-  "wall": "#9caf88",
+  "wall": "#87a96b",
   "color": "gruen",
   "ids": [
    "sofa",
@@ -94,7 +94,7 @@
    "chair",
    "lamp",
    "desk",
-   "x0:Runder Esstisch für vier:Selsey Esstisch rund Hexa",
+   "x0:Runder Esstisch:Selsey Esstisch rund Hexa",
    "plant",
    "art",
    "pendant"
