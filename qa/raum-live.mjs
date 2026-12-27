@@ -27,6 +27,8 @@ async function run(name, engine, opts, full) {
   await pg.tap('[data-a="next"]'); await pg.waitForTimeout(800);
   await pg.waitForFunction(() => document.querySelectorAll('.sty img[src^="data:image/jpeg"]').length >= 8, null, { timeout: 30000 }).then(() => ok(true, `${name}: Stil-Bilder geladen`)).catch(() => ok(false, `${name}: Stil-Bilder fehlen`));
   if (!full) { ok(errors.length === 0, `${name}: keine JS-Fehler ${errors.join(' | ')}`); await b.close(); return; }
+  const probe = await pg.evaluate(async () => { const out = {}; for (const q of ['Kratzbaum', 'Esstisch rund Holz', 'Klavier']) { const r = await fetch('https://reima-proxy-production.up.railway.app/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: q }) }); const d = await r.json().catch(() => ({})); out[q] = { status: r.status, n: (d.results || []).length, keys: Object.keys(d), first: (d.results || []).slice(0, 3).map(p => [p.title, p.price, !!p.image, !!p.link]) }; } return out; });
+  console.log('QA PROBE', JSON.stringify(probe)); rep.probe = probe;
   const wish = 'Ich arbeite von zuhause, grünes Sofa, die Wand salbeigrün und ein Kratzbaum für die Katze';
   await pg.fill('#wish', wish);
   await pg.tap('[data-a="next"]');
