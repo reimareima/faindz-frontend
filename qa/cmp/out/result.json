@@ -1,0 +1,5705 @@
+{
+ "at": "2026-12-27T21:00:24.280Z",
+ "models": [
+  "gemini-3.8-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite"
+ ],
+ "res": {
+  "search": [
+   {
+    "q": "Sofa grau 3-Sitzer",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "smart Sofa Valencia",
+        "shop": "hoeffner",
+        "price": 690.89,
+        "image": "https://media.hoeffner.de/medias/small/25408410_8-202102242236.jpg",
+        "size": ""
+       },
+       {
+        "title": "3-Sitzer Trave",
+        "shop": "hoeffner",
+        "price": 2388,
+        "image": "https://media.hoeffner.de/medias/small/24408870_8-202110181240.jpg",
+        "size": ""
+       },
+       {
+        "title": "meinSofa Sofa 3-sitzig aus Mikrofaser Wilma",
+        "shop": "hoeffner",
+        "price": 1675.64,
+        "image": "https://media.hoeffner.de/medias/small/29407870_3-202410012243.jpg",
+        "size": ""
+       },
+       {
+        "title": "Big Sofa mit Funktion Malyn II",
+        "shop": "hoeffner",
+        "price": 648.99,
+        "image": "https://media.hoeffner.de/medias/small/60405261_11-202507251424.jpg",
+        "size": ""
+       },
+       {
+        "title": "SOHO Sofa Smilla",
+        "shop": "hoeffner",
+        "price": 989.46,
+        "image": "https://media.hoeffner.de/medias/small/21400164_3-202606081645.jpg",
+        "size": ""
+       },
+       {
+        "title": "Jette Home Sofa Cord Sila",
+        "shop": "hoeffner",
+        "price": 999,
+        "image": "https://media.hoeffner.de/medias/small/28408359_8-202112082233.jpg",
+        "size": ""
+       },
+       {
+        "title": "Hukla Sofa 3-sitzig Solea",
+        "shop": "hoeffner",
+        "price": 3613.7,
+        "image": "https://media.hoeffner.de/medias/small/29403806_1-202212192232.jpg",
+        "size": ""
+       },
+       {
+        "title": "Big Sofa mit Funktion Malyn",
+        "shop": "hoeffner",
+        "price": 628.04,
+        "image": "https://media.hoeffner.de/medias/small/60403595_3-202606091703.jpg",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 10,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 15562,
+       "calls": 5,
+       "in": 8065,
+       "out": 493,
+       "think": 313
+      },
+      "cost": 0.0181425
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "SALTSJÖBADEN 3er-Sofa Gunnared mittelgrau",
+        "shop": "ikea",
+        "price": 499,
+        "image": "https://www.ikea.com/de/de/images/products/saltsjoebaden-3er-sofa-gunnared-mittelgrau__1576553_pe1032532_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "SOHO Sofa Smilla",
+        "shop": "hoeffner",
+        "price": 989.46,
+        "image": "https://media.hoeffner.de/medias/small/21400164_3-202606081645.jpg",
+        "size": ""
+       },
+       {
+        "title": "ÄPPLARYD 3er-Sofa Lejde grau/schwarz",
+        "shop": "ikea",
+        "price": 799,
+        "image": "https://www.ikea.com/de/de/images/products/aepplaryd-3er-sofa-lejde-grau-schwarz__1577350_pe1033131_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "SÖDERHAMN 3er-Sofa Johanneshov dunkelgrau",
+        "shop": "ikea",
+        "price": 699,
+        "image": "https://www.ikea.com/de/de/images/products/soederhamn-3er-sofa-johanneshov-dunkelgrau__1576763_pe1032693_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "ÄPPLARYD 3er-Sofa Lejde hellgrau",
+        "shop": "ikea",
+        "price": 799,
+        "image": "https://www.ikea.com/de/de/images/products/aepplaryd-3er-sofa-lejde-hellgrau__0992909_pe820327_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "VIMLE 3er-Sofa Hallarp grau",
+        "shop": "ikea",
+        "price": 649,
+        "image": "https://www.ikea.com/de/de/images/products/vimle-3er-sofa-hallarp-grau__0949429_pe799735_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Jette Home Sofa Cord Sila",
+        "shop": "hoeffner",
+        "price": 999,
+        "image": "https://media.hoeffner.de/medias/small/28408359_8-202112082233.jpg",
+        "size": ""
+       },
+       {
+        "title": "KIVIK 3er-Sofa Tresund anthrazit",
+        "shop": "ikea",
+        "price": 599,
+        "image": "https://www.ikea.com/de/de/images/products/kivik-3er-sofa-tresund-anthrazit__1577611_pe1033359_s5.jpg?f=s",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 15,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3842,
+       "calls": 4,
+       "in": 8279,
+       "out": 727,
+       "think": 0
+      },
+      "cost": 0.0043012
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "SOHO Sofa Smilla",
+        "shop": "hoeffner",
+        "price": 989.46,
+        "image": "https://media.hoeffner.de/medias/small/21400164_3-202606081645.jpg",
+        "size": ""
+       },
+       {
+        "title": "Jette Home Sofa Cord Sila",
+        "shop": "hoeffner",
+        "price": 999,
+        "image": "https://media.hoeffner.de/medias/small/28408359_8-202112082233.jpg",
+        "size": ""
+       },
+       {
+        "title": "SALTSJÖBADEN 3er-Sofa Gunnared mittelgrau",
+        "shop": "ikea",
+        "price": 499,
+        "image": "https://www.ikea.com/de/de/images/products/saltsjoebaden-3er-sofa-gunnared-mittelgrau__1576553_pe1032532_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "3-sitzer Varinia",
+        "shop": "hoeffner",
+        "price": 559.94,
+        "image": "https://media.hoeffner.de/medias/small/60403887_2-202606081632.jpg",
+        "size": ""
+       },
+       {
+        "title": "ÄPPLARYD 3er-Sofa Lejde grau/schwarz",
+        "shop": "ikea",
+        "price": 799,
+        "image": "https://www.ikea.com/de/de/images/products/aepplaryd-3er-sofa-lejde-grau-schwarz__1577350_pe1033131_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "uno Sofa mit Sitzvorzug Gary",
+        "shop": "hoeffner",
+        "price": 899,
+        "image": "https://media.hoeffner.de/medias/small/60408360_2-202604211327.jpg",
+        "size": ""
+       },
+       {
+        "title": "VIMLE 3er-Sofa Hallarp grau",
+        "shop": "ikea",
+        "price": 649,
+        "image": "https://www.ikea.com/de/de/images/products/vimle-3er-sofa-hallarp-grau__0949429_pe799735_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Sofa Quinn",
+        "shop": "hoeffner",
+        "price": 249,
+        "image": "https://media.hoeffner.de/medias/small/50402247_2-202610291115.jpg",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 13,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 3002,
+       "calls": 4,
+       "in": 8273,
+       "out": 737,
+       "think": 0
+      },
+      "cost": 0.00317375
+     }
+    }
+   },
+   {
+    "q": "Ecksofa Cord beige",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "Jette Home Ecksofa Cord Sila",
+        "shop": "hoeffner",
+        "price": 2189,
+        "image": "https://media.hoeffner.de/medias/small/70404412_2-202607170825.jpg",
+        "size": ""
+       },
+       {
+        "title": "Ecksofa Lilia",
+        "shop": "hoeffner",
+        "price": 963.27,
+        "image": "https://media.hoeffner.de/medias/small/80400202_2-202612041145.jpg",
+        "size": ""
+       },
+       {
+        "title": "Ecksofa im modernen Breitcord Jolena",
+        "shop": "hoeffner",
+        "price": 969,
+        "image": "https://media.hoeffner.de/medias/small/70404821_4-202606091659.jpg",
+        "size": ""
+       },
+       {
+        "title": "Ecksofa im modernen Breitcord Valja",
+        "shop": "hoeffner",
+        "price": 858.51,
+        "image": "https://media.hoeffner.de/medias/small/70405620_2-202607221044.jpg",
+        "size": ""
+       },
+       {
+        "title": "bobb Ecksofa in kuscheligem Cordstoff Soumia",
+        "shop": "hoeffner",
+        "price": 1109.93,
+        "image": "https://media.hoeffner.de/medias/small/70408754_4-202609251424.jpg",
+        "size": ""
+       },
+       {
+        "title": "uno Ecksofa trendiger Cordstoff Livorno",
+        "shop": "hoeffner",
+        "price": 889.94,
+        "image": "https://media.hoeffner.de/medias/small/50401045_6-202408292248.jpg",
+        "size": ""
+       },
+       {
+        "title": "uno Ecksofa aus Cord Sani",
+        "shop": "hoeffner",
+        "price": 889.94,
+        "image": "https://media.hoeffner.de/medias/small/70400965_2-202612231237.jpg",
+        "size": ""
+       },
+       {
+        "title": "smart Ecksofa Lianea",
+        "shop": "hoeffner",
+        "price": 963.27,
+        "image": "https://media.hoeffner.de/medias/small/70404970_2-202612211654.jpg",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 10,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 6151,
+       "calls": 4,
+       "in": 8348,
+       "out": 502,
+       "think": 0
+      },
+      "cost": 0.016287
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "S-STYLE Ecksofa Mollis",
+        "shop": "hoeffner",
+        "price": 1040,
+        "image": "https://media.hoeffner.de/medias/small/70400289_8-202509051708.jpg",
+        "size": ""
+       },
+       {
+        "title": "Ecksofa im modernen Breitcord Jolena",
+        "shop": "hoeffner",
+        "price": 969,
+        "image": "https://media.hoeffner.de/medias/small/70404821_4-202606091659.jpg",
+        "size": ""
+       },
+       {
+        "title": "Ecksofa im modernen Breitcord Valja",
+        "shop": "hoeffner",
+        "price": 858.51,
+        "image": "https://media.hoeffner.de/medias/small/70405620_2-202607221044.jpg",
+        "size": ""
+       },
+       {
+        "title": "Jette Home Ecksofa Cord Sila",
+        "shop": "hoeffner",
+        "price": 2189,
+        "image": "https://media.hoeffner.de/medias/small/70404412_2-202607170825.jpg",
+        "size": ""
+       },
+       {
+        "title": "Max Schelling Ecksofa Feincord Maximum Move",
+        "shop": "hoeffner",
+        "price": 2183.72,
+        "image": "https://media.hoeffner.de/medias/small/50404878_6-202602171621.jpg",
+        "size": ""
+       },
+       {
+        "title": "meinSofa Ecksofa Cord DANTE",
+        "shop": "hoeffner",
+        "price": 2372.29,
+        "image": "https://media.hoeffner.de/medias/small/50401212_6-202402122235.jpg",
+        "size": ""
+       },
+       {
+        "title": "bobb Ecksofa in kuscheligem Cordstoff Soumia",
+        "shop": "hoeffner",
+        "price": 1109.93,
+        "image": "https://media.hoeffner.de/medias/small/70408754_4-202609251424.jpg",
+        "size": ""
+       },
+       {
+        "title": "Ecksofa mit Schlaffunktion Henna",
+        "shop": "hoeffner",
+        "price": 799,
+        "image": "https://media.hoeffner.de/medias/small/70409465_2-202611031536.jpg",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 11,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 4614,
+       "calls": 7,
+       "in": 14859,
+       "out": 1199,
+       "think": 0
+      },
+      "cost": 0.0074551999999999995
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "Ecksofa mit trendigem Megacordbezug Modena",
+        "shop": "hoeffner",
+        "price": 1790.87,
+        "image": "https://media.hoeffner.de/medias/small/50400760_2-202311301245.jpg",
+        "size": ""
+       },
+       {
+        "title": "Max Schelling Ecksofa Feincord Maximum Move",
+        "shop": "hoeffner",
+        "price": 2733.71,
+        "image": "https://media.hoeffner.de/medias/small/50404864_7-202602171622.jpg",
+        "size": ""
+       },
+       {
+        "title": "Jette Home Ecksofa Cord Sila",
+        "shop": "hoeffner",
+        "price": 2189,
+        "image": "https://media.hoeffner.de/medias/small/70404412_2-202607170825.jpg",
+        "size": ""
+       },
+       {
+        "title": "bobb Ecksofa in kuscheligem Cordstoff Soumia",
+        "shop": "hoeffner",
+        "price": 1109.93,
+        "image": "https://media.hoeffner.de/medias/small/70408754_4-202609251424.jpg",
+        "size": ""
+       },
+       {
+        "title": "S-STYLE Ecksofa Mollis",
+        "shop": "hoeffner",
+        "price": 1040,
+        "image": "https://media.hoeffner.de/medias/small/70400289_8-202509051708.jpg",
+        "size": ""
+       },
+       {
+        "title": "S-STYLE Ecksofa mit Schlaffunktion Bonnie",
+        "shop": "hoeffner",
+        "price": 1310,
+        "image": "https://media.hoeffner.de/medias/small/70403657_5-202601051609.jpg",
+        "size": ""
+       },
+       {
+        "title": "Ecksofa im modernen Breitcord Jolena",
+        "shop": "hoeffner",
+        "price": 969,
+        "image": "https://media.hoeffner.de/medias/small/70404821_4-202606091659.jpg",
+        "size": ""
+       },
+       {
+        "title": "uno Ecksofa aus Cord Sani",
+        "shop": "hoeffner",
+        "price": 889.94,
+        "image": "https://media.hoeffner.de/medias/small/70400965_2-202612231237.jpg",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 11,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 5444,
+       "calls": 7,
+       "in": 14882,
+       "out": 1224,
+       "think": 0
+      },
+      "cost": 0.0055565
+     }
+    }
+   },
+   {
+    "q": "Nachttisch 65 cm hoch",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "Dreamer eXpress Nachttisch Dreamer",
+        "shop": "hoeffner",
+        "price": 290.71,
+        "image": "https://media.hoeffner.de/medias/small/40101167_1-202407221316.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Nachtkommode Landliv",
+        "shop": "hoeffner",
+        "price": 59,
+        "image": "https://media.hoeffner.de/medias/small/40101629_1-202502261238.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Nachtkonsole Vigo",
+        "shop": "hoeffner",
+        "price": 434.23,
+        "image": "https://media.hoeffner.de/medias/small/12104000_10-202301041314.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "BLÄSTÅSEN Ablagetisch weiß",
+        "shop": "ikea",
+        "price": 79.99,
+        "image": "https://www.ikea.com/de/de/images/products/blaestasen-ablagetisch-weiss__1450962_pe990525_s5.jpg?f=s",
+        "size": "unknown"
+       },
+       {
+        "title": "VIKHAMMER Ablagetisch weiß",
+        "shop": "ikea",
+        "price": 79.99,
+        "image": "https://www.ikea.com/de/de/images/products/vikhammer-ablagetisch-weiss__0569519_pe665930_s5.jpg?f=s",
+        "size": "unknown"
+       },
+       {
+        "title": "VIKHAMMER Ablagetisch schwarz",
+        "shop": "ikea",
+        "price": 79.99,
+        "image": "https://www.ikea.com/de/de/images/products/vikhammer-ablagetisch-schwarz__0569512_pe665947_s5.jpg?f=s",
+        "size": "unknown"
+       },
+       {
+        "title": "GULLABERG Ablagetisch 1 Schublade mit Boden/weiß",
+        "shop": "ikea",
+        "price": 79.99,
+        "image": "https://www.ikea.com/de/de/images/products/gullaberg-ablagetisch-1-schublade-mit-boden-weiss__1283770_pe932624_s5.jpg?f=s",
+        "size": "unknown"
+       },
+       {
+        "title": "NORDKISA Ablagetisch Bambus",
+        "shop": "ikea",
+        "price": 79.99,
+        "image": "https://www.ikea.com/de/de/images/products/nordkisa-ablagetisch-bambus__0756025_pe748745_s5.jpg?f=s",
+        "size": "unknown"
+       }
+      ],
+      "note": "Auf die Maße geachtet (65 cm hoch). Nicht jeder Shop nennt Maße, bitte beim Shop prüfen.",
+      "n": 9,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 13773,
+       "calls": 4,
+       "in": 8540,
+       "out": 503,
+       "think": 1192
+      },
+      "cost": 0.0255225
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "Dreamer eXpress Nachttisch Dreamer",
+        "shop": "hoeffner",
+        "price": 290.71,
+        "image": "https://media.hoeffner.de/medias/small/40101167_1-202407221316.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Nachtkommode Landliv",
+        "shop": "hoeffner",
+        "price": 59,
+        "image": "https://media.hoeffner.de/medias/small/40101629_1-202502261238.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Nachttisch Jamie",
+        "shop": "hoeffner",
+        "price": 93.5,
+        "image": "https://media.hoeffner.de/medias/small/49992533_3-202406111238.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Nachtkommode Veracruz",
+        "shop": "hoeffner",
+        "price": 86.43,
+        "image": "https://media.hoeffner.de/medias/small/12128945_1-202612151030.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Nachttisch Flipp",
+        "shop": "hoeffner",
+        "price": 162,
+        "image": "https://media.hoeffner.de/medias/small/49992545_1-202405311236.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Nachtkonsole Vigo",
+        "shop": "hoeffner",
+        "price": 434.23,
+        "image": "https://media.hoeffner.de/medias/small/12104000_10-202301041314.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Nachttisch Merlin",
+        "shop": "hoeffner",
+        "price": 207,
+        "image": "https://media.hoeffner.de/medias/small/40102100_6-202506041612.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Kommode Foggia",
+        "shop": "hoeffner",
+        "price": 72.81,
+        "image": "https://media.hoeffner.de/medias/small/40340565_9-202401151237.jpg",
+        "size": "fit"
+       }
+      ],
+      "note": "Alle Treffer passen zu den Maßen (65 cm hoch).",
+      "n": 8,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 2816,
+       "calls": 4,
+       "in": 8566,
+       "out": 728,
+       "think": 0
+      },
+      "cost": 0.004389799999999999
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "Dreamer eXpress Nachttisch Dreamer",
+        "shop": "hoeffner",
+        "price": 290.71,
+        "image": "https://media.hoeffner.de/medias/small/40101167_1-202407221316.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Nachtkommode Landliv",
+        "shop": "hoeffner",
+        "price": 59,
+        "image": "https://media.hoeffner.de/medias/small/40101629_1-202502261238.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Nachtkonsole Vigo",
+        "shop": "hoeffner",
+        "price": 434.23,
+        "image": "https://media.hoeffner.de/medias/small/12104000_10-202301041314.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Nachttisch Jamie",
+        "shop": "hoeffner",
+        "price": 93.5,
+        "image": "https://media.hoeffner.de/medias/small/49992533_3-202406111238.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Nachttisch Merlin",
+        "shop": "hoeffner",
+        "price": 207,
+        "image": "https://media.hoeffner.de/medias/small/40102100_6-202506041612.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Nachttisch Flipp",
+        "shop": "hoeffner",
+        "price": 162,
+        "image": "https://media.hoeffner.de/medias/small/49992545_1-202405311236.jpg",
+        "size": "fit"
+       }
+      ],
+      "note": "Alle Treffer passen zu den Maßen (65 cm hoch).",
+      "n": 6,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 4414,
+       "calls": 7,
+       "in": 15242,
+       "out": 1078,
+       "think": 0
+      },
+      "cost": 0.0054275
+     }
+    }
+   },
+   {
+    "q": "runder Esstisch Eiche 120 cm",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "Esstisch Klaas",
+        "shop": "hoeffner",
+        "price": 199,
+        "image": "https://media.hoeffner.de/medias/small/50308112_1-202606120926.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "SCHÖNER WOHNEN Kollektion Esstisch Harstad",
+        "shop": "hoeffner",
+        "price": 710,
+        "image": "https://media.hoeffner.de/medias/small/50307549_8-202602230933.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "by Living Esstisch Rond",
+        "shop": "hoeffner",
+        "price": 330,
+        "image": "https://media.hoeffner.de/medias/small/50300793_1-202502132353.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Esstisch ausziehbar 120-200 cm eichefarbig Aaron",
+        "shop": "hoeffner",
+        "price": 518.04,
+        "image": "https://media.hoeffner.de/medias/small/50307067_1-202607101017.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "uno Esstisch Lucian",
+        "shop": "hoeffner",
+        "price": 240.42,
+        "image": "https://media.hoeffner.de/medias/small/14303507_6-202501230033.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "STOCKHOLM 2025 Tisch Eichenfurnier/Eichenfurnier",
+        "shop": "ikea",
+        "price": 449,
+        "image": "https://www.ikea.com/de/de/images/products/stockholm-2025-tisch-eichenfurnier-eichenfurnier__1373056_pe959868_s5.jpg?f=s",
+        "size": "unknown"
+       },
+       {
+        "title": "WOOOD Esstisch Lange Jan",
+        "shop": "hoeffner",
+        "price": 490,
+        "image": "https://media.hoeffner.de/medias/small/50307536_5-202511280806.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "NORRMJÖLE Tisch Eichenachbildung/schwarz",
+        "shop": "ikea",
+        "price": 179,
+        "image": "https://www.ikea.com/de/de/images/products/norrmjoele-tisch-eichenachbildung-schwarz__1541866_pe1018219_s5.jpg?f=s",
+        "size": "unknown"
+       }
+      ],
+      "note": "Auf die Maße geachtet (Ø 120 cm). Nicht jeder Shop nennt Maße, bitte beim Shop prüfen.",
+      "n": 10,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 10732,
+       "calls": 4,
+       "in": 8580,
+       "out": 514,
+       "think": 0
+      },
+      "cost": 0.016725
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "Esstisch Holz rund Ø 120 cm Natur Oak Esszimmertisch Eiche FSC®100%",
+        "shop": "otto",
+        "price": 489,
+        "image": "https://i.otto.de/i/otto/8dc62e2b-5270-5ed0-b7b6-49c735b7be78?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "riess-ambiente Esstisch ORGANIKO 120cm natur",
+        "shop": "otto",
+        "price": 369.95,
+        "image": "https://i.otto.de/i/otto/80d4b086-7980-554e-ab04-c15e0d9c9bc7?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "by Living Esstisch Rond",
+        "shop": "hoeffner",
+        "price": 330,
+        "image": "https://media.hoeffner.de/medias/small/50300793_1-202502132353.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Esstisch ausziehbar 120-200 cm eichefarbig Aaron",
+        "shop": "hoeffner",
+        "price": 518.04,
+        "image": "https://media.hoeffner.de/medias/small/50307067_1-202607101017.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Esstisch Klaas",
+        "shop": "hoeffner",
+        "price": 199,
+        "image": "https://media.hoeffner.de/medias/small/50308112_1-202606120926.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Esstisch Serge",
+        "shop": "hoeffner",
+        "price": 243.57,
+        "image": "https://media.hoeffner.de/medias/small/50308109_1-202608191309.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Starhome Esstisch Amalfi Eiche massiv rund 120cm Smoked Oak",
+        "shop": "otto",
+        "price": 419.99,
+        "image": "https://i.otto.de/i/otto/cb396a99-5e22-4325-9f2a-20284ee9bb60?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Esstisch Diningtisch Esszimmertisch Barletta Smoked Oak rund 120 cm FSC®100%",
+        "shop": "otto",
+        "price": 489,
+        "image": "https://i.otto.de/i/otto/d15a713b-f67b-5f8f-b9a7-a4ddef23bdc4?w=600&h=600",
+        "size": "fit"
+       }
+      ],
+      "note": "Auf die Maße geachtet (120 cm breit, Ø 120 cm). Nicht jeder Shop nennt Maße, bitte beim Shop prüfen.",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 8740,
+       "calls": 30,
+       "in": 66929,
+       "out": 5433,
+       "think": 0
+      },
+      "cost": 0.033661199999999995
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "Esstisch Holz rund Ø 120 cm Natur Oak Esszimmertisch Eiche FSC®100%",
+        "shop": "otto",
+        "price": 489,
+        "image": "https://i.otto.de/i/otto/8dc62e2b-5270-5ed0-b7b6-49c735b7be78?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Esstisch Klaas",
+        "shop": "hoeffner",
+        "price": 199,
+        "image": "https://media.hoeffner.de/medias/small/50308112_1-202606120926.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "riess-ambiente Esstisch ORGANIKO 120cm natur",
+        "shop": "otto",
+        "price": 369.95,
+        "image": "https://i.otto.de/i/otto/80d4b086-7980-554e-ab04-c15e0d9c9bc7?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "by Living Esstisch Rond",
+        "shop": "hoeffner",
+        "price": 330,
+        "image": "https://media.hoeffner.de/medias/small/50300793_1-202502132353.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Esstisch ausziehbar 120-200 cm eichefarbig Aaron",
+        "shop": "hoeffner",
+        "price": 518.04,
+        "image": "https://media.hoeffner.de/medias/small/50307067_1-202607101017.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "STOCKHOLM 2025 Tisch Eichenfurnier/Eichenfurnier",
+        "shop": "ikea",
+        "price": 449,
+        "image": "https://www.ikea.com/de/de/images/products/stockholm-2025-tisch-eichenfurnier-eichenfurnier__1373056_pe959868_s5.jpg?f=s",
+        "size": "unknown"
+       },
+       {
+        "title": "Esstisch Diningtisch Esszimmertisch Barletta Smoked Oak rund 120 cm FSC®100%",
+        "shop": "otto",
+        "price": 489,
+        "image": "https://i.otto.de/i/otto/d15a713b-f67b-5f8f-b9a7-a4ddef23bdc4?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Esstisch Kopenhagen",
+        "shop": "otto",
+        "price": 179.99,
+        "image": "https://i.otto.de/i/otto/eb90a286-1378-5819-ade6-0e55969be4bf?w=600&h=600",
+        "size": "fit"
+       }
+      ],
+      "note": "Auf die Maße geachtet (Ø 120 cm). Nicht jeder Shop nennt Maße, bitte beim Shop prüfen.",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 3910,
+       "calls": 4,
+       "in": 8612,
+       "out": 602,
+       "think": 0
+      },
+      "cost": 0.003056
+     }
+    }
+   },
+   {
+    "q": "Stehlampe Papier",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "GLOBO LIGHTING LED Stehlampe",
+        "shop": "otto",
+        "price": 97.99,
+        "image": "https://i.otto.de/i/otto/484f5473-48e0-588f-8107-dc989310c32f?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Reality Leuchten Stehlampe",
+        "shop": "otto",
+        "price": 43.99,
+        "image": "https://i.otto.de/i/otto/450e2ea4-0605-585f-8a4d-271ea515cd27?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "GLOBO LIGHTING Stehlampe",
+        "shop": "otto",
+        "price": 69.99,
+        "image": "https://i.otto.de/i/otto/b54dcd02-33fe-59c8-a75b-343bc769e9ee?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "HOMCOM Stehlampe LED Wohnzimmer Dimmbar mit Schirm mit Papieroptik",
+        "shop": "otto",
+        "price": 75.9,
+        "image": "https://i.otto.de/i/otto/0e34038e-ba81-5f1f-8daf-c178cc91af53?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "MARKET SET Stehleuchte Screen, Papier, weiß, 179 cm hoch",
+        "shop": "lampenwelt",
+        "price": 778.46,
+        "image": "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2F74DD1C4AC611%2Fk_7576684a8e03fe5f6dc86ab4be2ff5be%3Bw_1600%3Bh_1600%3Bq_70%2F10020771.jpg&feedId=23157&k=c0129a3e5105853662aee53d2b08c909bedb8c6e",
+        "size": ""
+       },
+       {
+        "title": "OSRAM Stehleuchte Decor Lotus Leaf, 1-fl., weiß, Papier, E27",
+        "shop": "lampenwelt",
+        "price": 44.9,
+        "image": "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2F3438E01173F2%2Fk_5b41dabca5186384d1e210f9c12d7368%3Bw_1600%3Bh_1600%3Bq_70%2F10047428.jpg&feedId=23157&k=7fbde578e2a746817d46d28c56221667e2c820ca",
+        "size": ""
+       },
+       {
+        "title": "Lucande Stehleuchte Helva, 150 cm, weiß/schwarz, drehbar",
+        "shop": "lampenwelt",
+        "price": 54.9,
+        "image": "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2F60A968D2BA9A%2Fk_aea199c3b07e61a57962f359f3d82b71%3Bw_1600%3Bh_1600%3Bq_70%2F10033239.jpg&feedId=23157&k=867e1b2c790861c16a52b4bd03f9c624ded25700",
+        "size": ""
+       },
+       {
+        "title": "KUNGSHULT / SKAFTET Standleuchte, bogenförmig weiß/schwarz",
+        "shop": "ikea",
+        "price": 89.99,
+        "image": "https://www.ikea.com/de/de/images/products/kungshult-skaftet-standleuchte-bogenfoermig-weiss-schwarz__0966500_pe809818_s5.jpg?f=s",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 8,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 12322,
+       "calls": 7,
+       "in": 15503,
+       "out": 819,
+       "think": 254
+      },
+      "cost": 0.031302
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "STRANDAD Standleuchte weiß/schwarz",
+        "shop": "ikea",
+        "price": 9.99,
+        "image": "https://www.ikea.com/de/de/images/products/strandad-standleuchte-weiss-schwarz__1403319_pe969302_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "HOMCOM Stehlampe LED Wohnzimmer Dimmbar mit Schirm mit Papieroptik",
+        "shop": "otto",
+        "price": 75.9,
+        "image": "https://i.otto.de/i/otto/0e34038e-ba81-5f1f-8daf-c178cc91af53?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "GLOBO LIGHTING LED Stehlampe",
+        "shop": "otto",
+        "price": 97.99,
+        "image": "https://i.otto.de/i/otto/484f5473-48e0-588f-8107-dc989310c32f?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Reality Leuchten Stehlampe",
+        "shop": "otto",
+        "price": 43.99,
+        "image": "https://i.otto.de/i/otto/450e2ea4-0605-585f-8a4d-271ea515cd27?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "GLOBO LIGHTING Stehlampe",
+        "shop": "otto",
+        "price": 69.99,
+        "image": "https://i.otto.de/i/otto/b54dcd02-33fe-59c8-a75b-343bc769e9ee?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "VINDKAST Standleuchte weiß",
+        "shop": "ikea",
+        "price": 39.99,
+        "image": "https://www.ikea.com/de/de/images/products/vindkast-standleuchte-weiss__1180020_pe896176_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "KHG Stehleuchte 2-flammig Bambus",
+        "shop": "hoeffner",
+        "price": 154.52,
+        "image": "https://media.hoeffner.de/medias/small/11685253_1-202002242235.jpg",
+        "size": ""
+       },
+       {
+        "title": "MARKET SET Stehleuchte Screen, Papier, weiß, 179 cm hoch",
+        "shop": "lampenwelt",
+        "price": 778.46,
+        "image": "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2F74DD1C4AC611%2Fk_7576684a8e03fe5f6dc86ab4be2ff5be%3Bw_1600%3Bh_1600%3Bq_70%2F10020771.jpg&feedId=23157&k=c0129a3e5105853662aee53d2b08c909bedb8c6e",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 10,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 7471,
+       "calls": 7,
+       "in": 15515,
+       "out": 1211,
+       "think": 0
+      },
+      "cost": 0.007682
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "VINDKAST Standleuchte weiß",
+        "shop": "ikea",
+        "price": 39.99,
+        "image": "https://www.ikea.com/de/de/images/products/vindkast-standleuchte-weiss__1180020_pe896176_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "HOMCOM Stehlampe LED Wohnzimmer Dimmbar mit Schirm mit Papieroptik",
+        "shop": "otto",
+        "price": 75.9,
+        "image": "https://i.otto.de/i/otto/0e34038e-ba81-5f1f-8daf-c178cc91af53?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "STRANDAD Standleuchte weiß/schwarz",
+        "shop": "ikea",
+        "price": 9.99,
+        "image": "https://www.ikea.com/de/de/images/products/strandad-standleuchte-weiss-schwarz__1403319_pe969302_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "GLOBO LIGHTING LED Stehlampe",
+        "shop": "otto",
+        "price": 97.99,
+        "image": "https://i.otto.de/i/otto/484f5473-48e0-588f-8107-dc989310c32f?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Reality Leuchten Stehlampe",
+        "shop": "otto",
+        "price": 43.99,
+        "image": "https://i.otto.de/i/otto/450e2ea4-0605-585f-8a4d-271ea515cd27?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "GLOBO LIGHTING Stehlampe",
+        "shop": "otto",
+        "price": 69.99,
+        "image": "https://i.otto.de/i/otto/b54dcd02-33fe-59c8-a75b-343bc769e9ee?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "MARKET SET Stehleuchte Screen, Papier, weiß, 179 cm hoch",
+        "shop": "lampenwelt",
+        "price": 778.46,
+        "image": "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2F74DD1C4AC611%2Fk_7576684a8e03fe5f6dc86ab4be2ff5be%3Bw_1600%3Bh_1600%3Bq_70%2F10020771.jpg&feedId=23157&k=c0129a3e5105853662aee53d2b08c909bedb8c6e",
+        "size": ""
+       },
+       {
+        "title": "OSRAM Stehleuchte Decor Lotus Leaf, 1-fl., weiß, Papier, E27",
+        "shop": "lampenwelt",
+        "price": 44.9,
+        "image": "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2F3438E01173F2%2Fk_5b41dabca5186384d1e210f9c12d7368%3Bw_1600%3Bh_1600%3Bq_70%2F10047428.jpg&feedId=23157&k=7fbde578e2a746817d46d28c56221667e2c820ca",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 9,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 6253,
+       "calls": 7,
+       "in": 15561,
+       "out": 1221,
+       "think": 0
+      },
+      "cost": 0.00572175
+     }
+    }
+   },
+   {
+    "q": "Teppich 200x300 beige",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "Cameron Teppich, Beige, 200x300 cm",
+        "shop": "rugvista",
+        "price": 220,
+        "image": "https://images.rugvista.net/image/desk_pdp/611819",
+        "size": "fit"
+       },
+       {
+        "title": "STOENSE Teppich Kurzflor beige 200x300 cm",
+        "shop": "ikea",
+        "price": 139,
+        "image": "https://www.ikea.com/de/de/images/products/stoense-teppich-kurzflor-beige__1405718_pe970549_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "Serafina Teppich, Beige, 200x300 cm",
+        "shop": "rugvista",
+        "price": 330,
+        "image": "https://images.rugvista.net/image/desk_pdp/546593",
+        "size": "fit"
+       },
+       {
+        "title": "STOENSE Teppich Kurzflor elfenbeinweiß 200x300 cm",
+        "shop": "ikea",
+        "price": 139,
+        "image": "https://www.ikea.com/de/de/images/products/stoense-teppich-kurzflor-elfenbeinweiss__0624402_pe691814_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "Comfy Teppich, Beige, 200x300 cm",
+        "shop": "rugvista",
+        "price": 290,
+        "image": "https://images.rugvista.net/image/desk_pdp/585795",
+        "size": "fit"
+       },
+       {
+        "title": "TVERSTED Teppich Kurzflor beige 200x300 cm",
+        "shop": "ikea",
+        "price": 199,
+        "image": "https://www.ikea.com/de/de/images/products/tversted-teppich-kurzflor-beige__1179213_pe895885_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "Venus Teppich, Beige / Greige, 200x300 cm",
+        "shop": "rugvista",
+        "price": 250,
+        "image": "https://images.rugvista.net/image/desk_pdp/605436",
+        "size": "fit"
+       },
+       {
+        "title": "Aris Teppich, Greige, 200x300 cm",
+        "shop": "rugvista",
+        "price": 230,
+        "image": "https://images.rugvista.net/image/desk_pdp/607000",
+        "size": "fit"
+       }
+      ],
+      "note": "Alle Treffer passen zu den Maßen (200 x 300 cm).",
+      "n": 11,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 8747,
+       "calls": 4,
+       "in": 8691,
+       "out": 570,
+       "think": 0
+      },
+      "cost": 0.0173115
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "STOENSE Teppich Kurzflor beige 200x300 cm",
+        "shop": "ikea",
+        "price": 139,
+        "image": "https://www.ikea.com/de/de/images/products/stoense-teppich-kurzflor-beige__1405718_pe970549_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "Comfy Teppich, Beige, 200x300 cm",
+        "shop": "rugvista",
+        "price": 290,
+        "image": "https://images.rugvista.net/image/desk_pdp/585795",
+        "size": "fit"
+       },
+       {
+        "title": "Serafina Teppich, Beige, 200x300 cm",
+        "shop": "rugvista",
+        "price": 330,
+        "image": "https://images.rugvista.net/image/desk_pdp/546593",
+        "size": "fit"
+       },
+       {
+        "title": "TVERSTED Teppich Kurzflor beige 200x300 cm",
+        "shop": "ikea",
+        "price": 199,
+        "image": "https://www.ikea.com/de/de/images/products/tversted-teppich-kurzflor-beige__1179213_pe895885_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "Teppich Calissa dunkel-beige, 200x280 cm",
+        "shop": "teppichde",
+        "price": 109.19,
+        "image": "https://www.teppich.de/thumbnail/95/a7/a7/1726642976/94a597ca9acc4c4e91d6ed8f4c2de3f3_300x300.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Venus Teppich, Beige / Greige, 200x300 cm",
+        "shop": "rugvista",
+        "price": 250,
+        "image": "https://images.rugvista.net/image/desk_pdp/605436",
+        "size": "fit"
+       },
+       {
+        "title": "In- & Outdoor-Teppich Warella beige, 200x290 cm",
+        "shop": "teppichde",
+        "price": 149.66,
+        "image": "https://www.teppich.de/thumbnail/94/7b/02/1785474239/019fb68e7c0d7023b28895b58266237d_300x300.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "STOENSE Teppich Kurzflor elfenbeinweiß 200x300 cm",
+        "shop": "ikea",
+        "price": 139,
+        "image": "https://www.ikea.com/de/de/images/products/stoense-teppich-kurzflor-elfenbeinweiss__0624402_pe691814_s5.jpg?f=s",
+        "size": "fit"
+       }
+      ],
+      "note": "Auf die Maße geachtet (200 x 300 cm). Nicht jeder Shop nennt Maße, bitte beim Shop prüfen.",
+      "n": 15,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 4189,
+       "calls": 4,
+       "in": 8699,
+       "out": 751,
+       "think": 0
+      },
+      "cost": 0.0044872
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "Serafina Teppich, Beige, 200x300 cm",
+        "shop": "rugvista",
+        "price": 330,
+        "image": "https://images.rugvista.net/image/desk_pdp/546593",
+        "size": "fit"
+       },
+       {
+        "title": "STOENSE Teppich Kurzflor beige 200x300 cm",
+        "shop": "ikea",
+        "price": 139,
+        "image": "https://www.ikea.com/de/de/images/products/stoense-teppich-kurzflor-beige__1405718_pe970549_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "Comfy Teppich, Beige, 200x300 cm",
+        "shop": "rugvista",
+        "price": 290,
+        "image": "https://images.rugvista.net/image/desk_pdp/585795",
+        "size": "fit"
+       },
+       {
+        "title": "STOENSE Teppich Kurzflor elfenbeinweiß 200x300 cm",
+        "shop": "ikea",
+        "price": 139,
+        "image": "https://www.ikea.com/de/de/images/products/stoense-teppich-kurzflor-elfenbeinweiss__0624402_pe691814_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "TVERSTED Teppich Kurzflor beige 200x300 cm",
+        "shop": "ikea",
+        "price": 199,
+        "image": "https://www.ikea.com/de/de/images/products/tversted-teppich-kurzflor-beige__1179213_pe895885_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "Venus Teppich, Beige / Greige, 200x300 cm",
+        "shop": "rugvista",
+        "price": 250,
+        "image": "https://images.rugvista.net/image/desk_pdp/605436",
+        "size": "fit"
+       },
+       {
+        "title": "Teppich Calissa dunkel-beige, 200x280 cm",
+        "shop": "teppichde",
+        "price": 109.19,
+        "image": "https://www.teppich.de/thumbnail/95/a7/a7/1726642976/94a597ca9acc4c4e91d6ed8f4c2de3f3_300x300.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "In- & Outdoor-Teppich Warella beige, 200x290 cm",
+        "shop": "teppichde",
+        "price": 149.66,
+        "image": "https://www.teppich.de/thumbnail/94/7b/02/1785474239/019fb68e7c0d7023b28895b58266237d_300x300.jpg",
+        "size": "fit"
+       }
+      ],
+      "note": "Alle Treffer passen zu den Maßen (200 x 300 cm).",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 4365,
+       "calls": 4,
+       "in": 8698,
+       "out": 686,
+       "think": 0
+      },
+      "cost": 0.0032035
+     }
+    }
+   },
+   {
+    "q": "Sideboard weiß 160 cm breit",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "Schubkastenkommode Kommode Türkommode Sideboard Kombikommode FLIPP (Breite 160 cm mit 2 Ei",
+        "shop": "otto",
+        "price": 279,
+        "image": "https://i.otto.de/i/otto/5bcc6084-6a11-5824-b877-99a1e05b75ca?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Sideboard Basic",
+        "shop": "otto",
+        "price": 289.99,
+        "image": "https://i.otto.de/i/otto/7303343f-e8bd-5076-9f57-4cb9ed5f14f3?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Kommode Hochglanz Sideboard (LED-Ambientebeleuchtung) Breite 160 cm",
+        "shop": "otto",
+        "price": 199.99,
+        "image": "https://i.otto.de/i/otto/1724da9f-a5fc-4ce4-a63f-b5206338207c?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Sideboard MAMBO II",
+        "shop": "otto",
+        "price": 239.99,
+        "image": "https://i.otto.de/i/otto/58a0b979-9307-5d86-9bee-b77023ce82d6?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Merax Sideboard mit Spiegelelementen und geometrischem Trellis-Muster",
+        "shop": "otto",
+        "price": 239.99,
+        "image": "https://i.otto.de/i/otto/418175e5-59b5-409f-a092-386ed8f45189?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Merax Kommode Aufbewahrungsschrank mit drei Schubladen und vier Klappen",
+        "shop": "otto",
+        "price": 183.99,
+        "image": "https://i.otto.de/i/otto/6f0642de-f289-4c73-a8b7-458e1722cca8?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Sideboard Berlin",
+        "shop": "hoeffner",
+        "price": 261,
+        "image": "https://media.hoeffner.de/medias/small/40347414_1-202607220849.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Raumhirsch Furniture Kommode 160 cm breit mit 4 Schubladen",
+        "shop": "otto",
+        "price": 270.9,
+        "image": "https://i.otto.de/i/otto/edba9fa9-17f9-5219-bc43-5f92a3c10d72?w=600&h=600",
+        "size": "fit"
+       }
+      ],
+      "note": "Auf die Maße geachtet (160 cm breit). Nicht jeder Shop nennt Maße, bitte beim Shop prüfen.",
+      "n": 13,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 8873,
+       "calls": 4,
+       "in": 8504,
+       "out": 535,
+       "think": 0
+      },
+      "cost": 0.0167685
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "Schubkastenkommode Kommode Türkommode Sideboard Kombikommode FLIPP (Breite 160 cm mit 2 Ei",
+        "shop": "otto",
+        "price": 279,
+        "image": "https://i.otto.de/i/otto/5bcc6084-6a11-5824-b877-99a1e05b75ca?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "FUFU&GAGA Sideboard Weiß 160 cm breit Skandi Design",
+        "shop": "otto",
+        "price": 199,
+        "image": "https://i.otto.de/i/otto/8b398999-7489-429f-ad3c-65d018e64288?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Merax Sideboard mit Spiegelelementen und geometrischem Trellis-Muster",
+        "shop": "otto",
+        "price": 239.99,
+        "image": "https://i.otto.de/i/otto/418175e5-59b5-409f-a092-386ed8f45189?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Merax Sideboard mit LED Beleuchtung",
+        "shop": "otto",
+        "price": 179.99,
+        "image": "https://i.otto.de/i/otto/62f48ad0-21a7-40c7-8194-cc0dd55a1751?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Kommode Hochglanz Sideboard (LED-Ambientebeleuchtung) Breite 160 cm",
+        "shop": "otto",
+        "price": 199.99,
+        "image": "https://i.otto.de/i/otto/1724da9f-a5fc-4ce4-a63f-b5206338207c?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Kombikommode Kommode Sideboard Schubladenkommode Schlafzimmerkommode ASTANA (Breite 160 cm",
+        "shop": "otto",
+        "price": 390.48,
+        "image": "https://i.otto.de/i/otto/6fcdee36-6198-52cc-ad2f-b5daca728271?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Sideboard Tomasa",
+        "shop": "hoeffner",
+        "price": 223,
+        "image": "https://media.hoeffner.de/medias/small/40346112_3-202509101611.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Kommode 160 cm breit Kuno",
+        "shop": "hoeffner",
+        "price": 249,
+        "image": "https://media.hoeffner.de/medias/small/40343794_3-202511291625.jpg",
+        "size": "fit"
+       }
+      ],
+      "note": "Alle Treffer passen zu den Maßen (160 cm breit).",
+      "n": 15,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3821,
+       "calls": 4,
+       "in": 8542,
+       "out": 734,
+       "think": 0
+      },
+      "cost": 0.004397600000000001
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "Schubkastenkommode Kommode Türkommode Sideboard Kombikommode FLIPP (Breite 160 cm mit 2 Ei",
+        "shop": "otto",
+        "price": 279,
+        "image": "https://i.otto.de/i/otto/5bcc6084-6a11-5824-b877-99a1e05b75ca?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Sideboard Tomasa",
+        "shop": "hoeffner",
+        "price": 223,
+        "image": "https://media.hoeffner.de/medias/small/40346112_3-202509101611.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Kommode 160 cm breit Kuno",
+        "shop": "hoeffner",
+        "price": 249,
+        "image": "https://media.hoeffner.de/medias/small/40343794_3-202511291625.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Simurq Sideboard Hochglanz-Kommode mit LED",
+        "shop": "otto",
+        "price": 240,
+        "image": "https://i.otto.de/i/otto/ed52c68c-93b8-44e1-ab61-297eb5086c0e?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Kommode Hochglanz Sideboard (LED-Ambientebeleuchtung) Breite 160 cm",
+        "shop": "otto",
+        "price": 199.99,
+        "image": "https://i.otto.de/i/otto/1724da9f-a5fc-4ce4-a63f-b5206338207c?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Merax Sideboard mit LED Beleuchtung",
+        "shop": "otto",
+        "price": 179.99,
+        "image": "https://i.otto.de/i/otto/62f48ad0-21a7-40c7-8194-cc0dd55a1751?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "by Living Sideboard Valentin",
+        "shop": "hoeffner",
+        "price": 235,
+        "image": "https://media.hoeffner.de/medias/small/40343844_4-202503271318.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Merax Sideboard mit matter Oberfläche (1 St)",
+        "shop": "otto",
+        "price": 209.99,
+        "image": "https://i.otto.de/i/otto/90bcdf30-46ba-46af-b628-876190ba7d52?w=600&h=600",
+        "size": "fit"
+       }
+      ],
+      "note": "Alle Treffer passen zu den Maßen (160 cm breit).",
+      "n": 14,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 4918,
+       "calls": 4,
+       "in": 8517,
+       "out": 674,
+       "think": 0
+      },
+      "cost": 0.00314025
+     }
+    }
+   },
+   {
+    "q": "Sessel Samt grün",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "Ohrensessel ZILLER",
+        "shop": "otto",
+        "price": 199.99,
+        "image": "https://i.otto.de/i/otto/467c97f7-ec50-51ca-82e4-db7a1ccb0e2f?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "GarveeMore Drehsessel 360-Grad-Sessel mit Samtpolsterung,bequemer runder Loungesessel",
+        "shop": "otto",
+        "price": 159.99,
+        "image": "https://i.otto.de/i/otto/06bad10d-8a33-4bac-bae4-2c18470e0bae?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Sessel NOBLESSE 105cm smaragdgrün / gold",
+        "shop": "otto",
+        "price": 349.95,
+        "image": "https://i.otto.de/i/otto/8d7f4f87-bd28-5d3f-a5ff-e07968719960?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Sessel UTA",
+        "shop": "otto",
+        "price": 150.72,
+        "image": "https://i.otto.de/i/otto/2d737b48-4dd9-5122-9cd6-c894e3d08d9b?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "GarveeMore Sessel Sessel mit 360 Grad drehbare Kuscheltonnen-Akzentsofasessel",
+        "shop": "otto",
+        "price": 159.99,
+        "image": "https://i.otto.de/i/otto/9f523cb3-a213-43de-81ab-c66ad2c34cfd?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Sessel Taco",
+        "shop": "hoeffner",
+        "price": 397.56,
+        "image": "https://media.hoeffner.de/medias/small/27405989_2-202112022232.jpg",
+        "size": ""
+       },
+       {
+        "title": "smart Sessel Hubertine",
+        "shop": "hoeffner",
+        "price": 249,
+        "image": "https://media.hoeffner.de/medias/small/70404424_1-202606081726.jpg",
+        "size": ""
+       },
+       {
+        "title": "Jette Home Longseat-Sessel Samt Caldara",
+        "shop": "hoeffner",
+        "price": 1199,
+        "image": "https://media.hoeffner.de/medias/small/23403674_7-202007080902.jpg",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 14,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 13306,
+       "calls": 4,
+       "in": 8284,
+       "out": 544,
+       "think": 304
+      },
+      "cost": 0.018786
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "GarveeMore Drehsessel 360-Grad-Sessel mit Samtpolsterung,bequemer runder Loungesessel",
+        "shop": "otto",
+        "price": 159.99,
+        "image": "https://i.otto.de/i/otto/06bad10d-8a33-4bac-bae4-2c18470e0bae?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Jette Home Longseat-Sessel Samt Caldara",
+        "shop": "hoeffner",
+        "price": 1199,
+        "image": "https://media.hoeffner.de/medias/small/23403674_7-202007080902.jpg",
+        "size": ""
+       },
+       {
+        "title": "Sessel NOBLESSE 105cm smaragdgrün / gold",
+        "shop": "otto",
+        "price": 349.95,
+        "image": "https://i.otto.de/i/otto/8d7f4f87-bd28-5d3f-a5ff-e07968719960?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Sessel UTA",
+        "shop": "otto",
+        "price": 150.72,
+        "image": "https://i.otto.de/i/otto/2d737b48-4dd9-5122-9cd6-c894e3d08d9b?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "SEYNAR Sessel Moderner Accent-Sessel",
+        "shop": "otto",
+        "price": 214.99,
+        "image": "https://i.otto.de/i/otto/8296e0fc-1fb9-4c8b-9d79-f67be8a52a25?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Ohrensessel ZILLER",
+        "shop": "otto",
+        "price": 199.99,
+        "image": "https://i.otto.de/i/otto/467c97f7-ec50-51ca-82e4-db7a1ccb0e2f?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "GarveeMore Sessel Sessel mit 360 Grad drehbare Kuscheltonnen-Akzentsofasessel",
+        "shop": "otto",
+        "price": 159.99,
+        "image": "https://i.otto.de/i/otto/9f523cb3-a213-43de-81ab-c66ad2c34cfd?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "HomeMiYN Ohrensessel Moderner Sessel für Wohnzimmer und Schlafzimmer",
+        "shop": "otto",
+        "price": 333.99,
+        "image": "https://i.otto.de/i/otto/72bcf062-2a15-4e9f-b9f6-53e19431cac4?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 15,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 4659,
+       "calls": 4,
+       "in": 8278,
+       "out": 721,
+       "think": 0
+      },
+      "cost": 0.0042859
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "Sessel NOBLESSE 105cm smaragdgrün / gold",
+        "shop": "otto",
+        "price": 349.95,
+        "image": "https://i.otto.de/i/otto/8d7f4f87-bd28-5d3f-a5ff-e07968719960?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Sessel UTA",
+        "shop": "otto",
+        "price": 150.72,
+        "image": "https://i.otto.de/i/otto/2d737b48-4dd9-5122-9cd6-c894e3d08d9b?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "GarveeMore Drehsessel 360-Grad-Sessel mit Samtpolsterung,bequemer runder Loungesessel",
+        "shop": "otto",
+        "price": 159.99,
+        "image": "https://i.otto.de/i/otto/06bad10d-8a33-4bac-bae4-2c18470e0bae?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "S-STYLE Chesterfield Sessel Cleo Blink",
+        "shop": "hoeffner",
+        "price": 450,
+        "image": "https://media.hoeffner.de/medias/small/70404176_10-202601201633.jpg",
+        "size": ""
+       },
+       {
+        "title": "Sessel Taco",
+        "shop": "hoeffner",
+        "price": 397.56,
+        "image": "https://media.hoeffner.de/medias/small/27405989_2-202112022232.jpg",
+        "size": ""
+       },
+       {
+        "title": "Ohrensessel ZILLER",
+        "shop": "otto",
+        "price": 199.99,
+        "image": "https://i.otto.de/i/otto/467c97f7-ec50-51ca-82e4-db7a1ccb0e2f?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "vidaXL Sessel Polsterstuhl mit Hoher Rückenlehne Dunkelgrün Samt Knopfheftung (1-St)",
+        "shop": "otto",
+        "price": 139.99,
+        "image": "https://i.otto.de/i/otto/c232f56d-3240-5199-9497-f0dc884e9694?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "GarveeMore Sessel Sessel mit 360 Grad drehbare Kuscheltonnen-Akzentsofasessel",
+        "shop": "otto",
+        "price": 159.99,
+        "image": "https://i.otto.de/i/otto/9f523cb3-a213-43de-81ab-c66ad2c34cfd?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 13,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 5815,
+       "calls": 4,
+       "in": 8301,
+       "out": 655,
+       "think": 0
+      },
+      "cost": 0.00305775
+     }
+    }
+   },
+   {
+    "q": "Couchtisch rund schwarz Metall",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "Couchtisch Asinara",
+        "shop": "hoeffner",
+        "price": 93.76,
+        "image": "https://media.hoeffner.de/medias/small/40320258_1-202608100831.jpg",
+        "size": ""
+       },
+       {
+        "title": "Couchtisch 2er Set Dancer",
+        "shop": "hoeffner",
+        "price": 156.62,
+        "image": "https://media.hoeffner.de/medias/small/40321019_2-202411071309.jpg",
+        "size": ""
+       },
+       {
+        "title": "Couchtisch Antioco",
+        "shop": "hoeffner",
+        "price": 79,
+        "image": "https://media.hoeffner.de/medias/small/40320985_1-202611171401.jpg",
+        "size": ""
+       },
+       {
+        "title": "Couchtisch rund",
+        "shop": "hoeffner",
+        "price": 378,
+        "image": "https://media.hoeffner.de/medias/small/40320881_5-202605221300.jpg",
+        "size": ""
+       },
+       {
+        "title": "Love it Couchtisch 2er-Set Palmaria",
+        "shop": "hoeffner",
+        "price": 179,
+        "image": "https://media.hoeffner.de/medias/small/40322251_3-202510171307.jpg",
+        "size": ""
+       },
+       {
+        "title": "Couchtisch Joris",
+        "shop": "hoeffner",
+        "price": 249,
+        "image": "https://media.hoeffner.de/medias/small/40321608_1-202508251508.jpg",
+        "size": ""
+       },
+       {
+        "title": "Home Collective Couchtisch 2er Set Beistelltisch Wohnzimmertisch modern rund und quadratis",
+        "shop": "otto",
+        "price": 89.9,
+        "image": "https://i.otto.de/i/otto/b676da17-3869-49b5-ba7d-b5b179c4d792?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "FRÖTORP Couch-/Beistelltisch, 2er-Set anthrazit marmoriert/schwarz Glas",
+        "shop": "ikea",
+        "price": 248.99,
+        "image": "https://www.ikea.com/de/de/images/products/froetorp-couch-beistelltisch-2er-set-anthrazit-marmoriert-schwarz-glas__1435654_pe983907_s5.jpg?f=s",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 13,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 5623,
+       "calls": 4,
+       "in": 8225,
+       "out": 494,
+       "think": 0
+      },
+      "cost": 0.0160425
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "Couchtisch Rund",
+        "shop": "otto",
+        "price": 68.99,
+        "image": "https://i.otto.de/i/otto/14b59368-90e7-4e94-881c-10e0de346e77?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Couchtisch Antioco",
+        "shop": "hoeffner",
+        "price": 79,
+        "image": "https://media.hoeffner.de/medias/small/40320985_1-202611171401.jpg",
+        "size": ""
+       },
+       {
+        "title": "FRÖTORP Couch-/Beistelltisch, 2er-Set anthrazit marmoriert/schwarz Glas",
+        "shop": "ikea",
+        "price": 248.99,
+        "image": "https://www.ikea.com/de/de/images/products/froetorp-couch-beistelltisch-2er-set-anthrazit-marmoriert-schwarz-glas__1435654_pe983907_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Couchtisch Asinara",
+        "shop": "hoeffner",
+        "price": 93.76,
+        "image": "https://media.hoeffner.de/medias/small/40320258_1-202608100831.jpg",
+        "size": ""
+       },
+       {
+        "title": "FRÖTORP Couchtisch anthrazit marmoriert/schwarz Glas",
+        "shop": "ikea",
+        "price": 149,
+        "image": "https://www.ikea.com/de/de/images/products/froetorp-couchtisch-anthrazit-marmoriert-schwarz-glas__1022505_pe832773_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "ANYSUN Couchtisch 2er Set Rund Beistelltisch mit Metallgestell,Stoffkorb,Stauraum,2 in 1 (",
+        "shop": "otto",
+        "price": 88.99,
+        "image": "https://i.otto.de/i/otto/d4783ecd-d9bb-45c9-8181-e152679eec36?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Couchtisch rund",
+        "shop": "hoeffner",
+        "price": 378,
+        "image": "https://media.hoeffner.de/medias/small/40320881_5-202605221300.jpg",
+        "size": ""
+       },
+       {
+        "title": "Love it Couchtisch 2er-Set Palmaria",
+        "shop": "hoeffner",
+        "price": 179,
+        "image": "https://media.hoeffner.de/medias/small/40322251_3-202510171307.jpg",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 4099,
+       "calls": 4,
+       "in": 8221,
+       "out": 725,
+       "think": 0
+      },
+      "cost": 0.004278799999999999
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "Couchtisch Asinara",
+        "shop": "hoeffner",
+        "price": 93.76,
+        "image": "https://media.hoeffner.de/medias/small/40320258_1-202608100831.jpg",
+        "size": ""
+       },
+       {
+        "title": "Couchtisch rund",
+        "shop": "hoeffner",
+        "price": 378,
+        "image": "https://media.hoeffner.de/medias/small/40320881_5-202605221300.jpg",
+        "size": ""
+       },
+       {
+        "title": "riess-ambiente Beistelltisch ELEGANCE 45cm anthrazit / schwarz",
+        "shop": "otto",
+        "price": 39.95,
+        "image": "https://i.otto.de/i/otto/85e66dc7-acd5-5f44-8125-baf8ed6a1d07?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Couchtisch Joris",
+        "shop": "hoeffner",
+        "price": 249,
+        "image": "https://media.hoeffner.de/medias/small/40321608_1-202508251508.jpg",
+        "size": ""
+       },
+       {
+        "title": "FRÖTORP Couch-/Beistelltisch, 2er-Set anthrazit marmoriert/schwarz Glas",
+        "shop": "ikea",
+        "price": 248.99,
+        "image": "https://www.ikea.com/de/de/images/products/froetorp-couch-beistelltisch-2er-set-anthrazit-marmoriert-schwarz-glas__1435654_pe983907_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Couchtisch 2er Set Dancer",
+        "shop": "hoeffner",
+        "price": 156.62,
+        "image": "https://media.hoeffner.de/medias/small/40321019_2-202411071309.jpg",
+        "size": ""
+       },
+       {
+        "title": "Couchtisch Antioco",
+        "shop": "hoeffner",
+        "price": 79,
+        "image": "https://media.hoeffner.de/medias/small/40320985_1-202611171401.jpg",
+        "size": ""
+       },
+       {
+        "title": "Love it Couchtisch 2er-Set Palmaria",
+        "shop": "hoeffner",
+        "price": 179,
+        "image": "https://media.hoeffner.de/medias/small/40322251_3-202510171307.jpg",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 4262,
+       "calls": 4,
+       "in": 8225,
+       "out": 739,
+       "think": 0
+      },
+      "cost": 0.00316475
+     }
+    }
+   },
+   {
+    "q": "Bett 180x200 mit Stauraum",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "Odikalo Polsterbett 180x200 Doppelbett mit Bettkasten und LED (Hydraulischer Schwebebettra",
+        "shop": "otto",
+        "price": 299,
+        "image": "https://i.otto.de/i/otto/171104c0-daba-421a-b9c7-04e487f05b4f?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Polsterbett 180x200 Beige mit Bettkasten Pavo Classic",
+        "shop": "hoeffner",
+        "price": 833,
+        "image": "https://media.hoeffner.de/medias/small/70121570_5-202605041239.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "IDANÄS Bettgestell gepolstert mit Aufbew. Gunnared dunkelgrau 180x200 cm",
+        "shop": "ikea",
+        "price": 599,
+        "image": "https://www.ikea.com/de/de/images/products/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau__1012432_pe829085_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "Celya Polsterbett 180x200 cm",
+        "shop": "otto",
+        "price": 515,
+        "image": "https://i.otto.de/i/otto/f7582f80-7f19-406a-9fba-2c461995dc0f?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Polsterbett 180x200 Weiß mit Bettkasten Pavo Classic",
+        "shop": "hoeffner",
+        "price": 767,
+        "image": "https://media.hoeffner.de/medias/small/70121709_6-202605041249.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "IDANÄS Bettgestell gepolstert mit Schubl. Gunnared dunkelgrau 180x200 cm",
+        "shop": "ikea",
+        "price": 699,
+        "image": "https://www.ikea.com/de/de/images/products/idanaes-bettgestell-gepolstert-mit-schubl-gunnared-dunkelgrau__1151041_pe884744_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "Ulife Polsterbett 180x200 cm mit Stauraum & LED-Leseleuchte (3-tlg)",
+        "shop": "otto",
+        "price": 379.99,
+        "image": "https://i.otto.de/i/otto/ec058eb3-3f88-4eb7-a43b-5b290600c4ec?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Polsterbett 180x200 Hellgrau mit Bettkasten Pavo Classic",
+        "shop": "hoeffner",
+        "price": 833,
+        "image": "https://media.hoeffner.de/medias/small/70121574_3-202605041240.jpg",
+        "size": "fit"
+       }
+      ],
+      "note": "Alle Treffer passen zu den Maßen (180 x 200 cm).",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 9665,
+       "calls": 4,
+       "in": 8951,
+       "out": 542,
+       "think": 0
+      },
+      "cost": 0.0174915
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "Celya Polsterbett 180x200 cm",
+        "shop": "otto",
+        "price": 515,
+        "image": "https://i.otto.de/i/otto/f7582f80-7f19-406a-9fba-2c461995dc0f?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Polsterbett 180x200 Hellgrau mit Bettkasten Pavo Classic",
+        "shop": "hoeffner",
+        "price": 833,
+        "image": "https://media.hoeffner.de/medias/small/70121574_3-202605041240.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Ulife Polsterbett 180x200 cm mit Stauraum & LED-Leseleuchte (3-tlg)",
+        "shop": "otto",
+        "price": 379.99,
+        "image": "https://i.otto.de/i/otto/ec058eb3-3f88-4eb7-a43b-5b290600c4ec?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Odikalo Polsterbett 180x200 Doppelbett mit Bettkasten und LED (Hydraulischer Schwebebettra",
+        "shop": "otto",
+        "price": 299,
+        "image": "https://i.otto.de/i/otto/171104c0-daba-421a-b9c7-04e487f05b4f?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Polsterbett 180x200 Beige mit Bettkasten Pavo Classic",
+        "shop": "hoeffner",
+        "price": 833,
+        "image": "https://media.hoeffner.de/medias/small/70121570_5-202605041239.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "IDANÄS Bettgestell gepolstert mit Schubl. Gunnared dunkelgrau 180x200 cm",
+        "shop": "ikea",
+        "price": 699,
+        "image": "https://www.ikea.com/de/de/images/products/idanaes-bettgestell-gepolstert-mit-schubl-gunnared-dunkelgrau__1151041_pe884744_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "Polsterbett 180x200 Grau mit Bettkasten Pavo Classic",
+        "shop": "hoeffner",
+        "price": 833,
+        "image": "https://media.hoeffner.de/medias/small/70121493_1-202605041251.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Polsterbett Hydraulisch anhebbarer Stauraumbett 180x200 cm",
+        "shop": "otto",
+        "price": 259.99,
+        "image": "https://i.otto.de/i/otto/2cf32ad9-248e-412f-bc79-e4c1e2d05485?w=600&h=600",
+        "size": "fit"
+       }
+      ],
+      "note": "Alle Treffer passen zu den Maßen (180 x 200 cm).",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 5199,
+       "calls": 4,
+       "in": 8939,
+       "out": 688,
+       "think": 0
+      },
+      "cost": 0.0044017
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "Polsterbett 180x200 Beige mit Bettkasten Pavo Classic",
+        "shop": "hoeffner",
+        "price": 833,
+        "image": "https://media.hoeffner.de/medias/small/70121570_5-202605041239.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "IDANÄS Bettgestell gepolstert mit Aufbew. Gunnared dunkelgrau 180x200 cm",
+        "shop": "ikea",
+        "price": 599,
+        "image": "https://www.ikea.com/de/de/images/products/idanaes-bettgestell-gepolstert-mit-aufbew-gunnared-dunkelgrau__1012432_pe829085_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "Ulife Polsterbett 180x200 cm mit Stauraum & LED-Leseleuchte (3-tlg)",
+        "shop": "otto",
+        "price": 379.99,
+        "image": "https://i.otto.de/i/otto/ec058eb3-3f88-4eb7-a43b-5b290600c4ec?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Polsterbett 180x200 Hellgrau mit Bettkasten Pavo Classic",
+        "shop": "hoeffner",
+        "price": 833,
+        "image": "https://media.hoeffner.de/medias/small/70121574_3-202605041240.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "IDANÄS Bettgestell gepolstert mit Aufbew. Naggen beige 180x200 cm",
+        "shop": "ikea",
+        "price": 599,
+        "image": "https://www.ikea.com/de/de/images/products/idanaes-bettgestell-gepolstert-mit-aufbew-naggen-beige__1322779_pe942240_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "Polsterbett 180x200 Grau mit Bettkasten Pavo Classic",
+        "shop": "hoeffner",
+        "price": 833,
+        "image": "https://media.hoeffner.de/medias/small/70121493_1-202605041251.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Polsterbett 180x200 Creme mit Bettkasten Pavo Classic",
+        "shop": "hoeffner",
+        "price": 833,
+        "image": "https://media.hoeffner.de/medias/small/70121680_5-202604301522.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Polsterbett 180x200 Braun mit Bettkasten Pavo Classic",
+        "shop": "hoeffner",
+        "price": 767,
+        "image": "https://media.hoeffner.de/medias/small/70121751_2-202605041252.jpg",
+        "size": "fit"
+       }
+      ],
+      "note": "Alle Treffer passen zu den Maßen (180 x 200 cm).",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 5111,
+       "calls": 4,
+       "in": 8962,
+       "out": 627,
+       "think": 0
+      },
+      "cost": 0.003181
+     }
+    }
+   },
+   {
+    "q": "Kleiderschrank weiß 200 cm breit",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "Dreamer eXpress Drehtürenschrank mit Glastüren Dreamer",
+        "shop": "hoeffner",
+        "price": 971.65,
+        "image": "https://media.hoeffner.de/medias/small/40131543_1-202406101238.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Kleiderschrank Sylt Schlafzimmerschrank Garderobe Schrank in hochglanz weiß (5 Türen",
+        "shop": "otto",
+        "price": 399.99,
+        "image": "https://i.otto.de/i/otto/16fcc65b-9b06-53fe-981b-03c8cda00c1b?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Schwebetürenschrank Grand",
+        "shop": "hoeffner",
+        "price": 641.66,
+        "image": "https://media.hoeffner.de/medias/small/40133145_1-202609211315.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Home Collective Schwebetürenschrank Kleiderschrank Schlafzimmerschrank Garderobe wahlweise",
+        "shop": "otto",
+        "price": 489.9,
+        "image": "https://i.otto.de/i/otto/8c917675-a64b-4237-b945-62fb8a98697d?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "meinSchrank Schwebetürenschrank inklusive Zubehör Regina",
+        "shop": "hoeffner",
+        "price": 931.84,
+        "image": "https://media.hoeffner.de/medias/small/40132286_5-202512290941.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Drehtürenschrank IMPERIO viertüriger Kleiderschrank mit viel Stauraum und Metallgriffen (G",
+        "shop": "otto",
+        "price": 419,
+        "image": "https://i.otto.de/i/otto/be74edc4-39cf-536b-91dd-b58e65cc94d7?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "smart Drehtürenschrank BEN",
+        "shop": "hoeffner",
+        "price": 549,
+        "image": "https://media.hoeffner.de/medias/small/40132493_1-202610221050.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Kleiderschrank Kalixtus",
+        "shop": "otto",
+        "price": 419.99,
+        "image": "https://i.otto.de/i/otto/8f2996d2-31f5-542b-8ee8-2d432ccbf375?w=600&h=600",
+        "size": "fit"
+       }
+      ],
+      "note": "Alle Treffer passen zu den Maßen (200 cm breit).",
+      "n": 15,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 7697,
+       "calls": 4,
+       "in": 8983,
+       "out": 556,
+       "think": 0
+      },
+      "cost": 0.0176445
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "Kleiderschrank Sylt Schlafzimmerschrank Garderobe Schrank in hochglanz weiß (5 Türen",
+        "shop": "otto",
+        "price": 399.99,
+        "image": "https://i.otto.de/i/otto/16fcc65b-9b06-53fe-981b-03c8cda00c1b?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Dreamer eXpress Drehtürenschrank mit Glastüren Dreamer",
+        "shop": "hoeffner",
+        "price": 971.65,
+        "image": "https://media.hoeffner.de/medias/small/40131543_1-202406101238.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "PAX / KAMMARTORP/GULLABERG Schrankkombination weiß Spiegelglas/grau weiß 200x60x236 cm",
+        "shop": "ikea",
+        "price": 940,
+        "image": "https://www.ikea.com/de/de/images/products/pax-kammartorp-gullaberg-schrankkombination-weiss-spiegelglas-grau-weiss__1405972_pe970704_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "Drehtürenschrank IMPERIO viertüriger Kleiderschrank mit viel Stauraum und Metallgriffen (G",
+        "shop": "otto",
+        "price": 419,
+        "image": "https://i.otto.de/i/otto/be74edc4-39cf-536b-91dd-b58e65cc94d7?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Schwebetürenschrank Grand",
+        "shop": "hoeffner",
+        "price": 641.66,
+        "image": "https://media.hoeffner.de/medias/small/40133145_1-202609211315.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "PAX / KAMMARTORP/GULLABERG Schrankkombination weiß Spiegelglas/grau weiß 200x60x201 cm",
+        "shop": "ikea",
+        "price": 795,
+        "image": "https://www.ikea.com/de/de/images/products/pax-kammartorp-gullaberg-schrankkombination-weiss-spiegelglas-grau-weiss__1405976_pe970703_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "smart Drehtürenschrank BEN",
+        "shop": "hoeffner",
+        "price": 549,
+        "image": "https://media.hoeffner.de/medias/small/40132493_1-202610221050.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Kleiderschrank Lummi Drehtürenschrank mit Spiegel und 4 Schubladen (H/B/T ca. 181/199/52,7",
+        "shop": "otto",
+        "price": 482.1,
+        "image": "https://i.otto.de/i/otto/38a7842c-cf38-5dc6-a9f8-4ebcc453037c?w=600&h=600",
+        "size": "fit"
+       }
+      ],
+      "note": "Alle Treffer passen zu den Maßen (200 cm breit).",
+      "n": 13,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 4181,
+       "calls": 4,
+       "in": 8981,
+       "out": 751,
+       "think": 0
+      },
+      "cost": 0.004571799999999999
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "Kleiderschrank Schrank Schlafzimmerschrank Garderobe Stauraum Wäscheschrank AGORDO (Breite",
+        "shop": "otto",
+        "price": 399.99,
+        "image": "https://i.otto.de/i/otto/42154e59-ddd1-549a-aebc-8ce5952b835b?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "smart Drehtürenschrank BEN",
+        "shop": "hoeffner",
+        "price": 549,
+        "image": "https://media.hoeffner.de/medias/small/40132493_1-202610221050.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Kleiderschrank Sylt Schlafzimmerschrank Garderobe Schrank in hochglanz weiß (5 Türen",
+        "shop": "otto",
+        "price": 399.99,
+        "image": "https://i.otto.de/i/otto/16fcc65b-9b06-53fe-981b-03c8cda00c1b?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Kleiderschrank Schrank Garderobe Wäscheschrank Schlafzimmerschrank Ankleide KEPAN (Höhen 2",
+        "shop": "otto",
+        "price": 800.98,
+        "image": "https://i.otto.de/i/otto/200d654a-e799-58af-a987-14a09d2cdfaf?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Dreamer eXpress Drehtürenschrank mit Glastüren Dreamer",
+        "shop": "hoeffner",
+        "price": 971.65,
+        "image": "https://media.hoeffner.de/medias/small/40131543_1-202406101238.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "PAX / KAMMARTORP/GULLABERG Schrankkombination weiß Spiegelglas/grau weiß 200x60x236 cm",
+        "shop": "ikea",
+        "price": 940,
+        "image": "https://www.ikea.com/de/de/images/products/pax-kammartorp-gullaberg-schrankkombination-weiss-spiegelglas-grau-weiss__1405972_pe970704_s5.jpg?f=s",
+        "size": "fit"
+       },
+       {
+        "title": "Schwebetürenschrank Grand",
+        "shop": "hoeffner",
+        "price": 641.66,
+        "image": "https://media.hoeffner.de/medias/small/40133145_1-202609211315.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "PAX / KAMMARTORP/GULLABERG Schrankkombination weiß Spiegelglas/grau weiß 200x60x201 cm",
+        "shop": "ikea",
+        "price": 795,
+        "image": "https://www.ikea.com/de/de/images/products/pax-kammartorp-gullaberg-schrankkombination-weiss-spiegelglas-grau-weiss__1405976_pe970703_s5.jpg?f=s",
+        "size": "fit"
+       }
+      ],
+      "note": "Alle Treffer passen zu den Maßen (200 cm breit).",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 3976,
+       "calls": 4,
+       "in": 8995,
+       "out": 687,
+       "think": 0
+      },
+      "cost": 0.00327925
+     }
+    }
+   },
+   {
+    "q": "Schreibtisch höhenverstellbar",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "MITTZON Schreibtisch sitz/steh elektrisch Birkenfurnier/weiß",
+        "shop": "ikea",
+        "price": 409,
+        "image": "https://www.ikea.com/de/de/images/products/mittzon-schreibtisch-sitz-steh-elektrisch-birkenfurnier-weiss__1205609_pe907167_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Schreibtisch Höhenverstellbarer Elektrisch mit 25mm starker einteiliger Tischplatte (25 mm",
+        "shop": "otto",
+        "price": 299.99,
+        "image": "https://i.otto.de/i/otto/15f35feb-634b-4ab2-b973-d7eef1b4a156?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Schreibtisch mit Massivholzplatte Toulouse",
+        "shop": "hoeffner",
+        "price": 599,
+        "image": "https://media.hoeffner.de/medias/small/40350520_1-202609291459.jpg",
+        "size": ""
+       },
+       {
+        "title": "SANODESK Schreibtisch Elektrisch höhenverstellbarer Schreibtisch",
+        "shop": "otto",
+        "price": 92.99,
+        "image": "https://i.otto.de/i/otto/e53d0b2c-c027-4567-8726-58e586fb8924?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "MITTZON Schreibtisch sitz/steh elektrisch weiß",
+        "shop": "ikea",
+        "price": 379,
+        "image": "https://www.ikea.com/de/de/images/products/mittzon-schreibtisch-sitz-steh-elektrisch-weiss__1210944_pe909896_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Schreibtisch Up & Down",
+        "shop": "hoeffner",
+        "price": 249,
+        "image": "https://media.hoeffner.de/medias/small/40351583_1-202611171118.jpg",
+        "size": ""
+       },
+       {
+        "title": "MITTZON Schreibtisch sitz/steh elektrisch schwarz gebeiztes Eschenfurnier/schwarz",
+        "shop": "ikea",
+        "price": 409,
+        "image": "https://www.ikea.com/de/de/images/products/mittzon-schreibtisch-sitz-steh-elektrisch-schwarz-gebeiztes-eschenfurnier-schwarz__1205555_pe907133_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "FLEXISPOT Schreibtisch Basic-Series Elektrisch höhenverstellbarer Schreibtisch (Anti-Kolli",
+        "shop": "otto",
+        "price": 239.99,
+        "image": "https://i.otto.de/i/otto/ce16265c-1a5f-4642-80cd-56dff859edfa?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 6678,
+       "calls": 4,
+       "in": 8343,
+       "out": 497,
+       "think": 0
+      },
+      "cost": 0.016242
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "MITTZON Schreibtisch sitz/steh elektrisch Birkenfurnier/weiß",
+        "shop": "ikea",
+        "price": 409,
+        "image": "https://www.ikea.com/de/de/images/products/mittzon-schreibtisch-sitz-steh-elektrisch-birkenfurnier-weiss__1205609_pe907167_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Arebos Schreibtisch Computer-Bürotisch 180 x 80 cm",
+        "shop": "otto",
+        "price": 199.9,
+        "image": "https://i.otto.de/i/otto/2b2c0a94-db13-45d9-98b7-8bf216b07371?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Schreibtisch Up & Down",
+        "shop": "hoeffner",
+        "price": 299,
+        "image": "https://media.hoeffner.de/medias/small/40351585_1-202611171119.jpg",
+        "size": ""
+       },
+       {
+        "title": "MITTZON Schreibtisch sitz/steh elektrisch weiß",
+        "shop": "ikea",
+        "price": 379,
+        "image": "https://www.ikea.com/de/de/images/products/mittzon-schreibtisch-sitz-steh-elektrisch-weiss__1210944_pe909896_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Arebos Schreibtisch Computer-Bürotisch 140 x 60 cm",
+        "shop": "otto",
+        "price": 119.9,
+        "image": "https://i.otto.de/i/otto/2c0eb42b-13ab-4462-8e99-ba7ef0efe5dd?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Schreibtisch Arlau",
+        "shop": "hoeffner",
+        "price": 360.9,
+        "image": "https://media.hoeffner.de/medias/small/40351167_2-202602121313.jpg",
+        "size": ""
+       },
+       {
+        "title": "MITTZON Schreibtisch sitz/steh elektrisch schwarz gebeiztes Eschenfurnier/schwarz",
+        "shop": "ikea",
+        "price": 409,
+        "image": "https://www.ikea.com/de/de/images/products/mittzon-schreibtisch-sitz-steh-elektrisch-schwarz-gebeiztes-eschenfurnier-schwarz__1205555_pe907133_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Arebos Schreibtisch Computer-Bürotisch 120 x 60 cm",
+        "shop": "otto",
+        "price": 99.9,
+        "image": "https://i.otto.de/i/otto/5d3f853b-eb48-4009-8524-26ca149606c5?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3950,
+       "calls": 4,
+       "in": 8303,
+       "out": 745,
+       "think": 0
+      },
+      "cost": 0.0043533999999999995
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "MITTZON Schreibtisch sitz/steh elektrisch Birkenfurnier/weiß",
+        "shop": "ikea",
+        "price": 409,
+        "image": "https://www.ikea.com/de/de/images/products/mittzon-schreibtisch-sitz-steh-elektrisch-birkenfurnier-weiss__1205609_pe907167_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "ASSMANN Büromöbel Schreibtisch Y-LINE (120x70cm Schwarz Kollisions-Schutz",
+        "shop": "otto",
+        "price": 359,
+        "image": "https://i.otto.de/i/otto/204aa267-06c8-56ee-925c-47516767b796?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Sitness X Schreibtisch Sitness X Up Table 30",
+        "shop": "hoeffner",
+        "price": 529,
+        "image": "https://media.hoeffner.de/medias/small/11353037_2-202006120919.jpg",
+        "size": ""
+       },
+       {
+        "title": "ASSMANN Büromöbel Schreibtisch Y-LINE Curved (140x70cm Weiß Sand Kollisions-Schutz",
+        "shop": "otto",
+        "price": 359,
+        "image": "https://i.otto.de/i/otto/8d3e1513-4546-5975-bfb9-dfcc60c332c9?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "MITTZON Schreibtisch sitz/steh elektrisch schwarz gebeiztes Eschenfurnier/schwarz",
+        "shop": "ikea",
+        "price": 409,
+        "image": "https://www.ikea.com/de/de/images/products/mittzon-schreibtisch-sitz-steh-elektrisch-schwarz-gebeiztes-eschenfurnier-schwarz__1205555_pe907133_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Schreibtisch Up & Down",
+        "shop": "hoeffner",
+        "price": 249,
+        "image": "https://media.hoeffner.de/medias/small/40351583_1-202611171118.jpg",
+        "size": ""
+       },
+       {
+        "title": "ASSMANN Büromöbel Schreibtisch Y-LINE Curved (120x70cm Weiß Kollisions-Schutz",
+        "shop": "otto",
+        "price": 379,
+        "image": "https://i.otto.de/i/otto/124fb376-9bc7-5123-a285-b090da77eb8f?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "MITTZON Schreibtisch sitz/steh elektrisch Eichenfurnier/schwarz",
+        "shop": "ikea",
+        "price": 409,
+        "image": "https://www.ikea.com/de/de/images/products/mittzon-schreibtisch-sitz-steh-elektrisch-eichenfurnier-schwarz__1205559_pe907136_s5.jpg?f=s",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 4241,
+       "calls": 4,
+       "in": 8328,
+       "out": 760,
+       "think": 0
+      },
+      "cost": 0.003222
+     }
+    }
+   },
+   {
+    "q": "Pendelleuchte Rattan",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "KAPPELAND / HAVSDJUP Hängeleuchte schwarz/Rattan 45 cm",
+        "shop": "ikea",
+        "price": 43.99,
+        "image": "https://www.ikea.com/de/de/images/products/kappeland-havsdjup-haengeleuchte-schwarz-rattan__1200471_pe904980_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Lindby Hängeleuchte Haldor, Rattan, naturfarben, Ø 40 cm",
+        "shop": "lampenwelt",
+        "price": 44.9,
+        "image": "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2FF7B24B86919D%2Fk_1314e27d3d3c47b6c6f85a1b75256acc%3Bw_1600%3Bh_1600%3Bq_70%2F10041806.jpg&feedId=23157&k=ba0ef0093b1d246c4fb21c1a641cff2a347a34a4",
+        "size": ""
+       },
+       {
+        "title": "Rattan-Hängelampe in Birnenform, Ø 30 cm",
+        "shop": "casamoro",
+        "price": 49,
+        "image": "https://cdn.shopify.com/s/files/1/0756/8949/2808/files/rattan-pendelleuchte-birnenfoermig-hauptbild-lp032m-01.jpg?v=1794073002&width=600",
+        "size": ""
+       },
+       {
+        "title": "KAPPELAND / HAVSDJUP Hängeleuchte weiß/Rattan 45 cm",
+        "shop": "ikea",
+        "price": 43.99,
+        "image": "https://www.ikea.com/de/de/images/products/kappeland-havsdjup-haengeleuchte-weiss-rattan__1200470_pe904979_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "HÜBSCH Hängeleuchte Chand, rund, Rattan, naturfarben",
+        "shop": "lampenwelt",
+        "price": 200,
+        "image": "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2F5829871CC24D%2Fk_a5669c99896fdbb0f57d2df8678b43de%3Bw_1600%3Bh_1600%3Bq_70%2F10039566.jpg&feedId=23157&k=569bd80ddde00add13f3256376bf98191d2e6102",
+        "size": ""
+       },
+       {
+        "title": "Rattan-Hängelampe mit flachem Schirm, zwei Größen - S",
+        "shop": "casamoro",
+        "price": 49.9,
+        "image": "https://cdn.shopify.com/s/files/1/0756/8949/2808/files/rattan-pendelleuchte-flach-hauptbild-lp002-s-01.jpg?v=1794071933&width=600",
+        "size": ""
+       },
+       {
+        "title": "KAPPELAND / HAVSDJUP Hängeleuchte weiß/Rattan 29 cm",
+        "shop": "ikea",
+        "price": 38.99,
+        "image": "https://www.ikea.com/de/de/images/products/kappeland-havsdjup-haengeleuchte-weiss-rattan__1200469_pe904978_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "NARRKOLV Hängeleuchte Rattan",
+        "shop": "ikea",
+        "price": 49.99,
+        "image": "https://www.ikea.com/de/de/images/products/narrkolv-haengeleuchte-rattan__1443418_pe987145_s5.jpg?f=s",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 12004,
+       "calls": 4,
+       "in": 8334,
+       "out": 535,
+       "think": 237
+      },
+      "cost": 0.018291
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "Rattan-Hängelampe in Flaschenform, zwei Größen - S",
+        "shop": "casamoro",
+        "price": 79.9,
+        "image": "https://cdn.shopify.com/s/files/1/0756/8949/2808/files/rattan-pendelleuchte-flaschenfoermig-ambiente-lp001s-05.png?v=1794072004&width=600",
+        "size": ""
+       },
+       {
+        "title": "SANDKORN / HAVSDJUP Hängeleuchte Handarbeit Rattan/schwarz",
+        "shop": "ikea",
+        "price": 43.99,
+        "image": "https://www.ikea.com/de/de/images/products/sandkorn-havsdjup-haengeleuchte-handarbeit-rattan-schwarz__1455802_pe992002_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Hängeleuchte Allie, Rattan, Pilzform, naturbraun",
+        "shop": "lampenwelt",
+        "price": 55.9,
+        "image": "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2F9D88C1207367%2Fk_7fc90702edb983d8e87a2db5dd0ed49f%3Bw_1600%3Bh_1600%3Bq_70%2F10031345.jpg&feedId=23157&k=c60b78e7f671df7176079adedee336b7ac7a79c2",
+        "size": ""
+       },
+       {
+        "title": "Rattan-Hängelampe mit Nestschirm, zwei Größen - S",
+        "shop": "casamoro",
+        "price": 69.9,
+        "image": "https://cdn.shopify.com/s/files/1/0756/8949/2808/files/rattan-pendelleuchte-nestfoermig-beleuchtet-lp004-s-04.jpg?v=1794072102&width=600",
+        "size": ""
+       },
+       {
+        "title": "Nettlife Pendelleuchte Esstisch Rattan 150cm E27 1 flammig Retro Hängeleuchte Boho",
+        "shop": "otto",
+        "price": 43.99,
+        "image": "https://i.otto.de/i/otto/6e00ae4d-3ac9-48ac-bc6a-df8fc2b6fa29?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "KAPPELAND / HAVSDJUP Hängeleuchte weiß/Rattan 45 cm",
+        "shop": "ikea",
+        "price": 43.99,
+        "image": "https://www.ikea.com/de/de/images/products/kappeland-havsdjup-haengeleuchte-weiss-rattan__1200470_pe904979_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Casa Moro Deckenleuchten Hängeleuchte Rattan Wohnzimmer Esszimmer Pendelleuchte Boho handm",
+        "shop": "otto",
+        "price": 69.9,
+        "image": "https://i.otto.de/i/otto/89538ca2-60a6-528d-9e28-eebeb4a36c7c?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "HÜBSCH Hängeleuchte Chand, rund, Rattan, naturfarben",
+        "shop": "lampenwelt",
+        "price": 200,
+        "image": "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2F5829871CC24D%2Fk_a5669c99896fdbb0f57d2df8678b43de%3Bw_1600%3Bh_1600%3Bq_70%2F10039566.jpg&feedId=23157&k=569bd80ddde00add13f3256376bf98191d2e6102",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 5553,
+       "calls": 4,
+       "in": 8325,
+       "out": 721,
+       "think": 0
+      },
+      "cost": 0.0043
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "SANDKORN / HAVSDJUP Hängeleuchte Handarbeit Rattan/schwarz",
+        "shop": "ikea",
+        "price": 43.99,
+        "image": "https://www.ikea.com/de/de/images/products/sandkorn-havsdjup-haengeleuchte-handarbeit-rattan-schwarz__1455802_pe992002_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Hängeleuchte Allie, Rattan, Pilzform, naturbraun",
+        "shop": "lampenwelt",
+        "price": 55.9,
+        "image": "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2F9D88C1207367%2Fk_7fc90702edb983d8e87a2db5dd0ed49f%3Bw_1600%3Bh_1600%3Bq_70%2F10031345.jpg&feedId=23157&k=c60b78e7f671df7176079adedee336b7ac7a79c2",
+        "size": ""
+       },
+       {
+        "title": "Rattan-Hängelampe in Spiralform, Ø 25 cm",
+        "shop": "casamoro",
+        "price": 53,
+        "image": "https://cdn.shopify.com/s/files/1/0756/8949/2808/files/rattan-pendelleuchte-spiralfoermig-hauptbild-lp028m-01.jpg?v=1794072779&width=600",
+        "size": ""
+       },
+       {
+        "title": "Nettlife Pendelleuchte Esstisch Rattan 150cm E27 1 flammig Retro Hängeleuchte Boho",
+        "shop": "otto",
+        "price": 43.99,
+        "image": "https://i.otto.de/i/otto/6e00ae4d-3ac9-48ac-bc6a-df8fc2b6fa29?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "KHG Pendelleuchte 1-flammig Bambus geflochten groß",
+        "shop": "hoeffner",
+        "price": 84.99,
+        "image": "https://media.hoeffner.de/medias/small/11688642_3-202309291236.jpg",
+        "size": ""
+       },
+       {
+        "title": "KAPPELAND / HAVSDJUP Hängeleuchte schwarz/Rattan 45 cm",
+        "shop": "ikea",
+        "price": 43.99,
+        "image": "https://www.ikea.com/de/de/images/products/kappeland-havsdjup-haengeleuchte-schwarz-rattan__1200471_pe904980_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Casa Moro Deckenleuchten Hängeleuchte Rattan Wohnzimmer Esszimmer Pendelleuchte Boho handm",
+        "shop": "otto",
+        "price": 69.9,
+        "image": "https://i.otto.de/i/otto/89538ca2-60a6-528d-9e28-eebeb4a36c7c?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "HÜBSCH Hängeleuchte Chand, rund, Rattan, naturfarben",
+        "shop": "lampenwelt",
+        "price": 200,
+        "image": "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2F5829871CC24D%2Fk_a5669c99896fdbb0f57d2df8678b43de%3Bw_1600%3Bh_1600%3Bq_70%2F10039566.jpg&feedId=23157&k=569bd80ddde00add13f3256376bf98191d2e6102",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 4738,
+       "calls": 4,
+       "in": 8336,
+       "out": 750,
+       "think": 0
+      },
+      "cost": 0.003209
+     }
+    }
+   },
+   {
+    "q": "TV Board Eiche 180 cm",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "Lowboard Torsby",
+        "shop": "hoeffner",
+        "price": 310,
+        "image": "https://media.hoeffner.de/medias/small/40347173_1-202609040820.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Brandloop Lowboard Brandloop Schwebendes TV-Möbel 180 cm",
+        "shop": "otto",
+        "price": 128.9,
+        "image": "https://i.otto.de/i/otto/f4b8b957-9d28-5a7f-8997-10ba4216d110?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Gray & Jones TV-Lowboard Black Coast One",
+        "shop": "hoeffner",
+        "price": 565.18,
+        "image": "https://media.hoeffner.de/medias/small/13231492_6-202510221013.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "TV-Lowboard Lovon",
+        "shop": "hoeffner",
+        "price": 219,
+        "image": "https://media.hoeffner.de/medias/small/40343652_1-202502182357.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Lowboard",
+        "shop": "otto",
+        "price": 113.39,
+        "image": "https://i.otto.de/i/otto/40ea4806-9489-5d4a-9a2d-837bad125bcd?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Skye Decor TV-Board Japandi Lowen (Packung",
+        "shop": "otto",
+        "price": 289.99,
+        "image": "https://i.otto.de/i/otto/378a88d1-51b2-4959-aa5a-6a89376b3ed0?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Selsey TV-Schrank Cabby TV-Lowboard Cabby",
+        "shop": "otto",
+        "price": 175.99,
+        "image": "https://i.otto.de/i/otto/e5b02047-9ac0-5c33-a3cf-85410344d78f?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "TV-Lowboard Freddy",
+        "shop": "hoeffner",
+        "price": 299,
+        "image": "https://media.hoeffner.de/medias/small/11239790_4-202605121004.jpg",
+        "size": "fit"
+       }
+      ],
+      "note": "Alle Treffer passen zu den Maßen (180 cm).",
+      "n": 11,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 10508,
+       "calls": 4,
+       "in": 8677,
+       "out": 536,
+       "think": 528
+      },
+      "cost": 0.0209955
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "TV-Lowboard Lovon",
+        "shop": "hoeffner",
+        "price": 219,
+        "image": "https://media.hoeffner.de/medias/small/40343652_1-202502182357.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Brandloop Lowboard Brandloop Schwebendes TV-Möbel 180 cm",
+        "shop": "otto",
+        "price": 128.9,
+        "image": "https://i.otto.de/i/otto/f4b8b957-9d28-5a7f-8997-10ba4216d110?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Lowboard Torsby",
+        "shop": "hoeffner",
+        "price": 310,
+        "image": "https://media.hoeffner.de/medias/small/40347173_1-202609040820.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Lowboard Uriel",
+        "shop": "otto",
+        "price": 239,
+        "image": "https://i.otto.de/i/otto/e07672af-6c71-4832-a025-ab5d7ee986b0?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "BESTÅ TV-Bank mit Türen Eicheneff wlas/Lappviken Eicheneff wlas",
+        "shop": "ikea",
+        "price": 215,
+        "image": "https://www.ikea.com/de/de/images/products/besta-tv-bank-mit-tueren-eicheneff-wlas-lappviken-eicheneff-wlas__1420496_pe977300_s5.jpg?f=s",
+        "size": "unknown"
+       },
+       {
+        "title": "TV-Board aus Massivholz Calatria",
+        "shop": "hoeffner",
+        "price": 299,
+        "image": "https://media.hoeffner.de/medias/small/13231488_5-202605121045.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Lowboard",
+        "shop": "otto",
+        "price": 113.39,
+        "image": "https://i.otto.de/i/otto/40ea4806-9489-5d4a-9a2d-837bad125bcd?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Selsey TV-Schrank Cabby TV-Lowboard Cabby",
+        "shop": "otto",
+        "price": 175.99,
+        "image": "https://i.otto.de/i/otto/e5b02047-9ac0-5c33-a3cf-85410344d78f?w=600&h=600",
+        "size": "fit"
+       }
+      ],
+      "note": "Auf die Maße geachtet (180 cm). Nicht jeder Shop nennt Maße, bitte beim Shop prüfen.",
+      "n": 13,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 5718,
+       "calls": 4,
+       "in": 8601,
+       "out": 748,
+       "think": 0
+      },
+      "cost": 0.004450299999999999
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "Lowboard Ribe,180cm breit",
+        "shop": "otto",
+        "price": 309.99,
+        "image": "https://i.otto.de/i/otto/06ab4b9c-038a-512a-8355-a8ab425136e8?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "BESTÅ TV-Bank mit Türen Eicheneff wlas/Lappviken Eicheneff wlas",
+        "shop": "ikea",
+        "price": 215,
+        "image": "https://www.ikea.com/de/de/images/products/besta-tv-bank-mit-tueren-eicheneff-wlas-lappviken-eicheneff-wlas__1420496_pe977300_s5.jpg?f=s",
+        "size": "unknown"
+       },
+       {
+        "title": "Lowboard Torsby",
+        "shop": "hoeffner",
+        "price": 310,
+        "image": "https://media.hoeffner.de/medias/small/40347173_1-202609040820.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Lowboard",
+        "shop": "otto",
+        "price": 113.39,
+        "image": "https://i.otto.de/i/otto/40ea4806-9489-5d4a-9a2d-837bad125bcd?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Brandloop Lowboard Brandloop Schwebendes TV-Möbel 180 cm",
+        "shop": "otto",
+        "price": 128.9,
+        "image": "https://i.otto.de/i/otto/f4b8b957-9d28-5a7f-8997-10ba4216d110?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Selsey TV-Schrank Cabby TV-Lowboard Cabby",
+        "shop": "otto",
+        "price": 175.99,
+        "image": "https://i.otto.de/i/otto/e5b02047-9ac0-5c33-a3cf-85410344d78f?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "TV-Lowboard Lovon",
+        "shop": "hoeffner",
+        "price": 219,
+        "image": "https://media.hoeffner.de/medias/small/40343652_1-202502182357.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Lowboard Uriel",
+        "shop": "otto",
+        "price": 239,
+        "image": "https://i.otto.de/i/otto/e07672af-6c71-4832-a025-ab5d7ee986b0?w=600&h=600",
+        "size": "fit"
+       }
+      ],
+      "note": "Auf die Maße geachtet (180 cm). Nicht jeder Shop nennt Maße, bitte beim Shop prüfen.",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 3968,
+       "calls": 4,
+       "in": 8605,
+       "out": 606,
+       "think": 0
+      },
+      "cost": 0.00306025
+     }
+    }
+   },
+   {
+    "q": "Bouclé Sofa creme",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "KAWOLA 3-Sitzer RADA",
+        "shop": "otto",
+        "price": 990,
+        "image": "https://i.otto.de/i/otto/8c564ff7-10fb-559b-a050-922f16deb159?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Massivart® Ecksofa weicher Bouclé creme 308 cm / elektr. Sitztiefenverstellung »HUGO«",
+        "shop": "otto",
+        "price": 1639.99,
+        "image": "https://i.otto.de/i/otto/6a4f2d6d-aed2-4018-b80a-145daef5fea5?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "3-Sitzer ATELIER 230cm beige-Bouclébezug",
+        "shop": "otto",
+        "price": 599.95,
+        "image": "https://i.otto.de/i/otto/02df51bb-4a4b-51f8-acdb-4d2e851a0db1?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "MOEBLO Sofa Fluffy aus Bouclé mit Schlaffunktion und Bettkasten",
+        "shop": "otto",
+        "price": 699,
+        "image": "https://i.otto.de/i/otto/b756ffb3-3abc-4078-9180-f1acb473521e?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "skølm Sofa Loki aus Teddy-Bouclé-Stoff",
+        "shop": "otto",
+        "price": 449.99,
+        "image": "https://i.otto.de/i/otto/268cc037-300d-5298-8dd9-d4ca73ea1b26?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "PROMETO Möbel Ecksofa Cento Couch L-Form,Sofa Links/Rechts Teddy-Bouclé",
+        "shop": "otto",
+        "price": 890,
+        "image": "https://i.otto.de/i/otto/4f2d5d9f-68b9-4dfc-993b-5204e668d194?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "SALTSJÖBADEN 3er-Sofa mit Récamiere Vittangi hellbeige/weiß",
+        "shop": "ikea",
+        "price": 649,
+        "image": "https://www.ikea.com/de/de/images/products/saltsjoebaden-3er-sofa-mit-recamiere-vittangi-hellbeige-weiss__1576582_pe1032559_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Sofa Sofa Premium Design-Wohnlandschaft \"Wolkenkomfort\" Bouclé-Edition",
+        "shop": "otto",
+        "price": 4180,
+        "image": "https://i.otto.de/i/otto/cafef731-d8cc-44fb-b466-b20f0993612e?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 15,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 13355,
+       "calls": 7,
+       "in": 15819,
+       "out": 880,
+       "think": 344
+      },
+      "cost": 0.0329085
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "skølm Sofa Loki aus Teddy-Bouclé-Stoff",
+        "shop": "otto",
+        "price": 449.99,
+        "image": "https://i.otto.de/i/otto/268cc037-300d-5298-8dd9-d4ca73ea1b26?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Big-Sofa ATELIER L 330cm beige Bouclé",
+        "shop": "otto",
+        "price": 599.95,
+        "image": "https://i.otto.de/i/otto/d0e4f6c6-ccac-51ac-b2b1-c1c00ecc71bc?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "MOEBLO Sofa Fluffy aus Bouclé mit Schlaffunktion und Bettkasten",
+        "shop": "otto",
+        "price": 699,
+        "image": "https://i.otto.de/i/otto/b756ffb3-3abc-4078-9180-f1acb473521e?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "PROMETO Möbel Ecksofa Cento Couch L-Form,Sofa Links/Rechts Teddy-Bouclé",
+        "shop": "otto",
+        "price": 890,
+        "image": "https://i.otto.de/i/otto/4f2d5d9f-68b9-4dfc-993b-5204e668d194?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "S-Style Möbel 3-Sitzer Sofa Leif mit Holzfüßen im skandinavischen Stil aus Boucle-Stoff",
+        "shop": "otto",
+        "price": 509.99,
+        "image": "https://i.otto.de/i/otto/192789f0-8aac-48c5-8328-6dcb8540b10a?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "3-Sitzer ATELIER 230cm beige-Bouclébezug",
+        "shop": "otto",
+        "price": 599.95,
+        "image": "https://i.otto.de/i/otto/02df51bb-4a4b-51f8-acdb-4d2e851a0db1?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "SALTSJÖBADEN 3er-Sofa mit Récamiere Vittangi hellbeige/weiß",
+        "shop": "ikea",
+        "price": 649,
+        "image": "https://www.ikea.com/de/de/images/products/saltsjoebaden-3er-sofa-mit-recamiere-vittangi-hellbeige-weiss__1576582_pe1032559_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Ecksofa Zeus-L 253 cm breit",
+        "shop": "otto",
+        "price": 1099.99,
+        "image": "https://i.otto.de/i/otto/72f5666d-2d1f-5fad-ad1d-9fc08705c82e?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 10,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3813,
+       "calls": 4,
+       "in": 8275,
+       "out": 651,
+       "think": 0
+      },
+      "cost": 0.00411
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "MOEBLO Sofa Fluffy aus Bouclé mit Schlaffunktion und Bettkasten",
+        "shop": "otto",
+        "price": 699,
+        "image": "https://i.otto.de/i/otto/b756ffb3-3abc-4078-9180-f1acb473521e?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "skølm Sofa Loki aus Teddy-Bouclé-Stoff",
+        "shop": "otto",
+        "price": 449.99,
+        "image": "https://i.otto.de/i/otto/268cc037-300d-5298-8dd9-d4ca73ea1b26?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "PROMETO Möbel Ecksofa Cento Couch L-Form,Sofa Links/Rechts Teddy-Bouclé",
+        "shop": "otto",
+        "price": 890,
+        "image": "https://i.otto.de/i/otto/4f2d5d9f-68b9-4dfc-993b-5204e668d194?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Massivart® Ecksofa weicher Bouclé creme 308 cm / elektr. Sitztiefenverstellung »HUGO«",
+        "shop": "otto",
+        "price": 1639.99,
+        "image": "https://i.otto.de/i/otto/6a4f2d6d-aed2-4018-b80a-145daef5fea5?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "3-Sitzer ATELIER 230cm beige-Bouclébezug",
+        "shop": "otto",
+        "price": 599.95,
+        "image": "https://i.otto.de/i/otto/02df51bb-4a4b-51f8-acdb-4d2e851a0db1?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Ecksofa Zeus-L 253 cm breit",
+        "shop": "otto",
+        "price": 1099.99,
+        "image": "https://i.otto.de/i/otto/72f5666d-2d1f-5fad-ad1d-9fc08705c82e?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Ecksofa Amici L-Form",
+        "shop": "otto",
+        "price": 1020.08,
+        "image": "https://i.otto.de/i/otto/1f16b013-fd47-5555-86c0-3cf7a70b0dc3?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "S-Style Möbel 3-Sitzer Sofa Leif mit Holzfüßen im skandinavischen Stil aus Boucle-Stoff",
+        "shop": "otto",
+        "price": 509.99,
+        "image": "https://i.otto.de/i/otto/192789f0-8aac-48c5-8328-6dcb8540b10a?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 9,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 8149,
+       "calls": 7,
+       "in": 15875,
+       "out": 1179,
+       "think": 0
+      },
+      "cost": 0.00573725
+     }
+    }
+   },
+   {
+    "q": "Spiegel rund gold",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "LINDBYN Spiegel goldfarben 50 cm",
+        "shop": "ikea",
+        "price": 24.99,
+        "image": "https://www.ikea.com/de/de/images/products/lindbyn-spiegel-goldfarben__1374975_pe960158_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Spiegel Wandspiegel Addrik",
+        "shop": "otto",
+        "price": 44.99,
+        "image": "https://i.otto.de/i/otto/ed443f5c-d263-55ae-bd64-0ad0faf7db44?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Roomers Spiegel Pannone",
+        "shop": "hoeffner",
+        "price": 92.19,
+        "image": "https://media.hoeffner.de/medias/small/40362146_4-202505131007.jpg",
+        "size": ""
+       },
+       {
+        "title": "LINDBYN Spiegel goldfarben 80 cm",
+        "shop": "ikea",
+        "price": 49.99,
+        "image": "https://www.ikea.com/de/de/images/products/lindbyn-spiegel-goldfarben__0956625_pe804720_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Atmosphera Créateur dintérieur Wandspiegel Spiegel mit goldenem Metallrahmen MILDA",
+        "shop": "otto",
+        "price": 129.99,
+        "image": "https://i.otto.de/i/otto/50071940-60f1-5cb2-a596-9d1cbb1e0f96?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Spiegel 91 cm Shine",
+        "shop": "hoeffner",
+        "price": 250.9,
+        "image": "https://media.hoeffner.de/medias/small/12362643_4-202411061249.jpg",
+        "size": ""
+       },
+       {
+        "title": "Wandspiegel Dekospiegel Badezimmerspiegel (Set",
+        "shop": "otto",
+        "price": 39,
+        "image": "https://i.otto.de/i/otto/1f889b41-14ed-42fe-9bec-1f1eb105db59?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Wandspiegel runder Multi Spiegel 5 Wohnzimmerspiegel Badezimmerspiegel (5 verschiedene Grö",
+        "shop": "otto",
+        "price": 30.99,
+        "image": "https://i.otto.de/i/otto/5289fc4d-ca2d-589e-9496-d05d81e15bc6?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 8,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 6766,
+       "calls": 4,
+       "in": 8154,
+       "out": 507,
+       "think": 0
+      },
+      "cost": 0.0160335
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "LINDBYN Spiegel goldfarben 50 cm",
+        "shop": "ikea",
+        "price": 24.99,
+        "image": "https://www.ikea.com/de/de/images/products/lindbyn-spiegel-goldfarben__1374975_pe960158_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Spiegel Wandspiegel Addrik",
+        "shop": "otto",
+        "price": 44.99,
+        "image": "https://i.otto.de/i/otto/ed443f5c-d263-55ae-bd64-0ad0faf7db44?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Roomers Spiegel Pannone",
+        "shop": "hoeffner",
+        "price": 92.19,
+        "image": "https://media.hoeffner.de/medias/small/40362146_4-202505131007.jpg",
+        "size": ""
+       },
+       {
+        "title": "CLP Wandspiegel Elsie rund mit schmalem Aluminiumrahmen in 4 Größen (1-St)",
+        "shop": "otto",
+        "price": 29.9,
+        "image": "https://i.otto.de/i/otto/e0900309-3187-5288-a12a-2119eeae0615?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "LINDBYN Spiegel goldfarben 80 cm",
+        "shop": "ikea",
+        "price": 49.99,
+        "image": "https://www.ikea.com/de/de/images/products/lindbyn-spiegel-goldfarben__0956625_pe804720_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Woltu Spiegel (1-St)",
+        "shop": "otto",
+        "price": 21.22,
+        "image": "https://i.otto.de/i/otto/5490e5b6-aec8-44ff-a2bd-6765bfb2c0ca?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "riess-ambiente Wandspiegel PORTRAIT 50cm gold (Einzelartikel",
+        "shop": "otto",
+        "price": 49.95,
+        "image": "https://i.otto.de/i/otto/807703ce-de26-53c6-a164-a7a57d61f194?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Atmosphera Créateur dintérieur Wandspiegel Spiegel mit goldenem Metallrahmen MILDA",
+        "shop": "otto",
+        "price": 129.99,
+        "image": "https://i.otto.de/i/otto/50071940-60f1-5cb2-a596-9d1cbb1e0f96?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 11,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3388,
+       "calls": 4,
+       "in": 8145,
+       "out": 640,
+       "think": 0
+      },
+      "cost": 0.0040435
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "LINDBYN Spiegel goldfarben 50 cm",
+        "shop": "ikea",
+        "price": 24.99,
+        "image": "https://www.ikea.com/de/de/images/products/lindbyn-spiegel-goldfarben__1374975_pe960158_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Spiegel Wandspiegel Addrik",
+        "shop": "otto",
+        "price": 44.99,
+        "image": "https://i.otto.de/i/otto/ed443f5c-d263-55ae-bd64-0ad0faf7db44?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Spiegel 91 cm Shine",
+        "shop": "hoeffner",
+        "price": 250.9,
+        "image": "https://media.hoeffner.de/medias/small/12362643_4-202411061249.jpg",
+        "size": ""
+       },
+       {
+        "title": "SONGMICS Wandspiegel Spiegel rund",
+        "shop": "otto",
+        "price": 33.99,
+        "image": "https://i.otto.de/i/otto/5d03ae2a-706a-491e-9807-c5062824758c?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "LINDBYN Spiegel goldfarben 80 cm",
+        "shop": "ikea",
+        "price": 49.99,
+        "image": "https://www.ikea.com/de/de/images/products/lindbyn-spiegel-goldfarben__0956625_pe804720_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Roomers Spiegel Pannone",
+        "shop": "hoeffner",
+        "price": 92.19,
+        "image": "https://media.hoeffner.de/medias/small/40362146_4-202505131007.jpg",
+        "size": ""
+       },
+       {
+        "title": "Woltu Spiegel (1-St)",
+        "shop": "otto",
+        "price": 21.22,
+        "image": "https://i.otto.de/i/otto/5490e5b6-aec8-44ff-a2bd-6765bfb2c0ca?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Atmosphera Créateur dintérieur Wandspiegel Spiegel mit goldenem Metallrahmen MILDA",
+        "shop": "otto",
+        "price": 129.99,
+        "image": "https://i.otto.de/i/otto/50071940-60f1-5cb2-a596-9d1cbb1e0f96?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 10,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 3892,
+       "calls": 4,
+       "in": 8134,
+       "out": 737,
+       "think": 0
+      },
+      "cost": 0.003139
+     }
+    }
+   },
+   {
+    "q": "Bücherregal schmal 60 cm",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "Standregal Mathea",
+        "shop": "hoeffner",
+        "price": 74.5,
+        "image": "https://media.hoeffner.de/medias/small/40346084_4-202509081511.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Homfa Bücherregal Hochschrank Standregal Bücherschrank Raumteiler",
+        "shop": "otto",
+        "price": 169.99,
+        "image": "https://i.otto.de/i/otto/74bb8395-eb51-4b54-a7bd-2dd58450d362?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Standregal Jamaro",
+        "shop": "hoeffner",
+        "price": 109.47,
+        "image": "https://media.hoeffner.de/medias/small/12119210_4-202210181240.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Standregal Holly",
+        "shop": "hoeffner",
+        "price": 227.85,
+        "image": "https://media.hoeffner.de/medias/small/40150689_3-202604220912.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "COSTWAY Bücherregal",
+        "shop": "otto",
+        "price": 72.99,
+        "image": "https://i.otto.de/i/otto/a8b16f7b-c6ba-52ac-8e49-9b79ee9b061e?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Standregal Schaltino",
+        "shop": "hoeffner",
+        "price": 89.9,
+        "image": "https://media.hoeffner.de/medias/small/40341656_2-202605221256.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "VASAGLE Bücherregal Standregal",
+        "shop": "otto",
+        "price": 72.99,
+        "image": "https://i.otto.de/i/otto/ab4179c0-e7b8-45b9-8487-e2a67d1f7f3f?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Standregal Wotino",
+        "shop": "hoeffner",
+        "price": 83.9,
+        "image": "https://media.hoeffner.de/medias/small/40341452_2-202512161136.jpg",
+        "size": "fit"
+       }
+      ],
+      "note": "Auf die Maße geachtet (60 cm). Nicht jeder Shop nennt Maße, bitte beim Shop prüfen.",
+      "n": 14,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 6707,
+       "calls": 4,
+       "in": 8629,
+       "out": 509,
+       "think": 0
+      },
+      "cost": 0.016761
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "Standregal Holly",
+        "shop": "hoeffner",
+        "price": 227.85,
+        "image": "https://media.hoeffner.de/medias/small/40150689_3-202604220912.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Homfa Bücherregal Hochschrank Standregal Bücherschrank Raumteiler",
+        "shop": "otto",
+        "price": 169.99,
+        "image": "https://i.otto.de/i/otto/74bb8395-eb51-4b54-a7bd-2dd58450d362?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Standregal Mathea",
+        "shop": "hoeffner",
+        "price": 74.5,
+        "image": "https://media.hoeffner.de/medias/small/40346084_4-202509081511.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "COSTWAY Bücherregal",
+        "shop": "otto",
+        "price": 66.99,
+        "image": "https://i.otto.de/i/otto/b611a98c-a038-4b66-a3d3-bac472d72065?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "HOMCOM Bücherregal Industrielles Büroregal mit Metallrahmen",
+        "shop": "otto",
+        "price": 79.9,
+        "image": "https://i.otto.de/i/otto/26f01f22-5f74-586e-94df-1790a69ea184?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Standregal Jamaro",
+        "shop": "hoeffner",
+        "price": 109.47,
+        "image": "https://media.hoeffner.de/medias/small/12119210_4-202210181240.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "VASAGLE Bücherregal Standregal",
+        "shop": "otto",
+        "price": 72.99,
+        "image": "https://i.otto.de/i/otto/ab4179c0-e7b8-45b9-8487-e2a67d1f7f3f?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Standregal Wotino",
+        "shop": "hoeffner",
+        "price": 83.9,
+        "image": "https://media.hoeffner.de/medias/small/40341452_2-202512161136.jpg",
+        "size": "fit"
+       }
+      ],
+      "note": "Alle Treffer passen zu den Maßen (60 cm).",
+      "n": 12,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 4309,
+       "calls": 4,
+       "in": 8659,
+       "out": 732,
+       "think": 0
+      },
+      "cost": 0.0044277
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "Standregal Wotino",
+        "shop": "hoeffner",
+        "price": 83.9,
+        "image": "https://media.hoeffner.de/medias/small/40341452_2-202512161136.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Bücherregal Lumo 60 cm breit Regal mit 3",
+        "shop": "otto",
+        "price": 54.99,
+        "image": "https://i.otto.de/i/otto/b7116f60-81a3-4b09-8830-ad206f54fbbf?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Regal Queens",
+        "shop": "hoeffner",
+        "price": 282.33,
+        "image": "https://media.hoeffner.de/medias/small/12348079_4-202211292241.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Regal Barnet",
+        "shop": "hoeffner",
+        "price": 69,
+        "image": "https://media.hoeffner.de/medias/small/40345504_4-202507091313.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "COSTWAY Bücherregal",
+        "shop": "otto",
+        "price": 66.99,
+        "image": "https://i.otto.de/i/otto/b611a98c-a038-4b66-a3d3-bac472d72065?w=600&h=600",
+        "size": "fit"
+       },
+       {
+        "title": "Standregal Blina",
+        "shop": "hoeffner",
+        "price": 56.9,
+        "image": "https://media.hoeffner.de/medias/small/40341453_1-202512161127.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Standregal Bently",
+        "shop": "hoeffner",
+        "price": 59,
+        "image": "https://media.hoeffner.de/medias/small/40344454_9-202506161116.jpg",
+        "size": "fit"
+       },
+       {
+        "title": "Regal Neo",
+        "shop": "hoeffner",
+        "price": 193.28,
+        "image": "https://media.hoeffner.de/medias/small/13348958_3-202204061258.jpg",
+        "size": "fit"
+       }
+      ],
+      "note": "Alle Treffer passen zu den Maßen (60 cm).",
+      "n": 10,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 9512,
+       "calls": 4,
+       "in": 8534,
+       "out": 665,
+       "think": 0
+      },
+      "cost": 0.003131
+     }
+    }
+   },
+   {
+    "q": "Esszimmerstühle Samt grau",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "FUROKOY Esszimmerstuhl 4er Set Esszimmerstuhl Küchenstuhl Polsterstuhl (4 St)",
+        "shop": "otto",
+        "price": 145.99,
+        "image": "https://i.otto.de/i/otto/975b2045-f1ed-47a2-82c8-49dcf34e449f?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Albatros International Esszimmerstuhl Esszimmer Stühle 2 er Set SALO",
+        "shop": "otto",
+        "price": 107.89,
+        "image": "https://i.otto.de/i/otto/b38ba49c-4348-52b4-b083-85015f52cdbc?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "KAWOLA Esszimmerstuhl JADA Polsterstuhl",
+        "shop": "otto",
+        "price": 98,
+        "image": "https://i.otto.de/i/otto/772a097b-42c4-5703-b3d6-f445e9f98fa0?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "HOMAVO Esszimmerstuhl Stuhlset",
+        "shop": "otto",
+        "price": 157.98,
+        "image": "https://i.otto.de/i/otto/38aade81-d18b-435d-8d44-3e2a9720796e?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Esszimmerstuhl Sessel Polsterstuhl mit Armlehne",
+        "shop": "otto",
+        "price": 114.9,
+        "image": "https://i.otto.de/i/otto/fd1cf4ee-18c3-5892-9c67-fffdfc28548b?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Esszimmerstuhl 4er-Set Antibes",
+        "shop": "hoeffner",
+        "price": 172,
+        "image": "https://media.hoeffner.de/medias/small/50305968_1-202507291648.jpg",
+        "size": ""
+       },
+       {
+        "title": "dasmöbelwerk Stuhl Esszimmerstuhl Liv Flechtoptik Samt Grau Armlehnenstuhl Designerstuhl",
+        "shop": "otto",
+        "price": 99.9,
+        "image": "https://i.otto.de/i/otto/5e4aaa66-9a3d-5d42-9abc-fcee314faed1?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Hoolamyie Esszimmerstuhl Stuhlset",
+        "shop": "otto",
+        "price": 175.99,
+        "image": "https://i.otto.de/i/otto/34855663-19f2-4787-b34e-15365a98ffb3?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 9,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 9343,
+       "calls": 4,
+       "in": 8310,
+       "out": 527,
+       "think": 0
+      },
+      "cost": 0.0164175
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "KAWOLA Esszimmerstuhl JADA Polsterstuhl",
+        "shop": "otto",
+        "price": 98,
+        "image": "https://i.otto.de/i/otto/772a097b-42c4-5703-b3d6-f445e9f98fa0?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "HawthyHome Esszimmerstuhl Samtgepolsterter Stuhl mit Rückenlehne",
+        "shop": "otto",
+        "price": 110.99,
+        "image": "https://i.otto.de/i/otto/f51a04ae-dcbf-43d3-8dc6-e503c9ac3d66?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Woltu Polsterstuhl (2 St)",
+        "shop": "otto",
+        "price": 159.99,
+        "image": "https://i.otto.de/i/otto/393fe1a6-cf30-4fef-85c7-02e1191e2e6f?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Esszimmerstuhl 4er-Set Antibes",
+        "shop": "hoeffner",
+        "price": 172,
+        "image": "https://media.hoeffner.de/medias/small/50305968_1-202507291648.jpg",
+        "size": ""
+       },
+       {
+        "title": "Woodford Esszimmerstuhl mit Massivholzgestell Menda",
+        "shop": "hoeffner",
+        "price": 156.62,
+        "image": "https://media.hoeffner.de/medias/small/15304131_1-202611200826.jpg",
+        "size": ""
+       },
+       {
+        "title": "Stuhl Esszimmerstuhl ergonomisch & gepolstert Esstischstuhl mit Rückenlehnen (4 St)",
+        "shop": "otto",
+        "price": 229.99,
+        "image": "https://i.otto.de/i/otto/3ac373a0-329f-508b-bff4-69dc2efd67a5?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Stuhl Esszimmerstuhl mit Rücken- und Armlehnen",
+        "shop": "otto",
+        "price": 303.99,
+        "image": "https://i.otto.de/i/otto/ff9bbfca-6684-54cf-b412-bd18dd04f427?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Woodford Esszimmerstuhl im 2er Set Messena",
+        "shop": "hoeffner",
+        "price": 250.9,
+        "image": "https://media.hoeffner.de/medias/small/15304059_1-202611181027.jpg",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 9,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 5012,
+       "calls": 4,
+       "in": 8297,
+       "out": 724,
+       "think": 0
+      },
+      "cost": 0.0042991
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "KAWOLA Esszimmerstuhl JADA Polsterstuhl",
+        "shop": "otto",
+        "price": 98,
+        "image": "https://i.otto.de/i/otto/772a097b-42c4-5703-b3d6-f445e9f98fa0?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "smart Stuhl Tamix 1",
+        "shop": "hoeffner",
+        "price": 101.62,
+        "image": "https://media.hoeffner.de/medias/small/15304387_7-202202071235.jpg",
+        "size": ""
+       },
+       {
+        "title": "FUROKOY Esszimmerstuhl 4er Set Esszimmerstuhl Küchenstuhl Polsterstuhl (4 St)",
+        "shop": "otto",
+        "price": 145.99,
+        "image": "https://i.otto.de/i/otto/975b2045-f1ed-47a2-82c8-49dcf34e449f?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Stuhl Fritz",
+        "shop": "hoeffner",
+        "price": 88.52,
+        "image": "https://media.hoeffner.de/medias/small/40309386_3-202508181107.jpg",
+        "size": ""
+       },
+       {
+        "title": "HawthyHome Esszimmerstuhl Samtgepolsterter Stuhl mit Rückenlehne",
+        "shop": "otto",
+        "price": 110.99,
+        "image": "https://i.otto.de/i/otto/f51a04ae-dcbf-43d3-8dc6-e503c9ac3d66?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Stuhl Esszimmerstuhl mit Rücken- und Armlehnen",
+        "shop": "otto",
+        "price": 303.99,
+        "image": "https://i.otto.de/i/otto/ff9bbfca-6684-54cf-b412-bd18dd04f427?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Stuhl Alfredo",
+        "shop": "hoeffner",
+        "price": 86.43,
+        "image": "https://media.hoeffner.de/medias/small/40305878_2-202409122250.jpg",
+        "size": ""
+       },
+       {
+        "title": "HOMAVO Esszimmerstuhl Stuhlset",
+        "shop": "otto",
+        "price": 157.98,
+        "image": "https://i.otto.de/i/otto/38aade81-d18b-435d-8d44-3e2a9720796e?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 9,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 4150,
+       "calls": 4,
+       "in": 8268,
+       "out": 734,
+       "think": 0
+      },
+      "cost": 0.003168
+     }
+    }
+   },
+   {
+    "q": "gemütliches Sofa für kleines Wohnzimmer unter 500 €",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "GULLVALLA 2er-Sofa Silkeryd graugrün",
+        "shop": "ikea",
+        "price": 249,
+        "image": "https://www.ikea.com/de/de/images/products/gullvalla-2er-sofa-silkeryd-graugruen__1576773_pe1032703_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "VINGLI 2-Sitzer Sofa klein",
+        "shop": "otto",
+        "price": 182.99,
+        "image": "https://i.otto.de/i/otto/ebc5d76d-4404-4413-a44c-424e8ddd8b29?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Sofa Quinn",
+        "shop": "hoeffner",
+        "price": 249,
+        "image": "https://media.hoeffner.de/medias/small/50402247_2-202610291115.jpg",
+        "size": ""
+       },
+       {
+        "title": "SALTSJÖBADEN 2er-Sofa Tonerud grau",
+        "shop": "ikea",
+        "price": 349,
+        "image": "https://www.ikea.com/de/de/images/products/saltsjoebaden-2er-sofa-tonerud-grau__1578253_pe1033917_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Merax 2-Sitzer Doppelsofa mit dicken Kissen",
+        "shop": "otto",
+        "price": 239.99,
+        "image": "https://i.otto.de/i/otto/512cfc3a-74b7-4b20-8e4f-202f69fe6c3e?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "i@home 2-Sitzer Polstersofa",
+        "shop": "otto",
+        "price": 319,
+        "image": "https://i.otto.de/i/otto/c6962aae-3a04-46ae-b2d5-fa47e61df4cf?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "SALTMYRAN 2er-Sofa Öreryd blau",
+        "shop": "ikea",
+        "price": 229,
+        "image": "https://www.ikea.com/de/de/images/products/saltmyran-2er-sofa-oereryd-blau__1578448_pe1034096_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "smart Sofa Valencia",
+        "shop": "hoeffner",
+        "price": 486.61,
+        "image": "https://media.hoeffner.de/medias/small/25409870_4-202102171238.jpg",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 16,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 8826,
+       "calls": 4,
+       "in": 8311,
+       "out": 666,
+       "think": 0
+      },
+      "cost": 0.0174615
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "VINGLI Sofa klein 2-Sitzer",
+        "shop": "otto",
+        "price": 189.99,
+        "image": "https://i.otto.de/i/otto/213ae324-e49b-4f05-8fef-4811f66e2e5e?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "ROCKSJÖN 2er-Sofa Blekinge weiß",
+        "shop": "ikea",
+        "price": 249,
+        "image": "https://www.ikea.com/de/de/images/products/rocksjoen-2er-sofa-blekinge-weiss__1247372_pe922643_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Big Sofa vakuumiert Ladanie",
+        "shop": "hoeffner",
+        "price": 402.8,
+        "image": "https://media.hoeffner.de/medias/small/60404031_3-202606081628.jpg",
+        "size": ""
+       },
+       {
+        "title": "i@home 2-Sitzer Polstersofa",
+        "shop": "otto",
+        "price": 319,
+        "image": "https://i.otto.de/i/otto/c6962aae-3a04-46ae-b2d5-fa47e61df4cf?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "SALTMYRAN 2er-Sofa Öreryd graubeige",
+        "shop": "ikea",
+        "price": 229,
+        "image": "https://www.ikea.com/de/de/images/products/saltmyran-2er-sofa-oereryd-graubeige__1576105_pe1032229_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Sofa Quinn",
+        "shop": "hoeffner",
+        "price": 249,
+        "image": "https://media.hoeffner.de/medias/small/50402247_2-202610291115.jpg",
+        "size": ""
+       },
+       {
+        "title": "HOMCOM 2-Sitzer Couch mit 2 Lendenkissen",
+        "shop": "otto",
+        "price": 195.9,
+        "image": "https://i.otto.de/i/otto/17aa98a0-7925-5296-af53-6a49ee25da91?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "KLIPPAN 2er-Sofa Vissle grau",
+        "shop": "ikea",
+        "price": 229,
+        "image": "https://www.ikea.com/de/de/images/products/klippan-2er-sofa-vissle-grau__1576907_pe1032801_s5.jpg?f=s",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 9,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 4844,
+       "calls": 4,
+       "in": 8306,
+       "out": 729,
+       "think": 0
+      },
+      "cost": 0.004314299999999999
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "Big Sofa mit Schlaffunktion Honory",
+        "shop": "hoeffner",
+        "price": 486.61,
+        "image": "https://media.hoeffner.de/medias/small/70401373_7-202604171056.jpg",
+        "size": ""
+       },
+       {
+        "title": "Merax 2-Sitzer Sofa aus Chenille",
+        "shop": "otto",
+        "price": 319.99,
+        "image": "https://i.otto.de/i/otto/e2c72f59-3249-4c5f-8c48-3d6e8497d4bb?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "ROCKSJÖN 2er-Sofa Klovsta grau/weiß",
+        "shop": "ikea",
+        "price": 299,
+        "image": "https://www.ikea.com/de/de/images/products/rocksjoen-2er-sofa-klovsta-grau-weiss__1247374_pe922645_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "smart Sofa Valencia",
+        "shop": "hoeffner",
+        "price": 486.61,
+        "image": "https://media.hoeffner.de/medias/small/25409870_4-202102171238.jpg",
+        "size": ""
+       },
+       {
+        "title": "SALTMYRAN 2er-Sofa Öreryd graubeige",
+        "shop": "ikea",
+        "price": 229,
+        "image": "https://www.ikea.com/de/de/images/products/saltmyran-2er-sofa-oereryd-graubeige__1576105_pe1032229_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "HOMCOM 2-Sitzer Sofa mit 2 Armlehne",
+        "shop": "otto",
+        "price": 183.9,
+        "image": "https://i.otto.de/i/otto/0b2759da-ba91-5ee8-8136-7c9292c960ee?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Big Sofa vakuumiert Ladanie",
+        "shop": "hoeffner",
+        "price": 402.8,
+        "image": "https://media.hoeffner.de/medias/small/60404031_3-202606081628.jpg",
+        "size": ""
+       },
+       {
+        "title": "HOMCOM 2-Sitzer Sofa 130 cm Kleine Couch Polstersofa mit Armlehne",
+        "shop": "otto",
+        "price": 157.9,
+        "image": "https://i.otto.de/i/otto/7d6f9a72-6752-441a-acda-44de31a797e0?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 11,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 4174,
+       "calls": 4,
+       "in": 8300,
+       "out": 739,
+       "think": 0
+      },
+      "cost": 0.0031835
+     }
+    }
+   },
+   {
+    "q": "Kommode Landhaus weiß",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "Sideboard Brest",
+        "shop": "otto",
+        "price": 379.99,
+        "image": "https://i.otto.de/i/otto/6db78630-59a9-5765-99bd-3ca0db445979?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Kommode Massivholz Fehmarn",
+        "shop": "hoeffner",
+        "price": 355.66,
+        "image": "https://media.hoeffner.de/medias/small/40101703_1-202611240852.jpg",
+        "size": ""
+       },
+       {
+        "title": "HEMNES Kommode mit 3 Schubladen weiß gebeizt",
+        "shop": "ikea",
+        "price": 199,
+        "image": "https://www.ikea.com/de/de/images/products/hemnes-kommode-mit-3-schubladen-weiss-gebeizt__1602245_pe1043337_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Kommode Countryside",
+        "shop": "hoeffner",
+        "price": 224.71,
+        "image": "https://media.hoeffner.de/medias/small/40150699_1-202605040943.jpg",
+        "size": ""
+       },
+       {
+        "title": "Flieks Kommode Sideboard mit Schubladen",
+        "shop": "otto",
+        "price": 188.99,
+        "image": "https://i.otto.de/i/otto/95e0c3f0-ed18-4a32-8f5d-707753ba62c3?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Kommode aus Massivholz Landliv",
+        "shop": "hoeffner",
+        "price": 272,
+        "image": "https://media.hoeffner.de/medias/small/40202099_6-202605111401.jpg",
+        "size": ""
+       },
+       {
+        "title": "Merax Sideboard im rustikalen Landhausstil mit 2 Schubladen und 4 Türen",
+        "shop": "otto",
+        "price": 279.99,
+        "image": "https://i.otto.de/i/otto/60528538-a5b6-406f-9619-24c2286b76c3?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Sideboard Westminster",
+        "shop": "otto",
+        "price": 399.99,
+        "image": "https://i.otto.de/i/otto/4df55737-33bb-5e7c-8372-874ae1325289?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 13,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 9080,
+       "calls": 4,
+       "in": 8193,
+       "out": 495,
+       "think": 339
+      },
+      "cost": 0.0185445
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "Sideboard Brest",
+        "shop": "otto",
+        "price": 379.99,
+        "image": "https://i.otto.de/i/otto/6db78630-59a9-5765-99bd-3ca0db445979?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Kommode Laurito",
+        "shop": "hoeffner",
+        "price": 159.76,
+        "image": "https://media.hoeffner.de/medias/small/12346187_1-202611031328.jpg",
+        "size": ""
+       },
+       {
+        "title": "HEMNES Kommode mit 3 Schubladen weiß gebeizt",
+        "shop": "ikea",
+        "price": 199,
+        "image": "https://www.ikea.com/de/de/images/products/hemnes-kommode-mit-3-schubladen-weiss-gebeizt__1602245_pe1043337_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Schubkastenkommode Konrad",
+        "shop": "otto",
+        "price": 294.57,
+        "image": "https://i.otto.de/i/otto/b28bb8c3-29fb-544f-bb83-1968a7f5b82b?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Kommode Countryside",
+        "shop": "hoeffner",
+        "price": 224.71,
+        "image": "https://media.hoeffner.de/medias/small/40150699_1-202605040943.jpg",
+        "size": ""
+       },
+       {
+        "title": "Casaria Kommode Jersey",
+        "shop": "otto",
+        "price": 79.95,
+        "image": "https://i.otto.de/i/otto/e956d208-7b83-5f22-9f20-88e77ada3c12?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Kommode aus Massivholz Landliv",
+        "shop": "hoeffner",
+        "price": 272,
+        "image": "https://media.hoeffner.de/medias/small/40202099_6-202605111401.jpg",
+        "size": ""
+       },
+       {
+        "title": "Kommode Royal",
+        "shop": "otto",
+        "price": 329.99,
+        "image": "https://i.otto.de/i/otto/5c8f50e6-5e33-5363-8b31-b2c50727b7ef?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 12,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3360,
+       "calls": 4,
+       "in": 8173,
+       "out": 720,
+       "think": 0
+      },
+      "cost": 0.004251899999999999
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "Casaria Kommode Jersey",
+        "shop": "otto",
+        "price": 79.95,
+        "image": "https://i.otto.de/i/otto/e956d208-7b83-5f22-9f20-88e77ada3c12?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Kommode Royal",
+        "shop": "otto",
+        "price": 329.99,
+        "image": "https://i.otto.de/i/otto/5c8f50e6-5e33-5363-8b31-b2c50727b7ef?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Sideboard Brest",
+        "shop": "otto",
+        "price": 379.99,
+        "image": "https://i.otto.de/i/otto/6db78630-59a9-5765-99bd-3ca0db445979?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Kommode Laurito",
+        "shop": "hoeffner",
+        "price": 159.76,
+        "image": "https://media.hoeffner.de/medias/small/12346187_1-202611031328.jpg",
+        "size": ""
+       },
+       {
+        "title": "HEMNES Kommode mit 3 Schubladen weiß gebeizt",
+        "shop": "ikea",
+        "price": 199,
+        "image": "https://www.ikea.com/de/de/images/products/hemnes-kommode-mit-3-schubladen-weiss-gebeizt__1602245_pe1043337_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Schubkastenkommode Konrad",
+        "shop": "otto",
+        "price": 294.57,
+        "image": "https://i.otto.de/i/otto/b28bb8c3-29fb-544f-bb83-1968a7f5b82b?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Kommode Countryside",
+        "shop": "hoeffner",
+        "price": 224.71,
+        "image": "https://media.hoeffner.de/medias/small/40150699_1-202605040943.jpg",
+        "size": ""
+       },
+       {
+        "title": "Flieks Kommode Sideboard mit Schubladen",
+        "shop": "otto",
+        "price": 188.99,
+        "image": "https://i.otto.de/i/otto/95e0c3f0-ed18-4a32-8f5d-707753ba62c3?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 13,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 4448,
+       "calls": 4,
+       "in": 8170,
+       "out": 733,
+       "think": 0
+      },
+      "cost": 0.003142
+     }
+    }
+   },
+   {
+    "q": "Foto-Suche: Sessel Samt grün",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "Ohrensessel ZILLER",
+        "shop": "otto",
+        "price": 199.99,
+        "image": "https://i.otto.de/i/otto/467c97f7-ec50-51ca-82e4-db7a1ccb0e2f?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Sessel Taco",
+        "shop": "hoeffner",
+        "price": 397.56,
+        "image": "https://media.hoeffner.de/medias/small/27405989_2-202112022232.jpg",
+        "size": ""
+       },
+       {
+        "title": "Sofotel Ohrensessel NORSE (Set",
+        "shop": "otto",
+        "price": 161.99,
+        "image": "https://i.otto.de/i/otto/3b4ea552-93de-5289-8236-4e21da905a4d?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Ohrensessel Cozy",
+        "shop": "hoeffner",
+        "price": 512.8,
+        "image": "https://media.hoeffner.de/medias/small/13347925_6-202105251237.jpg",
+        "size": ""
+       },
+       {
+        "title": "smart Sessel Hubertine",
+        "shop": "hoeffner",
+        "price": 249,
+        "image": "https://media.hoeffner.de/medias/small/70404424_1-202606081726.jpg",
+        "size": ""
+       },
+       {
+        "title": "SOHO Polstersessel Jolyn",
+        "shop": "hoeffner",
+        "price": 806.13,
+        "image": "https://media.hoeffner.de/medias/small/40403143_6-202306092233.jpg",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 6,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 11840,
+       "calls": 7,
+       "in": 18171,
+       "out": 958,
+       "think": 0
+      },
+      "cost": 0.0344415
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "Höffner Selection Sessel Feline",
+        "shop": "hoeffner",
+        "price": 229.95,
+        "image": "https://media.hoeffner.de/medias/small/70405567_12-202609111059.jpg?ai=true",
+        "size": ""
+       },
+       {
+        "title": "Ohrensessel ZILLER",
+        "shop": "otto",
+        "price": 199.99,
+        "image": "https://i.otto.de/i/otto/467c97f7-ec50-51ca-82e4-db7a1ccb0e2f?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "CANMOV Relaxsessel Moderner Relaxsessel mit Hocker",
+        "shop": "otto",
+        "price": 289.99,
+        "image": "https://i.otto.de/i/otto/7dd05d3c-2a9d-4ca3-8bca-20a2c96264b7?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Sessel Taco",
+        "shop": "hoeffner",
+        "price": 397.56,
+        "image": "https://media.hoeffner.de/medias/small/27405989_2-202112022232.jpg",
+        "size": ""
+       },
+       {
+        "title": "Sessel NOBLESSE 105cm smaragdgrün / gold",
+        "shop": "otto",
+        "price": 349.95,
+        "image": "https://i.otto.de/i/otto/8d7f4f87-bd28-5d3f-a5ff-e07968719960?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "HOMCOM Sessel Ohrensessel Armlehnensessel mit Kissen und Holzbeinen (Ohrensessel",
+        "shop": "otto",
+        "price": 198.9,
+        "image": "https://i.otto.de/i/otto/35eede53-a5a7-5952-bc71-802f471882cd?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Sofnet Ohrensessel Asti 1",
+        "shop": "otto",
+        "price": 389,
+        "image": "https://i.otto.de/i/otto/5325dc1a-9ca0-59e5-89c1-f07b9115e32a?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "POÄNG Sessel dunkelgrün/Kelinge dunkelgelb Kelinge dunkelgelb",
+        "shop": "ikea",
+        "price": 99,
+        "image": "https://www.ikea.com/de/de/images/products/poaeng-sessel-dunkelgruen-kelinge-dunkelgelb__1507260_pe1009202_s5.jpg?f=s",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 12,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 6422,
+       "calls": 7,
+       "in": 18160,
+       "out": 1215,
+       "think": 0
+      },
+      "cost": 0.0084855
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "Sessel NOBLESSE 105cm smaragdgrün / gold",
+        "shop": "otto",
+        "price": 349.95,
+        "image": "https://i.otto.de/i/otto/8d7f4f87-bd28-5d3f-a5ff-e07968719960?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Ohrensessel ZILLER",
+        "shop": "otto",
+        "price": 199.99,
+        "image": "https://i.otto.de/i/otto/467c97f7-ec50-51ca-82e4-db7a1ccb0e2f?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "HOMCOM Sessel Ohrensessel Armlehnensessel mit Kissen und Holzbeinen (Ohrensessel",
+        "shop": "otto",
+        "price": 198.9,
+        "image": "https://i.otto.de/i/otto/35eede53-a5a7-5952-bc71-802f471882cd?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "switch Sessel Taco",
+        "shop": "hoeffner",
+        "price": 397.56,
+        "image": "https://media.hoeffner.de/medias/small/28404085_7-202112031244.jpg",
+        "size": ""
+       },
+       {
+        "title": "SOHO Polstersessel Jolyn",
+        "shop": "hoeffner",
+        "price": 806.13,
+        "image": "https://media.hoeffner.de/medias/small/40403143_6-202306092233.jpg",
+        "size": ""
+       },
+       {
+        "title": "Sofotel Ohrensessel NORSE (Set",
+        "shop": "otto",
+        "price": 161.99,
+        "image": "https://i.otto.de/i/otto/3b4ea552-93de-5289-8236-4e21da905a4d?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Ohrensessel Cozy",
+        "shop": "hoeffner",
+        "price": 512.8,
+        "image": "https://media.hoeffner.de/medias/small/13347925_6-202105251237.jpg",
+        "size": ""
+       },
+       {
+        "title": "switch Sessel Taco",
+        "shop": "hoeffner",
+        "price": 397.56,
+        "image": "https://media.hoeffner.de/medias/small/28404084_6-202112031244.jpg",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 9,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 5677,
+       "calls": 7,
+       "in": 18163,
+       "out": 1311,
+       "think": 0
+      },
+      "cost": 0.00650725
+     }
+    },
+    "photo": "https://i.otto.de/i/otto/467c97f7-ec50-51ca-82e4-db7a1ccb0e2f?w=600&h=600"
+   },
+   {
+    "q": "Foto-Suche: Pendelleuchte Rattan",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "KAPPELAND / HAVSDJUP Hängeleuchte schwarz/Rattan 45 cm",
+        "shop": "ikea",
+        "price": 43.99,
+        "image": "https://www.ikea.com/de/de/images/products/kappeland-havsdjup-haengeleuchte-schwarz-rattan__1200471_pe904980_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "KAPPELAND / HAVSDJUP Hängeleuchte weiß/Rattan 45 cm",
+        "shop": "ikea",
+        "price": 43.99,
+        "image": "https://www.ikea.com/de/de/images/products/kappeland-havsdjup-haengeleuchte-weiss-rattan__1200470_pe904979_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "KAPPELAND / HAVSDJUP Hängeleuchte weiß/Rattan 29 cm",
+        "shop": "ikea",
+        "price": 38.99,
+        "image": "https://www.ikea.com/de/de/images/products/kappeland-havsdjup-haengeleuchte-weiss-rattan__1200469_pe904978_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "KAPPELAND / HAVSDJUP Hängeleuchte schwarz/Rattan 29 cm",
+        "shop": "ikea",
+        "price": 38.99,
+        "image": "https://www.ikea.com/de/de/images/products/kappeland-havsdjup-haengeleuchte-schwarz-rattan__1200468_pe904977_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "SANDKORN / HAVSDJUP Hängeleuchte Handarbeit Rattan/schwarz",
+        "shop": "ikea",
+        "price": 43.99,
+        "image": "https://www.ikea.com/de/de/images/products/sandkorn-havsdjup-haengeleuchte-handarbeit-rattan-schwarz__1455802_pe992002_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "MISTERHULT Hängeleuchte Bambus/Handarbeit",
+        "shop": "ikea",
+        "price": 79.99,
+        "image": "https://www.ikea.com/de/de/images/products/misterhult-haengeleuchte-bambus-handarbeit__0794605_pe765667_s5.jpg?f=s",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 6,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 15017,
+       "calls": 7,
+       "in": 18231,
+       "out": 957,
+       "think": 413
+      },
+      "cost": 0.0376215
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "SANDKORN / HAVSDJUP Hängeleuchte Handarbeit Rattan/schwarz",
+        "shop": "ikea",
+        "price": 43.99,
+        "image": "https://www.ikea.com/de/de/images/products/sandkorn-havsdjup-haengeleuchte-handarbeit-rattan-schwarz__1455802_pe992002_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Hängeleuchte Sparkled Light, schwarz/Bambus natur, Ø 20 cm",
+        "shop": "lampenwelt",
+        "price": 67.71,
+        "image": "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2F12E563AF9A1B%2Fk_fd1f9dd4234c4ff4110b6e4d468e263d%3Bw_1600%3Bh_1600%3Bq_70%2F10055775.jpg&feedId=23157&k=944f738a45f215c92e58a4d713547d4cb81c7df6",
+        "size": ""
+       },
+       {
+        "title": "GLOBO LIGHTING Hängeleuchte",
+        "shop": "otto",
+        "price": 73.99,
+        "image": "https://i.otto.de/i/otto/7b5b8bfb-56d0-5a5c-9b59-f9f8fc0e9bda?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "NARRKOLV Hängeleuchte Rattan",
+        "shop": "ikea",
+        "price": 49.99,
+        "image": "https://www.ikea.com/de/de/images/products/narrkolv-haengeleuchte-rattan__1443418_pe987145_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "KAPPELAND / HAVSDJUP Hängeleuchte weiß/Rattan 45 cm",
+        "shop": "ikea",
+        "price": 43.99,
+        "image": "https://www.ikea.com/de/de/images/products/kappeland-havsdjup-haengeleuchte-weiss-rattan__1200470_pe904979_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Hängeleuchte Boho, braun/holz, Ø 45 cm, Textil/Rattan",
+        "shop": "lampenwelt",
+        "price": 191.9,
+        "image": "https://images2.productserve.com/?w=600&h=600&bg=white&trim=5&t=letterbox&url=ssl%3Alw-cdn.com%2Fimages%2F178679BEA700%2Fk_e8bdf0a5af9ae9c29686309b15c31211%3Bw_1600%3Bh_1600%3Bq_70%2F2616749.jpg&feedId=23157&k=bca62d07415a23a83597efd132e0fd15b1945760",
+        "size": ""
+       },
+       {
+        "title": "Rattan-Hängelampe mit hohem Korbschirm, Ø 40 cm",
+        "shop": "casamoro",
+        "price": 69.9,
+        "image": "https://cdn.shopify.com/s/files/1/0756/8949/2808/files/rattan-pendelleuchte-korbfoermig-hauptbild-lp005-01.jpg?v=1794071615&width=600",
+        "size": ""
+       },
+       {
+        "title": "MISTERHULT Hängeleuchte Bambus/Handarbeit",
+        "shop": "ikea",
+        "price": 79.99,
+        "image": "https://www.ikea.com/de/de/images/products/misterhult-haengeleuchte-bambus-handarbeit__0794605_pe765667_s5.jpg?f=s",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 11,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 6656,
+       "calls": 7,
+       "in": 18092,
+       "out": 1307,
+       "think": 0
+      },
+      "cost": 0.008695099999999999
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "SANDKORN / HAVSDJUP Hängeleuchte Handarbeit Rattan/schwarz",
+        "shop": "ikea",
+        "price": 43.99,
+        "image": "https://www.ikea.com/de/de/images/products/sandkorn-havsdjup-haengeleuchte-handarbeit-rattan-schwarz__1455802_pe992002_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "HOME DELUXE Hängeleuchte aus Rattan",
+        "shop": "otto",
+        "price": 34,
+        "image": "https://i.otto.de/i/otto/e1561d07-222c-4ed7-ae30-9771cda6af4a?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "KAPPELAND / HAVSDJUP Hängeleuchte schwarz/Rattan 45 cm",
+        "shop": "ikea",
+        "price": 43.99,
+        "image": "https://www.ikea.com/de/de/images/products/kappeland-havsdjup-haengeleuchte-schwarz-rattan__1200471_pe904980_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "SINNERLIG Hängeleuchte Bambus/Handarbeit 50 cm",
+        "shop": "ikea",
+        "price": 59.99,
+        "image": "https://www.ikea.com/de/de/images/products/sinnerlig-haengeleuchte-bambus-handarbeit__0919001_pe786542_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Pendelleuchte Paper cord",
+        "shop": "hoeffner",
+        "price": 56.57,
+        "image": "https://media.hoeffner.de/medias/small/46525141_3-202612230936.jpg",
+        "size": ""
+       },
+       {
+        "title": "KAPPELAND / HAVSDJUP Hängeleuchte weiß/Rattan 45 cm",
+        "shop": "ikea",
+        "price": 43.99,
+        "image": "https://www.ikea.com/de/de/images/products/kappeland-havsdjup-haengeleuchte-weiss-rattan__1200470_pe904979_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Riserva Hängeleuchte Rattan Pendelleuchte Boho Flechtwerk 20cm Schwarz E27 Hängelampe",
+        "shop": "otto",
+        "price": 27.99,
+        "image": "https://i.otto.de/i/otto/ef7e150c-87fd-4264-aa3c-50c291ccd3c7?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 7,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 6805,
+       "calls": 7,
+       "in": 18184,
+       "out": 1233,
+       "think": 0
+      },
+      "cost": 0.0063955
+     }
+    },
+    "photo": "https://www.ikea.com/de/de/images/products/kappeland-havsdjup-haengeleuchte-schwarz-rattan__1200471_pe904980_s5.jpg?f=s"
+   },
+   {
+    "q": "Foto-Suche: Spiegel rund gold",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [
+       {
+        "title": "LINDBYN Spiegel goldfarben 50 cm",
+        "shop": "ikea",
+        "price": 24.99,
+        "image": "https://www.ikea.com/de/de/images/products/lindbyn-spiegel-goldfarben__1374975_pe960158_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "BOURGH Wandspiegel CLARITE Runder Wandspiegel Ø90cm",
+        "shop": "otto",
+        "price": 78.8,
+        "image": "https://i.otto.de/i/otto/b6a72593-a290-515b-a762-fe1863dd4d5a?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "LINDBYN Spiegel goldfarben 80 cm",
+        "shop": "ikea",
+        "price": 49.99,
+        "image": "https://www.ikea.com/de/de/images/products/lindbyn-spiegel-goldfarben__0956625_pe804720_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Spiegel Wandspiegel Addrik",
+        "shop": "otto",
+        "price": 44.99,
+        "image": "https://i.otto.de/i/otto/ed443f5c-d263-55ae-bd64-0ad0faf7db44?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Spiegel 91 cm Shine",
+        "shop": "hoeffner",
+        "price": 250.9,
+        "image": "https://media.hoeffner.de/medias/small/12362643_4-202411061249.jpg",
+        "size": ""
+       },
+       {
+        "title": "CLP Wandspiegel Elsie rund mit schmalem Aluminiumrahmen in 4 Größen (1-St)",
+        "shop": "otto",
+        "price": 29.9,
+        "image": "https://i.otto.de/i/otto/e0900309-3187-5288-a12a-2119eeae0615?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Roomers Spiegel Pannone",
+        "shop": "hoeffner",
+        "price": 92.19,
+        "image": "https://media.hoeffner.de/medias/small/40362146_4-202505131007.jpg",
+        "size": ""
+       },
+       {
+        "title": "riess-ambiente Wandspiegel PORTRAIT 50cm gold (Einzelartikel",
+        "shop": "otto",
+        "price": 49.95,
+        "image": "https://i.otto.de/i/otto/807703ce-de26-53c6-a164-a7a57d61f194?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 9,
+      "qa": {
+       "model": "gemini-3.8-flash",
+       "ms": 18504,
+       "calls": 7,
+       "in": 17951,
+       "out": 898,
+       "think": 311
+      },
+      "cost": 0.035994
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "title": "Spiegel Wandspiegel Addrik",
+        "shop": "otto",
+        "price": 44.99,
+        "image": "https://i.otto.de/i/otto/ed443f5c-d263-55ae-bd64-0ad0faf7db44?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Spiegel 3er Set 35 30 23 cm Cecil",
+        "shop": "hoeffner",
+        "price": 151.38,
+        "image": "https://media.hoeffner.de/medias/small/13349353_1-202207291312.jpg",
+        "size": ""
+       },
+       {
+        "title": "RAGGARÖN Spiegel schwarz",
+        "shop": "ikea",
+        "price": 49.99,
+        "image": "https://www.ikea.com/de/de/images/products/raggaroen-spiegel-schwarz__1443444_pe987162_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Woltu Spiegel (1-St)",
+        "shop": "otto",
+        "price": 21.22,
+        "image": "https://i.otto.de/i/otto/5490e5b6-aec8-44ff-a2bd-6765bfb2c0ca?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Roomers Spiegel Pannone",
+        "shop": "hoeffner",
+        "price": 92.19,
+        "image": "https://media.hoeffner.de/medias/small/40362146_4-202505131007.jpg",
+        "size": ""
+       },
+       {
+        "title": "HOMCOM Spiegel Rund Wandspiegel",
+        "shop": "otto",
+        "price": 44.9,
+        "image": "https://i.otto.de/i/otto/8ce5c17e-58fa-503d-9097-502d3cee0e05?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Spiegel Serle",
+        "shop": "hoeffner",
+        "price": 91.67,
+        "image": "https://media.hoeffner.de/medias/small/40361142_1-202512021256.jpg",
+        "size": ""
+       },
+       {
+        "title": "Wandspiegel runder Multi Spiegel 5 Wohnzimmerspiegel Badezimmerspiegel (5 verschiedene Grö",
+        "shop": "otto",
+        "price": 30.99,
+        "image": "https://i.otto.de/i/otto/5289fc4d-ca2d-589e-9496-d05d81e15bc6?w=600&h=600",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 9,
+      "qa": {
+       "model": "gemini-3.5-flash-lite",
+       "ms": 3067,
+       "calls": 4,
+       "in": 9436,
+       "out": 647,
+       "think": 0
+      },
+      "cost": 0.0044483
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "title": "Spiegel Wandspiegel Addrik",
+        "shop": "otto",
+        "price": 44.99,
+        "image": "https://i.otto.de/i/otto/ed443f5c-d263-55ae-bd64-0ad0faf7db44?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Spiegel Pai",
+        "shop": "hoeffner",
+        "price": 61.28,
+        "image": "https://media.hoeffner.de/medias/small/40362138_4-202505141508.jpg",
+        "size": ""
+       },
+       {
+        "title": "HOVET Spiegel goldfarben",
+        "shop": "ikea",
+        "price": 139,
+        "image": "https://www.ikea.com/de/de/images/products/hovet-spiegel-goldfarben__1419668_pe977066_s5.jpg?f=s",
+        "size": ""
+       },
+       {
+        "title": "Woltu Spiegel (1-St)",
+        "shop": "otto",
+        "price": 21.22,
+        "image": "https://i.otto.de/i/otto/5490e5b6-aec8-44ff-a2bd-6765bfb2c0ca?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Spiegel 91 cm Shine",
+        "shop": "hoeffner",
+        "price": 250.9,
+        "image": "https://media.hoeffner.de/medias/small/12362643_4-202411061249.jpg",
+        "size": ""
+       },
+       {
+        "title": "Roomers Spiegel Pannone",
+        "shop": "hoeffner",
+        "price": 92.19,
+        "image": "https://media.hoeffner.de/medias/small/40362146_4-202505131007.jpg",
+        "size": ""
+       },
+       {
+        "title": "Wandspiegel runder Multi Spiegel 5 Wohnzimmerspiegel Badezimmerspiegel (5 verschiedene Grö",
+        "shop": "otto",
+        "price": 30.99,
+        "image": "https://i.otto.de/i/otto/5289fc4d-ca2d-589e-9496-d05d81e15bc6?w=600&h=600",
+        "size": ""
+       },
+       {
+        "title": "Spiegel Serle",
+        "shop": "hoeffner",
+        "price": 91.67,
+        "image": "https://media.hoeffner.de/medias/small/40361142_1-202512021256.jpg",
+        "size": ""
+       }
+      ],
+      "note": "",
+      "n": 10,
+      "qa": {
+       "model": "gemini-3.1-flash-lite",
+       "ms": 5398,
+       "calls": 7,
+       "in": 17985,
+       "out": 1300,
+       "think": 0
+      },
+      "cost": 0.00644625
+     }
+    },
+    "photo": "https://www.ikea.com/de/de/images/products/lindbyn-spiegel-goldfarben__1374975_pe960158_s5.jpg?f=s"
+   }
+  ],
+  "see": [
+   {
+    "f": "raum1.jpg",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [],
+      "ms": 18195,
+      "cost": 0
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "name": "Sofa",
+        "query": "Sofa 3-Sitzer Leder olivgrün",
+        "box": [
+         [
+          506,
+          35,
+          922,
+          618
+         ]
+        ],
+        "asked": true
+       },
+       {
+        "name": "Sessel",
+        "query": "Sessel Stoff beige Holzbeine",
+        "box": [
+         [
+          498,
+          722,
+          739,
+          978
+         ]
+        ],
+        "asked": false
+       },
+       {
+        "name": "Couchtisch",
+        "query": "Couchtisch rund Holz Metallgestell",
+        "box": [
+         [
+          737,
+          836,
+          966,
+          1000
+         ]
+        ],
+        "asked": false
+       },
+       {
+        "name": "Teppich",
+        "query": "Teppich Webteppich beige rechteckig",
+        "box": [
+         [
+          681,
+          84,
+          1000,
+          936
+         ]
+        ],
+        "asked": false
+       },
+       {
+        "name": "Stehleuchte",
+        "query": "Stehleuchte Papier modern eckig beige",
+        "box": [
+         [
+          338,
+          513,
+          563,
+          587
+         ]
+        ],
+        "asked": false
+       },
+       {
+        "name": "Wandbild",
+        "query": "Wandbild abstrakt strukturiert beige brauner Rahmen",
+        "box": [
+         [
+          189,
+          107,
+          490,
+          381
+         ]
+        ],
+        "asked": false
+       },
+       {
+        "name": "Kissen",
+        "query": "Zierkissen Leinen beige quadratisch",
+        "box": [
+         [
+          521,
+          413,
+          626,
+          534
+         ]
+        ],
+        "asked": false
+       },
+       {
+        "name": "Werdecke",
+        "query": "Wohndecke Fransen beige",
+        "box": [
+         [
+          547,
+          473,
+          642,
+          586
+         ]
+        ],
+        "asked": false
+       },
+       {
+        "name": "Pflanze",
+        "query": "Grünpflanze im Pflanztopf weiß",
+        "box": [
+         [
+          374,
+          587,
+          672,
+          759
+         ]
+        ],
+        "asked": false
+       }
+      ],
+      "ms": 6468,
+      "cost": 0.0023503
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "name": "Sofa",
+        "query": "Sofa 3-Sitzer Leder olivgrün modern",
+        "box": [
+         506,
+         35,
+         922,
+         611
+        ],
+        "asked": true
+       },
+       {
+        "name": "Sessel",
+        "query": "Sessel Stoff beige skandinavisch",
+        "box": [
+         499,
+         720,
+         739,
+         979
+        ],
+        "asked": true
+       },
+       {
+        "name": "Teppich",
+        "query": "Teppich Webteppich beige rechteckig",
+        "box": [
+         678,
+         84,
+         1000,
+         1000
+        ],
+        "asked": true
+       },
+       {
+        "name": "Wandbild",
+        "query": "Wandbild abstrakt Textur beige quadratisch",
+        "box": [
+         190,
+         107,
+         489,
+         381
+        ],
+        "asked": false
+       },
+       {
+        "name": "Stehleuchte",
+        "query": "Stehleuchte Papier beige zylindrisch",
+        "box": [
+         338,
+         513,
+         563,
+         588
+        ],
+        "asked": false
+       },
+       {
+        "name": "Pflanze",
+        "query": "Zimmerpflanze Ficus im weißen Topf",
+        "box": [
+         373,
+         585,
+         672,
+         758
+        ],
+        "asked": false
+       },
+       {
+        "name": "Couchtisch",
+        "query": "Couchtisch rund Holz mit schwarzem Metallgestell",
+        "box": [
+         736,
+         848,
+         971,
+         1000
+        ],
+        "asked": false
+       },
+       {
+        "name": "Kissen",
+        "query": "Zierkissen quadratisch beige Leinen",
+        "box": [
+         521,
+         411,
+         622,
+         535
+        ],
+        "asked": false
+       },
+       {
+        "name": "Decke",
+        "query": "Wurfdecke beige mit Fransen",
+        "box": [
+         549,
+         475,
+         638,
+         577
+        ],
+        "asked": false
+       }
+      ],
+      "ms": 5809,
+      "cost": 0.00151525
+     }
+    }
+   },
+   {
+    "f": "raum2.jpg",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [],
+      "ms": 18174,
+      "cost": 0
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "name": "Sofa",
+        "query": "Sofa grün Stoff 3-Sitzer",
+        "box": [
+         510,
+         582,
+         858,
+         936
+        ],
+        "asked": true
+       },
+       {
+        "name": "Couchtisch",
+        "query": "Couchtisch rund Holz Metall",
+        "box": [
+         611,
+         359,
+         755,
+         555
+        ],
+        "asked": true
+       },
+       {
+        "name": "Sessel",
+        "query": "Sessel beige Stoff Holzbeine",
+        "box": [
+         617,
+         107,
+         911,
+         407
+        ],
+        "asked": true
+       },
+       {
+        "name": "Teppich",
+        "query": "Teppich beige Jute rechteckig",
+        "box": [
+         650,
+         52,
+         953,
+         627
+        ],
+        "asked": true
+       },
+       {
+        "name": "Stehleuchte",
+        "query": "Stehleuchte Papier modern eckig",
+        "box": [
+         665,
+         847,
+         969,
+         962
+        ],
+        "asked": true
+       },
+       {
+        "name": "Wandbild",
+        "query": "Wandbild Relief beige modern groß",
+        "box": [
+         204,
+         773,
+         497,
+         936
+        ],
+        "asked": true
+       },
+       {
+        "name": "Schreibtisch",
+        "query": "Schreibtisch Holz Metall höhenverstellbar",
+        "box": [
+         508,
+         169,
+         642,
+         452
+        ],
+        "asked": true
+       },
+       {
+        "name": "Bürostuhl",
+        "query": "Bürostuhl grau drehbar mit Rollen",
+        "box": [
+         484,
+         222,
+         683,
+         359
+        ],
+        "asked": true
+       },
+       {
+        "name": "Hängeleuchte",
+        "query": "Hängeleuchte Kugel weiß modern",
+        "box": [
+         90,
+         292,
+         314,
+         381
+        ],
+        "asked": true
+       },
+       {
+        "name": "TV-Lowboard",
+        "query": "TV-Lowboard Holz vintage",
+        "box": [
+         567,
+         28,
+         715,
+         105
+        ],
+        "asked": true
+       }
+      ],
+      "ms": 6170,
+      "cost": 0.0023453000000000002
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "name": "Sofa",
+        "query": "Sofa 3-Sitzer Stoff grün",
+        "box": [
+         509,
+         577,
+         863,
+         938
+        ],
+        "asked": true
+       },
+       {
+        "name": "Sessel",
+        "query": "Sessel gepolstert beige mit Holzbeinen",
+        "box": [
+         619,
+         111,
+         908,
+         406
+        ],
+        "asked": false
+       },
+       {
+        "name": "Couchtisch",
+        "query": "Couchtisch rund Holzplatte schwarzes Metallgestell",
+        "box": [
+         613,
+         357,
+         756,
+         555
+        ],
+        "asked": false
+       },
+       {
+        "name": "Teppich",
+        "query": "Teppich rechteckig gewebt beige",
+        "box": [
+         653,
+         48,
+         955,
+         628
+        ],
+        "asked": false
+       },
+       {
+        "name": "Stehleuchte",
+        "query": "Stehleuchte Papier quadratisch japanischer Stil",
+        "box": [
+         666,
+         848,
+         968,
+         962
+        ],
+        "asked": false
+       },
+       {
+        "name": "Wandbild",
+        "query": "Wandbild Relief abstrakt beige quadratisch",
+        "box": [
+         204,
+         772,
+         497,
+         933
+        ],
+        "asked": false
+       },
+       {
+        "name": "Deckenleuchte",
+        "query": "Pendelleuchte Kugel weiß Glas",
+        "box": [
+         91,
+         294,
+         313,
+         381
+        ],
+        "asked": false
+       },
+       {
+        "name": "Schreibtisch",
+        "query": "Schreibtisch höhenverstellbar Holzplatte schwarzes Gestell",
+        "box": [
+         505,
+         168,
+         642,
+         456
+        ],
+        "asked": false
+       },
+       {
+        "name": "Bürostuhl",
+        "query": "Bürostuhl ergonomisch dunkelgrau",
+        "box": [
+         484,
+         220,
+         681,
+         354
+        ],
+        "asked": false
+       },
+       {
+        "name": "Pflanzen",
+        "query": "Zimmerpflanze im Topf klein",
+        "box": [
+         412,
+         388,
+         495,
+         489
+        ],
+        "asked": false
+       }
+      ],
+      "ms": 6420,
+      "cost": 0.00161125
+     }
+    }
+   },
+   {
+    "f": "raum3.jpg",
+    "m": {
+     "gemini-3.8-flash": {
+      "items": [],
+      "ms": 20260,
+      "cost": 0
+     },
+     "gemini-3.5-flash-lite": {
+      "items": [
+       {
+        "name": "Sofa",
+        "query": "Sofa 3-Sitzer grün Stoff",
+        "box": [
+         571,
+         513,
+         975,
+         950
+        ],
+        "asked": true
+       },
+       {
+        "name": "Sessel",
+        "query": "Sessel beige Stoff",
+        "box": [
+         508,
+         495,
+         695,
+         691
+        ],
+        "asked": true
+       },
+       {
+        "name": "Couchtisch",
+        "query": "Couchtisch rund Holz Metall schwarz",
+        "box": [
+         629,
+         353,
+         761,
+         559
+        ],
+        "asked": true
+       },
+       {
+        "name": "Teppich",
+        "query": "Teppich gewebt beige rechteckig",
+        "box": [
+         667,
+         122,
+         937,
+         644
+        ],
+        "asked": true
+       },
+       {
+        "name": "Kommode",
+        "query": "Sideboard Holz Eiche mit schwarzen Beinen",
+        "box": [
+         514,
+         159,
+         683,
+         427
+        ],
+        "asked": false
+       },
+       {
+        "name": "Pendelleuchte",
+        "query": "Pendelleuchte Kugel weiss",
+        "box": [
+         82,
+         369,
+         330,
+         472
+        ],
+        "asked": false
+       },
+       {
+        "name": "Schreibtisch",
+        "query": "Schreibtisch Holz schwarz höhenverstellbar",
+        "box": [
+         526,
+         727,
+         705,
+         994
+        ],
+        "asked": false
+       },
+       {
+        "name": "Bürostuhl",
+        "query": "Bürostuhl grau",
+        "box": [
+         500,
+         771,
+         606,
+         852
+        ],
+        "asked": false
+       },
+       {
+        "name": "Stehleuchte",
+        "query": "Stehleuchte Papier beige zylindrisch",
+        "box": [
+         408,
+         425,
+         617,
+         480
+        ],
+        "asked": false
+       },
+       {
+        "name": "Wandkunst",
+        "query": "Wandbild Relief beige Holz",
+        "box": [
+         269,
+         25,
+         413,
+         190
+        ],
+        "asked": false
+       }
+      ],
+      "ms": 6961,
+      "cost": 0.0025053000000000002
+     },
+     "gemini-3.1-flash-lite": {
+      "items": [
+       {
+        "name": "Sofa",
+        "query": "Sofa 3-Sitzer Stoff grün",
+        "box": [
+         571,
+         513,
+         975,
+         950
+        ],
+        "asked": true
+       },
+       {
+        "name": "Sessel",
+        "query": "Sessel gepolstert beige",
+        "box": [
+         508,
+         493,
+         696,
+         691
+        ],
+        "asked": true
+       },
+       {
+        "name": "Couchtisch",
+        "query": "Couchtisch rund Holz mit schwarzem Metallgestell",
+        "box": [
+         626,
+         353,
+         761,
+         558
+        ],
+        "asked": true
+       },
+       {
+        "name": "Teppich",
+        "query": "Teppich rechteckig gewebt beige",
+        "box": [
+         683,
+         121,
+         936,
+         541
+        ],
+        "asked": true
+       },
+       {
+        "name": "Sideboard",
+        "query": "Sideboard Holz mit Hairpin Legs",
+        "box": [
+         516,
+         158,
+         681,
+         426
+        ],
+        "asked": true
+       },
+       {
+        "name": "Pendelleuchte",
+        "query": "Pendelleuchte Kugel weiß",
+        "box": [
+         81,
+         370,
+         330,
+         473
+        ],
+        "asked": true
+       },
+       {
+        "name": "Stehleuchte",
+        "query": "Stehleuchte Papier rechteckig",
+        "box": [
+         407,
+         425,
+         613,
+         480
+        ],
+        "asked": true
+       },
+       {
+        "name": "Schreibtisch",
+        "query": "Schreibtisch Holz mit schwarzem Gestell",
+        "box": [
+         526,
+         726,
+         705,
+         993
+        ],
+        "asked": true
+       },
+       {
+        "name": "Bürostuhl",
+        "query": "Bürostuhl grau gepolstert",
+        "box": [
+         500,
+         766,
+         606,
+         851
+        ],
+        "asked": true
+       },
+       {
+        "name": "Wandbild",
+        "query": "Wandbild abstrakt Holzrelief",
+        "box": [
+         268,
+         25,
+         413,
+         191
+        ],
+        "asked": true
+       }
+      ],
+      "ms": 7113,
+      "cost": 0.00158575
+     }
+    }
+   }
+  ],
+  "wish": []
+ }
+}
