@@ -5,11 +5,11 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: npm i --no-save playwright@1 && npx playwright install --with-deps webkit chromium
-      - run: node qa/full.mjs
+      - run: npm i --no-save sharp@0.33
+      - run: node qa/products.mjs
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: screenshots, path: qa/out-*.jpg }
+        with: { name: products, path: qa/out/ }
