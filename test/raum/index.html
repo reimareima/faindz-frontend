@@ -1156,7 +1156,8 @@ KEEP EXACTLY: the room shape, walls, windows and door at the same places, the fl
 REPLACE each simplified 3D piece with the real product shown in its reference image (shape, colour, material, legs and details as in the product photo).
 ${wi.color ? `The sofa is ${({ beige: 'beige', grau: 'grey', gruen: 'green', blau: 'blue', braun: 'cognac brown', rosa: 'pink', samt: 'velvet', cord: 'corduroy', boucle: 'bouclé' })[wi.color] || ''}, as in its reference image.\n` : ''}Light: natural daylight through the windows, soft realistic shadows${wi.cozy ? ', warm evening lamp light' : ''}. Walls ${wi.wallColor ? 'in the colour ' + wi.wallColor : 'as in the render'}, wooden floor as in the render.
 A few small natural touches are fine (a throw, cushions, books, a vase). Style: high-end interior magazine photo, believable, not a 3D render. No text, no people, no watermark.`;
-    const parts = [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: shot.split(',')[1] } }];
+    const inRoom = RES.P.filter(p => !['pendant'].includes(p.id)).map(p => p.dining ? label(p) + ' with chairs' : label(p)).join(', ');
+    const parts = [{ text: prompt + `\nThe planned room contains (German names): ${inRoom}. Every piece that is visible in image 1 must be in the photo at its place.` }, { inline_data: { mime_type: 'image/jpeg', data: shot.split(',')[1] } }];
     refs.forEach((p, i) => { const u = IMG[p.ch.prod.img]; parts.push({ text: `Image ${i + 2}: the ${label(p)} in the room — ${p.ch.prod.title}` }, { inline_data: { mime_type: 'image/jpeg', data: u.split(',')[1] } }); });
     const j = await gemini(IMG_MODEL, parts, { responseModalities: ['Image'], imageConfig: { aspectRatio: nearestAR(cv.width, cv.height) } }, 90000);
     const ip = (j?.candidates?.[0]?.content?.parts || []).find(x => x.inline_data || x.inlineData), d = ip && (ip.inline_data || ip.inlineData);
