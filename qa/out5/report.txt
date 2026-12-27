@@ -1,0 +1,51 @@
+OK     Startseite lädt start.js?v=7
+OK     start.js hat gemini-3.6-flash
+OK     Testseite lädt test.js?v=55
+OK     test.js hat gemini-3.6-flash
+OK     test/raum hat gemini-3.6-flash
+OK     Raum gestalten: Bilderkennung mit gemini-3.6-flash (HTTP 200)
+OK     kein Aufruf mehr mit dem alten Namen gemini-3.5-flash
+OK     Shop-Suchen: 4× 200 gemini-3.6-flash
+OK     Produkte auf der Seite: 51
+OK     Ref-Links intakt (40 Shop-Links geprüft)
+OK     keine JS-Fehler 
+OK     keine echten Shop-Klicks (0)
+
+[
+ {
+  "path": "/gemini",
+  "model": "gemini-nano-banana-2.1",
+  "status": 200,
+  "xmodel": ""
+ },
+ {
+  "path": "/gemini",
+  "model": "gemini-3.6-flash",
+  "status": 200,
+  "xmodel": ""
+ },
+ {
+  "path": "/search",
+  "model": "",
+  "status": 200,
+  "xmodel": "gemini-3.6-flash"
+ },
+ {
+  "path": "/search",
+  "model": "",
+  "status": 200,
+  "xmodel": "gemini-3.6-flash"
+ },
+ {
+  "path": "/search",
+  "model": "",
+  "status": 200,
+  "xmodel": "gemini-3.6-flash"
+ },
+ {
+  "path": "/search",
+  "model": "",
+  "status": 200,
+  "xmodel": "gemini-3.6-flash"
+ }
+]
