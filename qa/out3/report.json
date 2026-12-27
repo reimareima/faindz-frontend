@@ -1,0 +1,54 @@
+{
+ "checks": [
+  "OK     chromium: Adresse ohne Schrägstrich leitet weiter (https://www.faindz.de/test/raum/)",
+  "OK     chromium: noindex gesetzt",
+  "OK     chromium: Stil-Bilder geladen",
+  "OK     chromium: Raum fertig nach 3 s",
+  "OK     chromium: KI hat den Wunsch gelesen: Arbeitsplatz, Sofa grün, Wand salbeigrün, Klavier dazu",
+  "OK     chromium: Arbeitsplatz drin",
+  "FEHLER chromium: Extra-Stück drin: ",
+  "OK     chromium: Sofa grün",
+  "OK     chromium: 10 Shop-Links, alle mit Ref",
+  "OK     chromium: KI-Foto da nach 18 s ",
+  "OK     chromium: zurück zum 3D",
+  "OK     chromium: kein echter Shop-Klick",
+  "OK     chromium: keine JS-Fehler ",
+  "OK     webkit: Adresse ohne Schrägstrich leitet weiter (https://www.faindz.de/test/raum/)",
+  "OK     webkit: noindex gesetzt",
+  "OK     webkit: Stil-Bilder geladen",
+  "OK     webkit: keine JS-Fehler "
+ ],
+ "result": {
+  "ai": true,
+  "heard": [
+   "Arbeitsplatz",
+   "Sofa grün",
+   "Wand salbeigrün",
+   "Klavier dazu"
+  ],
+  "miss": [
+   "Klavier: gerade nichts Passendes in den Shops gefunden"
+  ],
+  "wall": "#87a96b",
+  "color": "gruen",
+  "ids": [
+   "sofa",
+   "media",
+   "table",
+   "rug",
+   "chair",
+   "lamp",
+   "desk",
+   "plant",
+   "art",
+   "pendant"
+  ],
+  "notes": [],
+  "good": [
+   "Tür geht frei auf, Laufweg mind. 60 cm",
+   "Fernseher nicht vor dem Fenster, 3,38 m vom Sofa",
+   "Schreibtisch am Fenster, gutes Tageslicht"
+  ],
+  "total": 2341
+ }
+}
