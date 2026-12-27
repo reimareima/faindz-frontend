@@ -12,9 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm i --no-save sharp@0.33
-      - run: node qa/variance.mjs
+      - run: node qa/variance2.mjs
         env:
-          TARGET: https://reima-proxy-ebf2508ab7c3ad35.up.railway.app
+          TARGET: https://reima-proxy-c2b68b0ef14154db.up.railway.app
           OLD: https://reima-proxy-8b642e37798c1e27.up.railway.app
       - name: Ergebnis auf den Test-Branch legen
         if: always()
