@@ -3,13 +3,13 @@
   "OK     chromium: Adresse ohne Schrägstrich leitet weiter (https://www.faindz.de/test/raum/)",
   "OK     chromium: noindex gesetzt",
   "OK     chromium: Stil-Bilder geladen",
-  "OK     chromium: Raum fertig nach 2 s",
-  "OK     chromium: KI hat den Wunsch gelesen: Homeoffice / Arbeitsplatz, Sofa grün, Wand salbeigrün",
+  "OK     chromium: Raum fertig nach 6 s",
+  "OK     chromium: KI hat den Wunsch gelesen: Homeoffice / Arbeitsplatz, Grünes Sofa, Wand salbeigrün, Runder Esstisch für vier Personen",
   "OK     chromium: Arbeitsplatz drin",
-  "FEHLER chromium: Extra-Stück drin: ",
+  "OK     chromium: Extra-Stück drin: x0:Runder Esstisch für vier:Selsey Esstisch rund Hexa",
   "OK     chromium: Sofa grün",
-  "OK     chromium: 10 Shop-Links, alle mit Ref",
-  "OK     chromium: KI-Foto da nach 16 s ",
+  "OK     chromium: 11 Shop-Links, alle mit Ref",
+  "OK     chromium: KI-Foto da nach 17 s ",
   "OK     chromium: zurück zum 3D",
   "OK     chromium: kein echter Shop-Klick",
   "OK     chromium: keine JS-Fehler ",
@@ -79,12 +79,11 @@
   "ai": true,
   "heard": [
    "Homeoffice / Arbeitsplatz",
-   "Sofa grün",
-   "Wand salbeigrün"
+   "Grünes Sofa",
+   "Wand salbeigrün",
+   "Runder Esstisch für vier Personen"
   ],
-  "miss": [
-   "Kratzbaum: gerade nichts Passendes in den Shops gefunden"
-  ],
+  "miss": [],
   "wall": "#9caf88",
   "color": "gruen",
   "ids": [
@@ -95,6 +94,7 @@
    "chair",
    "lamp",
    "desk",
+   "x0:Runder Esstisch für vier:Selsey Esstisch rund Hexa",
    "plant",
    "art",
    "pendant"
@@ -102,9 +102,10 @@
   "notes": [],
   "good": [
    "Tür geht frei auf, Laufweg mind. 60 cm",
-   "Fernseher nicht vor dem Fenster, 3,38 m vom Sofa",
+   "Sofa steht 1,40 m vor der Wand: Fernseher in guter Entfernung, dahinter ist ein Laufweg",
+   "Fernseher nicht vor dem Fenster, 3,54 m vom Sofa",
    "Schreibtisch am Fenster, gutes Tageslicht"
   ],
-  "total": 2182
+  "total": 2257
  }
 }
