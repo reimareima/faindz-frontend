@@ -8,11 +8,11 @@ jobs:
   check:
     if: "!contains(github.event.head_commit.message, '[daten]')"
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - run: npm i --no-save sharp@0.33
-      - run: node qa/products.mjs
+      - run: node qa/products2.mjs
       - name: Daten auf den Test-Branch legen
         run: |
           git config user.name "faindz-qa"; git config user.email "qa@faindz.de"
