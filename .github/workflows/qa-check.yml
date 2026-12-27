@@ -8,14 +8,15 @@ jobs:
   check:
     if: "!contains(github.event.head_commit.message, '[daten]')"
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -y
-      - run: npm i --no-save playwright@1.49 && (npx playwright install --with-deps chromium webkit || (sleep 20 && sudo apt-get update -y && npx playwright install --with-deps chromium webkit))
-      - run: node qa/raum-live.mjs
+      - run: npm i --no-save sharp@0.33
+      - run: node qa/model-compare.mjs
+        env:
+          SANDBOX: https://reima-proxy-8b642e37798c1e27.up.railway.app
       - name: Ergebnis auf den Test-Branch legen
         if: always()
         run: |
           git config user.name "faindz-qa"; git config user.email "qa@faindz.de"
-          git add -f qa/out3 && git commit -qm "Raum-Test Ergebnis [daten]" && git push -q origin HEAD:qa-check
+          git add -f qa/cmp/out && git commit -qm "Modell-Vergleich Ergebnis [daten]" && git push -q origin HEAD:qa-check
