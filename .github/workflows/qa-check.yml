@@ -12,11 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm i --no-save sharp@0.33
-      - run: node qa/model-compare2.mjs
+      - run: node qa/hybrid-check.mjs
         env:
-          SANDBOX: https://reima-proxy-8b642e37798c1e27.up.railway.app
+          TARGET: https://reima-proxy-ebf2508ab7c3ad35.up.railway.app
       - name: Ergebnis auf den Test-Branch legen
         if: always()
         run: |
           git config user.name "faindz-qa"; git config user.email "qa@faindz.de"
-          git add -f qa/cmp/out2 && git commit -qm "Modell-Vergleich Ergebnis [daten]" && git push -q origin HEAD:qa-check
+          git add -f qa/out4 && git commit -qm "Modell-Vergleich Ergebnis [daten]" && git push -q origin HEAD:qa-check
