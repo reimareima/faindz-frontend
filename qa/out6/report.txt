@@ -1,0 +1,302 @@
+QA Esstisch ausziehbar für 6 Personen, Eiche, kein Glas
+   gemini-3.5-flash-lite  [gemini-3.5-flash-lite] 14 Treffer 4.1s · verstanden: Ein ausziehbarer Esstisch aus Eiche für mindestens 6 Personen ohne Glas.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Esstisch ausziehbar 160-205 cm Adam (903.56 €, 8)
+   FUFU&GAGA Esstisch ausziehbar 160x70 cm  (139 €, 8)
+   Flieks Esstisch (Länge 140-200/T90/H75 c (318.99 €, 8)
+   Esstisch ausziehbar Francesco (853.27 €, 8)
+   i@home Esstisch Ausziehbarer Esszimmerti (379.99 €, 8)
+   smart Ausziehbarer Esstisch Magnus aus W (418.52 €, 8)
+
+QA Esstisch ausziehbar für 6 Personen, Eiche, kein Glas
+   gemini-3.6-flash       [gemini-3.6-flash] 16 Treffer 4.5s · verstanden: Ein ausziehbarer Esstisch aus Eichenholz für 6 Personen ohne Glas.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Esstisch ausziehbar Francesco (853.27 €, 10)
+   Massivart® Esstisch Wildeiche Massivholz (1549.99 €, 10)
+   smart Ausziehbarer Esstisch Magnus aus W (418.52 €, 10)
+   Flieks Esstisch (Länge 140-200/T90/H75 c (318.99 €, 9)
+   Esstisch Toarp Massivholz Eiche (707.19 €, 9)
+   Wohnwert Esstisch Der Massive (2183.72 €, 8)
+
+QA grünes Samtsofa unter 900 €
+   gemini-3.5-flash-lite  [gemini-3.5-flash-lite] 15 Treffer 6.9s · verstanden: Ein grünes Samtsofa, unter 900 €.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   riess-ambiente 2-Sitzer NOBLESSE 165cm s (499.95 €, 8)
+   Vankel 3-Sitzer Sofas Wohnzimmer (589.99 €, 8)
+   Big-Sofa Kreta (559.99 €, 8)
+   Big-Sofa Soft&Cosy XXL (879.99 €, 8)
+   Dripex Sofa 121 cm kleines 2-Sitzer-Sofa (142.99 €, 8)
+   riess-ambiente Sofa NOBLESSE 225cm smara (599.95 €, 8)
+
+QA grünes Samtsofa unter 900 €
+   gemini-3.6-flash       [gemini-3.6-flash] 12 Treffer 4.9s · verstanden: Ein grünes Samtsofa unter 900 €.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   ToteBox 3-Sitzer Bequeme Cord Loveseat S (299.99 €, 10)
+   riess-ambiente Sofa NOBLESSE 225cm smara (599.95 €, 10)
+   riess-ambiente 2-Sitzer NOBLESSE 165cm s (499.95 €, 9)
+   Dripex Sofa 121 cm kleines 2-Sitzer-Sofa (142.99 €, 9)
+   OUNUO Sofa 121cm Kleines Loveseat Sofa C (139.99 €, 9)
+   smart Big Sofa Lionore (669.94 €, 8)
+
+QA Sofa grün Samt unter 900 €, nicht tiefer als 90 cm
+   gemini-3.5-flash-lite  [gemini-3.5-flash-lite] 11 Treffer 6.0s · verstanden: Ein grünes Samtsofa mit einer Tiefe von maximal 90 cm, unter 900 €.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Dripex Sofa 121 cm kleines 2-Sitzer-Sofa (142.99 €, 10)
+   smart Schlafsofa Leonie (743.27 €, 9)
+   riess-ambiente 2-Sitzer NOBLESSE 165cm s (499.95 €, 8)
+   riess-ambiente Sofa NOBLESSE 225cm smara (599.95 €, 8)
+   OUNUO Sofa 121cm Kleines Loveseat Sofa C (139.99 €, 8)
+   Schlafsofa Avilena (402.8 €, 7)
+
+QA Sofa grün Samt unter 900 €, nicht tiefer als 90 cm
+   gemini-3.6-flash       [gemini-3.6-flash] 11 Treffer 5.0s · verstanden: Ein grünes Samtsofa mit einer maximalen Tiefe von 90 cm für unter 900 €.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Livzenau Sofa 3-Sitzer Sofa mit Schlaffu (484.99 €, 10)
+   Vankel Sofa 3-Sitzer Sofa mit Schlaffunk (539.99 €, 10)
+   Big Sofa mit Schlaffunktion Honory (486.61 €, 9)
+   Dripex Sofa 121 cm kleines 2-Sitzer-Sofa (142.99 €, 9)
+   riess-ambiente 2-Sitzer NOBLESSE 165cm s (499.95 €, 8)
+   riess-ambiente Sofa NOBLESSE 225cm smara (599.95 €, 8)
+
+QA Bett 160x200 ohne Kopfteil, mit Stauraum, helles Holz
+   gemini-3.5-flash-lite  [gemini-3.5-flash-lite]  7 Treffer 6.8s · verstanden: Ein helles Holzbett in 160x200 cm ohne Kopfteil und mit integriertem Stauraum.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Merax Holzbett 160x200cm mit 6 Fächern u (389.99 €, 7)
+   Polsterbett Holzbett Bettgestell 160x200 (589 €, 6)
+   Holzbett Doppelbett 160x200 180×200 Eich (349 €, 6)
+   Odikalo Polsterbett Doppelbett 160x200 1 (569 €, 6)
+   Belanoti Boxspringbett Marbo mit Bettkas (1579 €, 6)
+   Simurq Polsterbett Stauraumbett Doppelbe (309 €, 6)
+
+QA Bett 160x200 ohne Kopfteil, mit Stauraum, helles Holz
+   gemini-3.6-flash       [gemini-3.6-flash]  6 Treffer 8.6s · verstanden: Ein Bett in 160x200 cm aus hellem Holz, ohne Kopfteil und mit Stauraum.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Home Collective Polsterbett Bett Doppelb (329.9 €, 7)
+   Polsterbett Holzbett Bettgestell 160x200 (589 €, 6)
+   Flieks Holzbett (539.99 €, 6)
+   Odikalo Polsterbett Doppelbett 160x200 1 (569 €, 6)
+   Odikalo Holzbett Doppelbett Polsterbett  (559 €, 6)
+   AMERLIFE Bett Bett mit Stauraum (274.63 €, 6)
+
+QA gemütliches Sofa für kleines Wohnzimmer, wir haben eine Katze
+   gemini-3.5-flash-lite  [gemini-3.5-flash-lite] 12 Treffer 7.0s · verstanden: Ein gemütliches und strapazierfähiges Sofa für ein kleines Wohnzimmer, das katzenfreundlich ist.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 1
+   2-Sitzer Lale formschönes und komfortabl (499.99 €, 8)
+   smart Sofa Valencia (486.61 €, 8)
+   HOMCOM 2-Sitzer Sofa 134 cm Couch mit di (251.9 €, 8)
+   2-Sitzer ODILON (649.99 €, 6)
+   Big Sofa Winja (565.18 €, 6)
+   VINGLI 2-Sitzer Sofa klein (182.99 €, 6)
+
+QA gemütliches Sofa für kleines Wohnzimmer, wir haben eine Katze
+   gemini-3.6-flash       [gemini-3.6-flash] 16 Treffer 5.0s · verstanden: Ein kompaktes, gemütliches Sofa mit robustem Stoffbezug für kleine Räume und Haustiere.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   VINGLI 2-Sitzer Sofa klein (185.99 €, 9)
+   i@home 2-Sitzer Polstersofa (319 €, 9)
+   Bonnlo Sofa 2 Sitzer klein (169.99 €, 9)
+   smart Sofa Imperia (748.51 €, 8)
+   Sofa Wohnzimmer (239.99 €, 8)
+   smart Sofa Valencia (486.61 €, 8)
+
+QA Couchtisch rund, aber nicht aus Glas, unter 200 €
+   gemini-3.5-flash-lite  [gemini-3.5-flash-lite] 16 Treffer 4.5s · verstanden: Ein runder Couchtisch nicht aus Glas, unter 200 €.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Couchtisch Couchtisch 2er‑Satztisch rund (79.99 €, 8)
+   Couchtisch Spot (130.43 €, 8)
+   Couchtisch Kaffeetisch 2er Set (82.99 €, 8)
+   Couchtisch Yama (182.81 €, 8)
+   Home Collective Couchtisch Kleiner 2er S (64.9 €, 8)
+   Couchtisch rund Nussbaumoptik Aaron (132 €, 8)
+
+QA Couchtisch rund, aber nicht aus Glas, unter 200 €
+   gemini-3.6-flash       [gemini-3.6-flash] 16 Treffer 5.3s · verstanden: Ein runder Couchtisch ohne Glaselemente unter 200 €.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Couchtisch Couchtisch 2er‑Satztisch rund (79.99 €, 10)
+   Couchtisch rund Nussbaumoptik Aaron (132 €, 10)
+   Couchtisch Kaffeetisch 2er Set (82.99 €, 10)
+   Couchtisch rund Eiche Aaron (132 €, 10)
+   Couchtisch Spiro 2er Set (140.54 €, 10)
+   Runder Couchtisch mit Stauraum Hone (83.28 €, 10)
+
+QA Teppich beige 160x230, kein Hochflor
+   gemini-3.5-flash-lite  [gemini-3.5-flash-lite] 14 Treffer 3.5s · verstanden: Ein beiger Teppich in der Größe 160x230 cm, kein Hochflor.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Teppich Perserteppich Kurzflor (83.99 €, 10)
+   Serafina Teppich, Beige, 160x230 cm (220 €, 10)
+   Melange Teppich, Beige, 160x230 cm (240 €, 10)
+   Venus Teppich, Beige / Greige, 160x230 c (170 €, 9)
+   Waschbarer Teppich Utah beige, 160x220 c (105.58 €, 9)
+   KADIMA DESIGN Teppich Unifarben Wohnzimm (69.95 €, 9)
+
+QA Teppich beige 160x230, kein Hochflor
+   gemini-3.6-flash       [gemini-3.6-flash] 12 Treffer 4.9s · verstanden: Ein beiger Kurzflorteppich in den Maßen 160x230 cm.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Venus Teppich, Beige / Greige, 160x230 c (170 €, 10)
+   Serafina Teppich, Beige, 160x230 cm (220 €, 10)
+   Melange Teppich, Beige, 160x230 cm (240 €, 10)
+   Cameron Teppich, Beige, 160x230 cm (150 €, 10)
+   Memphis Teppich, Beige, 160x230 cm (190 €, 10)
+   Teppich Perserteppich Kurzflor (83.99 €, 9)
+
+QA Schreibtisch weiß, mindestens 140 cm breit, ohne Schubladen
+   gemini-3.5-flash-lite  [gemini-3.5-flash-lite]  6 Treffer 6.7s · verstanden: Ein weißer Schreibtisch mit einer Mindestbreite von 140 cm und ohne Schubladen.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   riess-ambiente Schreibtisch WHITE DESK 1 (139.95 €, 10)
+   Schreibtisch (112 €, 10)
+   Schreibtisch Main (203.76 €, 10)
+   FLEXISPOT Schreibtisch Elektrisch Höhenv (299.98 €, 7)
+   Schreibtisch Up & Down (249 €, 7)
+   by Living Schreibtisch Fox (242 €, 6)
+
+QA Schreibtisch weiß, mindestens 140 cm breit, ohne Schubladen
+   gemini-3.6-flash       [gemini-3.6-flash]  9 Treffer 5.3s · verstanden: Ein weißer Schreibtisch ohne Schubladen mit einer Breite von mindestens 140 cm.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Schreibtisch Höhenverstellbar mit 3-Buch (214.99 €, 10)
+   Schreibtisch (112 €, 10)
+   HOMALL Schreibtisch Höhenverstellbarer E (149.99 €, 10)
+   Schreibtisch Main (203.76 €, 10)
+   Schreibtisch Elektrisch höhenverstellbar (109.95 €, 10)
+   COMHOMA Schreibtisch Höhenverstellbarer  (159.99 €, 10)
+
+QA Stehlampe für die Leseecke, warmes Licht, unter 150 €
+   gemini-3.5-flash-lite  [gemini-3.5-flash-lite] 16 Treffer 3.9s · verstanden: Eine Stehlampe für die Leseecke mit warmem Licht, unter 150 €.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Lindby LED-Stehleuchte Rayon, schwarz, M (59.9 €, 8)
+   Leseleuchte 1-flammig Metall / Holz schw (106.85 €, 8)
+   ZMH Stehlampe Wohnzimmer Glas Vintage 3- (69.98 €, 8)
+   Lindby Stehleuchte Sanad, Höhe 140 cm, s (59.9 €, 8)
+   Nettlife Stehlampe Schwarz 2-Flammig 145 (54.87 €, 8)
+   Stehleuchte Gide, 3-flammig, schwarz, Me (64.99 €, 8)
+
+QA Stehlampe für die Leseecke, warmes Licht, unter 150 €
+   gemini-3.6-flash       [gemini-3.6-flash] 16 Treffer 5.7s · verstanden: Eine Stehleuchte für die Leseecke mit warmem Licht für unter 150 €.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Lindby Stehleuchte Sanad, Höhe 140 cm, s (59.9 €, 10)
+   Lindby Stehleuchte Adrik, schwarz, Metal (69.9 €, 10)
+   Stehleuchte Marley, schwarz, Höhe 151 cm (53.9 €, 10)
+   Lujasi LED Stehlampe 36 W Dimmbarer Deck (71.99 €, 9)
+   Stehleuchte 1474015 aus Metall in Schwar (68.9 €, 9)
+   ZMH Stehlampe Wohnzimmer E27 Stehleuchte (69.99 €, 9)
+
+QA Sessel beige, Cord oder Bouclé, kein Leder
+   gemini-3.5-flash-lite  [gemini-3.5-flash-lite] 16 Treffer 4.1s · verstanden: Ein bequemer Sessel in Beige aus Cord oder Bouclé, ohne Leder.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   S-STYLE Sessel Mollis (430 €, 10)
+   Sessel vakuumiert Sashenka (149 €, 8)
+   Drehsessel FRAZEE Lese-Sessel (169.99 €, 8)
+   smart Sessel Cordstoff Rada (229 €, 8)
+   Lookway Sessel NUBI aus Bouclé-Stoff mit (159 €, 8)
+   Sessel Kalia (256.14 €, 8)
+
+QA Sessel beige, Cord oder Bouclé, kein Leder
+   gemini-3.6-flash       [gemini-3.6-flash] 16 Treffer 5.7s · verstanden: Ein beiger Sessel aus Cord oder Bouclé-Stoff.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 1
+   S-STYLE Sessel Mollis (430 €, 10)
+   Drehsessel FRAZEE Lese-Sessel (169.99 €, 10)
+   smart Sessel Cordstoff Rada (229 €, 10)
+   OTTO home Loveseat FINNLEY (589.99 €, 10)
+   Jette Home Sessel aus Bouclé Jette About (1256.6 €, 10)
+   Beautysofa Sessel Moderner (349 €, 10)
+
+QA Kommode schmal unter 80 cm breit, Holz, nicht weiß
+   gemini-3.5-flash-lite  [gemini-3.5-flash-lite] 11 Treffer 3.7s · verstanden: Eine schmale Kommode aus Holz mit einer Breite von unter 80 cm.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Kommode (192 €, 10)
+   Kommode mit 3 Schubkästen Rafia (165 €, 9)
+   Woodford Kommode teilmassiv Kiruna (1329.93 €, 9)
+   Kommode Nodica (139 €, 9)
+   Kommode Cande (289 €, 9)
+   Kommode Flipp (259 €, 9)
+
+QA Kommode schmal unter 80 cm breit, Holz, nicht weiß
+   gemini-3.6-flash       [gemini-3.6-flash] 12 Treffer 5.3s · verstanden: Eine schmale Kommode aus Holz mit einer Breite von maximal 80 cm.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Kommode (192 €, 10)
+   HOMECHO Kommode (65.99 €, 10)
+   Kommode mit 3 Schubkästen Rafia (165 €, 10)
+   Kommode PARIS (208.95 €, 10)
+   Kommode Villa (224.71 €, 10)
+   Newroom Kommode Wildeiche 80 cm (179.95 €, 10)
+
+QA Esszimmerstühle 4er Set, Holz, ohne Armlehnen, unter 300 €
+   gemini-3.5-flash-lite  [gemini-3.5-flash-lite]  8 Treffer 7.5s · verstanden: Ein 4er-Set Esszimmerstühle aus Holz ohne Armlehnen, unter 300 €.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   VASAGLE Esszimmerstuhl Polsterstuhl mit  (249.99 €, 10)
+   VASAGLE Esszimmerstuhl aus PU-Leder und  (75.99 €, 8)
+   Esszimmerstuhl Tatra Massivholz Buche od (147.77 €, 8)
+   Esszimmerstuhl Ruanda Holzstuhl (Set (285.99 €, 8)
+   Esszimmerstuhl Ruanda Küchenstuhl (Set (296.99 €, 8)
+   Stuhl 4er-Set Exchange (142 €, 6)
+
+QA Esszimmerstühle 4er Set, Holz, ohne Armlehnen, unter 300 €
+   gemini-3.6-flash       [gemini-3.6-flash] 11 Treffer 10.1s · verstanden: Ein 4er-Set Esszimmerstühle aus Holz ohne Armlehnen für unter 300 €.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Esszimmerstuhl Anthony (Set (139.99 €, 10)
+   Esszimmerstuhl Franz (Set (137.41 €, 10)
+   Stuhl 4er-Set Exchange (142 €, 8)
+   Esszimmerstuhl Fullerton (229.99 €, 8)
+   Stuhl 2er-Set Vitoria (162 €, 8)
+   Esszimmerstuhl Ruanda Holzstuhl (Set (285.99 €, 8)
+
+QA Sideboard schwarz 180 cm, keine Hochglanz-Front
+   gemini-3.5-flash-lite  [gemini-3.5-flash-lite] 12 Treffer 3.9s · verstanden: Ein schwarzes Sideboard mit 180 cm Breite ohne Hochglanz-Front.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Sideboard Phuket (228 €, 10)
+   Sideboard Phuket 180 cm breit (349.99 €, 10)
+   Sideboard Kenia (379.99 €, 9)
+   skølm Kommode Meili in Holzoptik mit Pus (279.99 €, 9)
+   Sideboard Frome (418 €, 7)
+   riess-ambiente Sideboard AURUM 180cm sch (699.95 €, 7)
+
+QA Sideboard schwarz 180 cm, keine Hochglanz-Front
+   gemini-3.6-flash       [gemini-3.6-flash] 11 Treffer 4.8s · verstanden: Ein schwarzes Sideboard mit einer Breite von 180 cm und matter Oberfläche.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 1
+   Sideboard Kenia (379.99 €, 10)
+   Sideboard Phuket (228 €, 10)
+   Sideboard Phuket 180 cm breit (349.99 €, 10)
+   Sideboard Frome (418 €, 9)
+   Lowboard Helsinki (139.99 €, 9)
+   skølm Kommode Meili in Holzoptik mit Pus (279.99 €, 9)
+
+QA Ecksofa mit Schlaffunktion, grau, unter 1000 €
+   gemini-3.5-flash-lite  [gemini-3.5-flash-lite] 16 Treffer 3.6s · verstanden: Ein graues Ecksofa mit Schlaffunktion für unter 1000 €.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   ALTDECOR Ecksofa ESKAR-L (969.9 €, 8)
+   smart Ecksofa mit Schlaffunktion Nelly (626 €, 8)
+   Ecksofa Ovia (749 €, 8)
+   Ecksofa mit Schlaffunktion Capri (899 €, 8)
+   Ecksofa mit Schlaffunktion Henna (619 €, 8)
+   Ecksofa Draco L mit Schlaffunktion (819 €, 8)
+
+QA Ecksofa mit Schlaffunktion, grau, unter 1000 €
+   gemini-3.6-flash       [gemini-3.6-flash] 16 Treffer 4.9s · verstanden: Ein graues Ecksofa mit Schlaffunktion unter 1000 €.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Sofnet Ecksofa Loria (899 €, 10)
+   Ecksofa mit Schlaffunktion Frieda (999 €, 10)
+   Ecksofa mit Schlaffunktion Xenia (549 €, 10)
+   Sofnet Ecksofa Ares (829 €, 10)
+   Ecksofa mit Schlaffunktion Capri (899 €, 10)
+   Ecksofa KIVELLA mit Schlaffunktion (699.99 €, 10)
+
+QA Hängelampe über dem Esstisch, Rattan oder Bambus, nicht zu groß
+   gemini-3.5-flash-lite  [gemini-3.5-flash-lite] 16 Treffer 4.3s · verstanden: Eine nicht zu große Hängeleuchte aus Rattan oder Bambus für über den Esstisch.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Rattan-Hängelampe mit Stufenschirm, Ø 40 (49.9 €, 8)
+   Hängeleuchte Allie, Rattan, Pilzform, na (55.9 €, 8)
+   Globo Lighting Hängeleuchte (87.47 €, 8)
+   Nettlife Hängeleuchte Vintage Esszimmer  (34.99 €, 8)
+   Hängeleuchte Ayesgarth mit einem Rattans (79.9 €, 8)
+   hofstein Hängeleuchte Hängelampe aus Met (149.99 €, 8)
+
+QA Hängelampe über dem Esstisch, Rattan oder Bambus, nicht zu groß
+   gemini-3.6-flash       [gemini-3.6-flash] 14 Treffer 5.1s · verstanden: Eine kleinere Hängeleuchte aus Rattan oder Bambus für den Esstisch.
+   ausgeschlossen drin: 0 · über Budget: 0 · falsche Art: 0
+   Riserva Hängeleuchte Rattan Pendelleucht (27.99 €, 10)
+   Hängeleuchte Ayesgarth mit einem Rattans (79.9 €, 10)
+   Rattan-Hängelampe geschwungen in drei Gr (69.9 €, 10)
+   Rattan-Hängelampe mit flachem Schirm, zw (49.9 €, 10)
+   Rattan-Hängelampe mit Stufenschirm, Ø 40 (49.9 €, 9)
+   hofstein Hängeleuchte Hängelampe aus Met (54.99 €, 9)
+
+QA SUMME gemini-3.5-flash-lite: Ø 12.7 Treffer, leer 0, ausgeschlossenes in Top 6: 0, über Budget in Top 6: 0, falsche Art in Top 6: 1, Ø 5.1 s
+QA SUMME gemini-3.6-flash: Ø 12.9 Treffer, leer 0, ausgeschlossenes in Top 6: 0, über Budget in Top 6: 0, falsche Art in Top 6: 2, Ø 5.7 s
