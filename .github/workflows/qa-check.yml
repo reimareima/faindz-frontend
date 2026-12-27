@@ -11,12 +11,11 @@ jobs:
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
-      - run: npm i --no-save sharp@0.33
-      - run: node qa/hybrid-check.mjs
-        env:
-          TARGET: https://reima-proxy-production.up.railway.app
+      - run: sudo apt-get update -y
+      - run: npm i --no-save playwright@1.49 && (npx playwright install --with-deps chromium || (sleep 20 && sudo apt-get update -y && npx playwright install --with-deps chromium))
+      - run: node qa/live-models.mjs
       - name: Ergebnis auf den Test-Branch legen
         if: always()
         run: |
           git config user.name "faindz-qa"; git config user.email "qa@faindz.de"
-          git add -f qa/out4 && git commit -qm "Modell-Vergleich Ergebnis [daten]" && git push -q origin HEAD:qa-check
+          git add -f qa/out5 && git commit -qm "Live-Check Modelle [daten]" && git push -q origin HEAD:qa-check
