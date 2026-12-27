@@ -1,7 +1,7 @@
 // Real products for the room-editor prototype: one live search per style x piece x size,
 // top hits with size fit first, images shrunk. Only searches, no clicks on shop links.
 import sharp from 'sharp';
-import { mkdirSync, writeFileSync } from 'fs';
+import { mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync } from 'fs';
 const OUT = 'qa/out'; mkdirSync(OUT + '/img', { recursive: true });
 const ST = {
   japandi: { sofa: 'Japandi Sofa Leinen beige', chair: 'Japandi Sessel Holz beige', table: 'Couchtisch rund helles Holz Japandi', rug: 'Teppich Wolle beige natur', board: 'Sideboard Eiche hell Japandi', lamp: 'Stehlampe Papier Japandi', pendant: 'Pendelleuchte Papier Reispapier', plant: 'Kunstpflanze groß Olivenbaum im Topf', art: 'Wandbild abstrakt beige Japandi' },
@@ -12,7 +12,10 @@ const ST = {
 // size buckets: the prototype picks the largest that fits the room
 const SIZES = { sofa: ['ca. 180 cm breit', 'ca. 210 cm breit', 'ca. 240 cm breit'], rug: ['160x230', '200x300'], board: ['ca. 120 cm breit', 'ca. 160 cm breit', 'ca. 200 cm breit'], table: ['Ø 80 cm'] };
 const ref = l => /tradedoubler\.com\/click/.test(l) ? (/epi\(/.test(l) ? l : l.replace('url(', 'epi(proto)url(')) : /awin1\.com/.test(l) && !/[?&]clickref=/.test(l) ? l + (l.includes('?') ? '&' : '?') + 'clickref=proto' : l;
-const data = {}; let n = 0, searches = 0;
+// keep what an earlier run already fetched, fetch only what is missing
+const old = existsSync(OUT + '/products.json') ? JSON.parse(readFileSync(OUT + '/products.json', 'utf8')).data : {};
+const data = {}; let n = Math.max(0, ...readdirSync(OUT + '/img').map(f => +f.replace(/\D/g, '') || 0)), searches = 0;
+const sleep = t => new Promise(r => setTimeout(r, t));
 const seen = new Set();
 for (const [style, cats] of Object.entries(ST)) {
   data[style] = {};
@@ -20,10 +23,14 @@ for (const [style, cats] of Object.entries(ST)) {
     data[style][cat] = {};
     for (const sz of SIZES[cat] || ['']) {
       const text = (base + ' ' + sz).trim();
+      const had = old[style]?.[cat]?.[sz || 'any'];
+      if (had && had.length) { data[style][cat][sz || 'any'] = had; had.forEach(p => seen.add(style + p.link)); console.log(`QA ${style} ${cat} schon da: ${had.length}`); continue; }
       let res = [];
       for (let t = 0; t < 2 && !res.length; t++) {
         try {
           const r = await fetch('https://reima-proxy-production.up.railway.app/search', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://www.faindz.de' }, body: JSON.stringify({ text }) });
+          await sleep(4000);
+          if (r.status === 429) { console.log('QA Limit, warte 60 s'); await sleep(60000); t--; continue; }
           const d = await r.json(); searches++;
           res = (d.results || []).filter(p => p.image && p.link);
         } catch (e) { console.log('ERR', text, e.message); }
