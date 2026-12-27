@@ -1206,7 +1206,7 @@ function drawStageUi() {
   if (PHOTO.on) {
     const img = PHOTO.url && !PHOTO.busy ? PHOTO.url : PHOTO.shot;
     ui.innerHTML = `<div class="photo${PHOTO.busy ? ' busy' : ''}">${img ? `<img src="${img}" alt="${PHOTO.busy ? '' : 'KI-Foto deines eingerichteten Raums'}">` : ''}
-      ${PHOTO.busy ? '<div class="ph-wait"><b>Faindz macht ein Foto</b><span>Echte Möbel, echtes Licht · ca. 20 Sekunden</span></div>' : ''}
+      ${PHOTO.busy ? '<div class="ph-wait"><b>Faindz macht ein Foto</b><span>Echte Möbel, echtes Licht · dauert bis zu einer Minute</span></div>' : ''}
       ${PHOTO.err ? `<div class="ph-wait"><b>Kein Foto</b><span>${esc(PHOTO.err)}</span></div>` : ''}
       ${!PHOTO.busy && PHOTO.url && !PHOTO.err ? '<span class="ph-tag">KI-Foto · Details können vom Produkt abweichen</span>' : ''}
       <div class="ph-bar"><button data-a="photoClose">Zurück zum 3D</button>${PHOTO.busy ? '' : '<button class="solid" data-a="photoAgain">Neues Foto</button>'}</div></div>`;
