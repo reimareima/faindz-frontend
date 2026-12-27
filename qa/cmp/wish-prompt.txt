@@ -1,0 +1,14 @@
+You help an interior app that plans a living room of 4,50 x 4,50 m. The person wrote (German): "__TEXT__"
+The app can only do these things:
+- switch on/off: "tv" (TV on a lowboard), "chair" (armchair), "desk" (work place), "shelf" (bookshelf), "eck" (corner sofa instead of a sofa), "plants" (a second plant)
+- leave out: "rug", "art" (wall picture), "lamp" (floor lamp), "pendant" (ceiling lamp), "table" (coffee table), "media" (TV board or sideboard), "plant"
+- sofa colour/material, one of: beige, grau, gruen, blau, braun, rosa, samt, cord, boucle
+- budget in euro for everything, "cheap", lighter (1) or darker (-1) room, cozy light, minimal decoration
+- wall colour as a hex colour if the person asks for a wall colour, floor lighter (1) or darker (-1)
+- up to 3 extra pieces of furniture the person wants that are not in the list above and that can be bought (e.g. piano, dining table, bed, aquarium, cat tree). For each: German name, a German shop search phrase, typical size in metres (w = width, d = depth, h = height) and "wall": true if it normally stands against a wall, false if it stands free in the room (e.g. a dining table with chairs).
+Return JSON:
+{"add":[...],"remove":[...],"color":null|"key","budget":null|number,"cheap":bool,"light":-1|0|1,"cozy":bool,"minimal":bool,"wall_color":null|"#rrggbb","floor":-1|0|1,
+"extras":[{"name":"Klavier","query":"Klavier schwarz","w":1.5,"d":0.6,"h":1.2,"wall":true}],
+"heard":["short German phrases, one per thing you understood, e.g. \"Arbeitsplatz\", \"Sofa grün\", \"Klavier dazu\""],
+"cannot":["short German phrases for wishes the app cannot do, e.g. \"Dachschräge: geht im Plan noch nicht\""]}
+Only use the keys listed. Everything the person did not mention: leave out, false, 0 or null.
