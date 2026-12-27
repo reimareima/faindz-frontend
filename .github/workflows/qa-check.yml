@@ -11,7 +11,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: npm i --no-save playwright@1.49 && npx playwright install --with-deps chromium webkit
+      - run: sudo apt-get update -y
+      - run: npm i --no-save playwright@1.49 && (npx playwright install --with-deps chromium webkit || (sleep 20 && sudo apt-get update -y && npx playwright install --with-deps chromium webkit))
       - run: node qa/raum-live.mjs
       - name: Ergebnis auf den Test-Branch legen
         if: always()
