@@ -9,8 +9,20 @@ const ST = {
   dunkel: { sofa: 'Sofa Samt dunkelgrün', chair: 'Sessel Samt cognac', table: 'Couchtisch rund Nussbaum dunkel', rug: 'Teppich Vintage rot orientalisch', board: 'Sideboard Nussbaum dunkel', lamp: 'Stehlampe Messing Bogenlampe', pendant: 'Pendelleuchte Messing Glas', plant: 'Kunstpflanze groß Palme im Topf', art: 'Wandbild Ölgemälde Landschaft dunkel' },
   retro: { sofa: 'Sofa Cord cognac 70er Retro', chair: 'Sessel Cord orange retro', table: 'Couchtisch rund retro 70er Holz', rug: 'Teppich retro 70er Muster orange', board: 'Sideboard retro Mid Century Teak', lamp: 'Stehlampe retro Pilzlampe', pendant: 'Pendelleuchte retro orange', plant: 'Kunstpflanze groß im Topf retro', art: 'Wandbild retro 70er Poster' }
 };
+// pieces a wish can add, per style
+const EX = {
+  japandi: { desk: 'Schreibtisch Eiche hell schlicht', tv: 'TV Lowboard Eiche hell Japandi', shelf: 'Bücherregal Holz hell offen', ecksofa: 'Ecksofa Leinen beige' },
+  skandi: { desk: 'Schreibtisch weiß Eiche skandinavisch', tv: 'TV Lowboard weiß Eiche', shelf: 'Bücherregal weiß skandinavisch', ecksofa: 'Ecksofa hellgrau skandinavisch' },
+  dunkel: { desk: 'Schreibtisch Nussbaum dunkel', tv: 'TV Lowboard Nussbaum dunkel', shelf: 'Bücherregal Nussbaum dunkel', ecksofa: 'Ecksofa Samt dunkelgrün' },
+  retro: { desk: 'Schreibtisch retro Mid Century Teak', tv: 'TV Lowboard retro Teak Mid Century', shelf: 'Bücherregal retro Teak', ecksofa: 'Ecksofa Cord cognac' }
+};
+for (const k in EX) Object.assign(ST[k], EX[k]);
+// a colour or material named in a wish, for sofa and armchair
+const COL = { gruen: 'grün', grau: 'grau', blau: 'blau', beige: 'beige', schwarz: 'schwarz', weiss: 'weiß', rosa: 'rosa', braun: 'braun cognac', gelb: 'gelb senf', rot: 'rot', samt: 'Samt', cord: 'Cord', leder: 'Leder', boucle: 'Bouclé' };
+ST.farbe = {};
+for (const [k, w] of Object.entries(COL)) { ST.farbe['sofa_' + k] = 'Sofa ' + w; ST.farbe['chair_' + k] = 'Sessel ' + w; }
 // size buckets: the prototype picks the largest that fits the room
-const SIZES = { sofa: ['ca. 180 cm breit', 'ca. 210 cm breit', 'ca. 240 cm breit'], rug: ['160x230', '200x300'], board: ['ca. 120 cm breit', 'ca. 160 cm breit', 'ca. 200 cm breit'], table: ['Ø 80 cm'] };
+const SIZES = { desk: ['ca. 120 cm breit'], sofa: ['ca. 180 cm breit', 'ca. 210 cm breit', 'ca. 240 cm breit'], rug: ['160x230', '200x300'], board: ['ca. 120 cm breit', 'ca. 160 cm breit', 'ca. 200 cm breit'], table: ['Ø 80 cm'] };
 const ref = l => /tradedoubler\.com\/click/.test(l) ? (/epi\(/.test(l) ? l : l.replace('url(', 'epi(proto)url(')) : /awin1\.com/.test(l) && !/[?&]clickref=/.test(l) ? l + (l.includes('?') ? '&' : '?') + 'clickref=proto' : l;
 // keep what an earlier run already fetched, fetch only what is missing
 const old = existsSync(OUT + '/products.json') ? JSON.parse(readFileSync(OUT + '/products.json', 'utf8')).data : {};
