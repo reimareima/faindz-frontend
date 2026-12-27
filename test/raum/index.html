@@ -259,8 +259,14 @@ function poolFor(kind, slot, wi) {
   if (/^x\d$/.test(kind)) { const x = (wi.extras || [])[+kind[1]]; return x ? x.results : []; }
   if (!DATA) return [];
   const st = DATA[S.style] || {};
-  let raw = [];
-  if (kind === 'sofa' && wi.color && DATA.farbe) raw = Object.values(DATA.farbe[kind + '_' + wi.color] || {}).flat();
+  let raw = [], colorMiss = false;
+  if (kind === 'sofa' && wi.color && DATA.farbe) {
+    // only sofas that really have that colour, in a width that fits this spot
+    const want = slot && /(\d+) cm/.test(slot) ? +slot.match(/(\d+) cm/)[1] / 100 : 9;
+    raw = Object.values(DATA.farbe[kind + '_' + wi.color] || {}).flat().filter(p => p.colorOk !== false && (!p.dims || !p.dims.w || p.dims.w / 100 <= want + 0.15));
+    raw = raw.filter((p, i) => raw.findIndex(q => q.link === p.link) === i);
+    if (!raw.length) colorMiss = true;
+  }
   if (!raw.length) raw = (st[kind] && st[kind][slot] && st[kind][slot].length) ? st[kind][slot] : Object.values(st[kind] || {}).flat();
   // leave out what is not really that kind of piece, and rugs whose size is not sure
   raw = raw.filter(p => !/unterstell|paidi|kinder|klappsofa|höhenverstell.*sessel|sessel.*höhenverstell|cuddy u|u-form|office chairs|ohne rahmen/i.test(p.title));
@@ -271,6 +277,7 @@ function poolFor(kind, slot, wi) {
   const pr = raw.map(p => p.price).sort((a, b) => a - b), med = pr[pr.length >> 1] || 0;
   let pool = med ? raw.filter(p => p.price <= med * 2.2) : raw;
   if (wi.cheap) pool = [...pool].sort((a, b) => a.price - b.price);
+  pool.colorMiss = colorMiss;
   return pool;
 }
 function choose(id, kind, slot, wi) {
@@ -342,6 +349,7 @@ function plan(wi) {
       if (wi.o.tv) { const a = spotOn(OPP[sw], 1.4, true, sl / 2, keep, 0.44, 0.25); if (a != null) { const c1 = spotOn(sw, sw0, false, a, keep, sd); if (c1 != null) cs.add(+c1.toFixed(2)); } }
       for (const c of cs) for (const flip of wi.o.eck ? [1, -1] : [1]) {
         const r = lay(sw, c, sw0, sd, chaise, flip, ch, slot, kind, wi, dz, keep, ol);
+        if (r && ch.pool.colorMiss) r.score += 3;
         if (r && (!best || r.score < best.score)) best = r;
       }
     }
@@ -561,6 +569,7 @@ function compute() {
   // pieces the user moved by hand
   r.P.forEach(p => { const mv = S.moved[p.id]; if (mv) { Object.assign(p, mv); p.rect = p.rect && footprint(p); p.moved = true; } });
   const notes = [...r.notes];
+  if (wi.color && r.P.some(p => p.id === 'sofa' && p.ch.pool.colorMiss)) notes.push(`Ein Sofa in ${COLORS[wi.color][0]} gibt es in dieser Breite gerade nicht, Faindz zeigt das passende im Stil.`);
   if (dropped.length) notes.push('Für dein Budget weggelassen: ' + dropped.join(', ') + '.');
   // after moving by hand: check again
   const bad = new Set(), dz = doorZones();
@@ -1082,8 +1091,15 @@ Only use the keys listed. Everything the person did not mention: leave out, fals
   };
 }
 async function searchExtra(x) {
+  for (const q of [...new Set([x.query, x.name])]) {
+    const res = await searchOnce(q);
+    if (res.length) return res;
+  }
+  return [];
+}
+async function searchOnce(q) {
   try {
-    const r = await fetch(PROXY + '/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: x.query }) });
+    const r = await fetch(PROXY + '/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: q }) });
     const d = r.ok ? await r.json() : {};
     return (d.results || []).filter(p => p.link && p.image && typeof p.price === 'number').slice(0, 6).map(p => ({ title: p.title, price: p.price, oldPrice: p.oldPrice || 0, shop: p.shop, link: withRef(p.link), img: p.image, size: p.size || null, dims: null }));
   } catch (e) { return []; }
@@ -1113,7 +1129,7 @@ async function makePhoto() {
     const prompt = `Image 1 is a simple 3D layout render of a room, made by an interior planning app, seen from the doorway at eye level. Turn it into ONE photorealistic interior photograph from exactly the same camera position, angle and lens.
 KEEP EXACTLY: the room shape, walls, windows and door at the same places, the floor area, and the position, size and orientation of every piece of furniture. Nothing moves, nothing is added or removed except small decoration.
 REPLACE each simplified 3D piece with the real product shown in its reference image (shape, colour, material, legs and details as in the product photo).
-Light: natural daylight through the windows, soft realistic shadows${wi.cozy ? ', warm evening lamp light' : ''}. Walls ${wi.wallColor ? 'in the colour ' + wi.wallColor : 'as in the render'}, wooden floor as in the render.
+${wi.color ? `The sofa is ${({ beige: 'beige', grau: 'grey', gruen: 'green', blau: 'blue', braun: 'cognac brown', rosa: 'pink', samt: 'velvet', cord: 'corduroy', boucle: 'bouclé' })[wi.color] || ''}, as in its reference image.\n` : ''}Light: natural daylight through the windows, soft realistic shadows${wi.cozy ? ', warm evening lamp light' : ''}. Walls ${wi.wallColor ? 'in the colour ' + wi.wallColor : 'as in the render'}, wooden floor as in the render.
 A few small natural touches are fine (a throw, cushions, books, a vase). Style: high-end interior magazine photo, believable, not a 3D render. No text, no people, no watermark.`;
     const parts = [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: shot.split(',')[1] } }];
     refs.forEach((p, i) => { const u = IMG[p.ch.prod.img]; parts.push({ text: `Image ${i + 2}: the ${label(p)} in the room — ${p.ch.prod.title}` }, { inline_data: { mime_type: 'image/jpeg', data: u.split(',')[1] } }); });
@@ -1215,7 +1231,7 @@ function go(n) {
       try {
         const r = await askAI(text), extras = r.extras.map(x => ({ ...x, results: [] }));
         await Promise.all(extras.map(async x => { x.results = await searchExtra(x); }));
-        extras.filter(x => !x.results.length).forEach(x => r.cannot.push(x.name + ': gerade nichts Passendes in den Shops gefunden'));
+        extras.filter(x => !x.results.length).forEach(x => { r.cannot.push(x.name + ': gerade nichts Passendes in den Shops gefunden'); r.heard = r.heard.filter(h => !h.toLowerCase().includes(x.name.toLowerCase())); });
         S.ai = { text, r, extras }; save();
       } catch (e) { S.ai = null; }
     })() : Promise.resolve();
