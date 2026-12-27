@@ -1,0 +1,9 @@
+OK     Text „Sofa grau 3-Sitzer“: 8 Treffer in 2.1 s · Jette Home Sofa Cord Sila | SOHO Sofa Smilla | uno Sofa mit Sitzvorzug Gary
+FEHLER Text „Stehlampe Papier“: 3 Treffer in 4.0 s · KHG Bambus-Stehleuchte 1-flamm | KHG Stehleuchte 2-flammig Bamb | Stehleuchte Eco
+OK     Text „Nachttisch 65 cm hoch“: 6 Treffer in 4.2 s · Dreamer eXpress Nachttisch Dre | Nachtkommode Landliv | Nachttisch Jamie
+OK     Text „Teppich 200x300 beige“: 14 Treffer in 4.0 s · Cameron Teppich, Beige, 200x30 | Fine Stripe Teppich, Beige, 20 | Comfy Teppich, Beige, 200x300 
+OK     Foto-Suche Spiegel: 4 Treffer in 5.5 s · Roomers Spiegel Pannone | uno Spiegel Groven | Spiegel 91 cm Shine
+OK     „Mehr wie das“: 6 Treffer in 5.8 s
+OK     Foto + Text: 6 Treffer in 5.3 s
+OK     /gemini mit gemini-3.6-flash erlaubt (HTTP 200)
+OK     /gemini mit dem alten Namen gemini-3.5-flash geht weiter (HTTP 200)
