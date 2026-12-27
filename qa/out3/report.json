@@ -3,13 +3,13 @@
   "OK     chromium: Adresse ohne Schrägstrich leitet weiter (https://www.faindz.de/test/raum/)",
   "OK     chromium: noindex gesetzt",
   "OK     chromium: Stil-Bilder geladen",
-  "OK     chromium: Raum fertig nach 4 s",
-  "OK     chromium: KI hat den Wunsch gelesen: Arbeitsplatz, Sofa grün, Wand salbeigrün",
+  "OK     chromium: Raum fertig nach 2 s",
+  "OK     chromium: KI hat den Wunsch gelesen: Homeoffice / Arbeitsplatz, Sofa grün, Wand salbeigrün",
   "OK     chromium: Arbeitsplatz drin",
   "FEHLER chromium: Extra-Stück drin: ",
   "OK     chromium: Sofa grün",
   "OK     chromium: 10 Shop-Links, alle mit Ref",
-  "OK     chromium: KI-Foto da nach 15 s ",
+  "OK     chromium: KI-Foto da nach 16 s ",
   "OK     chromium: zurück zum 3D",
   "OK     chromium: kein echter Shop-Klick",
   "OK     chromium: keine JS-Fehler ",
@@ -18,10 +18,67 @@
   "OK     webkit: Stil-Bilder geladen",
   "OK     webkit: keine JS-Fehler "
  ],
+ "probe": {
+  "Kratzbaum": {
+   "status": 200,
+   "n": 0,
+   "keys": [
+    "query",
+    "source",
+    "results",
+    "notHome"
+   ],
+   "first": []
+  },
+  "Esstisch rund Holz": {
+   "status": 200,
+   "n": 11,
+   "keys": [
+    "query",
+    "source",
+    "limited",
+    "results",
+    "weak",
+    "note",
+    "more"
+   ],
+   "first": [
+    [
+     "Esstisch rund Samson",
+     117.86,
+     true,
+     true
+    ],
+    [
+     "Esstisch Holz rund Ø 120 cm Natur Oak Esszimmertisch Eiche FSC®100%",
+     489,
+     true,
+     true
+    ],
+    [
+     "STOCKHOLM 2025 Tisch Eichenfurnier/Eichenfurnier",
+     449,
+     true,
+     true
+    ]
+   ]
+  },
+  "Klavier": {
+   "status": 200,
+   "n": 0,
+   "keys": [
+    "query",
+    "source",
+    "results",
+    "notHome"
+   ],
+   "first": []
+  }
+ },
  "result": {
   "ai": true,
   "heard": [
-   "Arbeitsplatz",
+   "Homeoffice / Arbeitsplatz",
    "Sofa grün",
    "Wand salbeigrün"
   ],
