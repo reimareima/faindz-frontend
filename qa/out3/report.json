@@ -3,13 +3,13 @@
   "OK     chromium: Adresse ohne Schrägstrich leitet weiter (https://www.faindz.de/test/raum/)",
   "OK     chromium: noindex gesetzt",
   "OK     chromium: Stil-Bilder geladen",
-  "OK     chromium: Raum fertig nach 3 s",
-  "OK     chromium: KI hat den Wunsch gelesen: Arbeitsplatz für Homeoffice, Sofa grün, Wand salbeigrün",
+  "OK     chromium: Raum fertig nach 4 s",
+  "OK     chromium: KI hat den Wunsch gelesen: Arbeitsplatz, Sofa grün, Wand salbeigrün",
   "OK     chromium: Arbeitsplatz drin",
   "FEHLER chromium: Extra-Stück drin: ",
   "OK     chromium: Sofa grün",
   "OK     chromium: 10 Shop-Links, alle mit Ref",
-  "OK     chromium: KI-Foto da nach 18 s ",
+  "OK     chromium: KI-Foto da nach 15 s ",
   "OK     chromium: zurück zum 3D",
   "OK     chromium: kein echter Shop-Klick",
   "OK     chromium: keine JS-Fehler ",
@@ -21,12 +21,12 @@
  "result": {
   "ai": true,
   "heard": [
-   "Arbeitsplatz für Homeoffice",
+   "Arbeitsplatz",
    "Sofa grün",
    "Wand salbeigrün"
   ],
   "miss": [
-   "Klavier: gerade nichts Passendes in den Shops gefunden"
+   "Kratzbaum: gerade nichts Passendes in den Shops gefunden"
   ],
   "wall": "#9caf88",
   "color": "gruen",
