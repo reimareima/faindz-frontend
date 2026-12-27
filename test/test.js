@@ -2,7 +2,7 @@
 (() => {
 const PROXY = 'https://reima-proxy-production.up.railway.app';
 const IMG_MODEL = 'gemini-nano-banana-2.1';
-const SEE_MODEL = 'gemini-3.5-flash';
+const SEE_MODEL = 'gemini-3.6-flash';   // 3.5 Flash is retired (Google sends it to 3.6 anyway)
 const AMZ = q => `https://www.amazon.de/s?k=${encodeURIComponent(String(q).replace(/\s*bis \d+\s*€/i, ''))}&tag=faindz-21`;
 const SHOPS = { otto: 'OTTO', ikea: 'IKEA', hoeffner: 'Höffner', lampenwelt: 'Lampenwelt', teppichde: 'teppich.de', rugvista: 'Rugvista', casamoro: 'Casa Moro' };
 const STYLES = [

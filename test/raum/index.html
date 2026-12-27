@@ -1073,7 +1073,7 @@ function endMove(keep) {
 // ================= AI (only on faindz.de, where the proxy accepts the page) =================
 const LIVE = /(^|\.)faindz\.de$/.test(location.hostname) || !!window.__faindzLive;
 const PROXY = 'https://reima-proxy-production.up.railway.app';
-const SEE_MODEL = 'gemini-3.5-flash', IMG_MODEL = 'gemini-nano-banana-2.1';
+const SEE_MODEL = 'gemini-3.6-flash', IMG_MODEL = 'gemini-nano-banana-2.1';
 const withRef = l => /tradedoubler\.com\/click/.test(l) ? (/epi\(/.test(l) ? l : l.replace('url(', 'epi(proto)url(')) : /awin1\.com/.test(l) && !/[?&]clickref=/.test(l) ? l + (l.includes('?') ? '&' : '?') + 'clickref=proto' : l;
 async function gemini(model, parts, cfg, ms) {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms || 60000);
