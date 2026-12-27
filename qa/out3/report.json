@@ -4,7 +4,7 @@
   "OK     chromium: noindex gesetzt",
   "OK     chromium: Stil-Bilder geladen",
   "OK     chromium: Raum fertig nach 3 s",
-  "OK     chromium: KI hat den Wunsch gelesen: Arbeitsplatz, Sofa grün, Wand salbeigrün, Klavier dazu",
+  "OK     chromium: KI hat den Wunsch gelesen: Arbeitsplatz für Homeoffice, Sofa grün, Wand salbeigrün",
   "OK     chromium: Arbeitsplatz drin",
   "FEHLER chromium: Extra-Stück drin: ",
   "OK     chromium: Sofa grün",
@@ -21,15 +21,14 @@
  "result": {
   "ai": true,
   "heard": [
-   "Arbeitsplatz",
+   "Arbeitsplatz für Homeoffice",
    "Sofa grün",
-   "Wand salbeigrün",
-   "Klavier dazu"
+   "Wand salbeigrün"
   ],
   "miss": [
    "Klavier: gerade nichts Passendes in den Shops gefunden"
   ],
-  "wall": "#87a96b",
+  "wall": "#9caf88",
   "color": "gruen",
   "ids": [
    "sofa",
@@ -49,6 +48,6 @@
    "Fernseher nicht vor dem Fenster, 3,38 m vom Sofa",
    "Schreibtisch am Fenster, gutes Tageslicht"
   ],
-  "total": 2341
+  "total": 2182
  }
 }
