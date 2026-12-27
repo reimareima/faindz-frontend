@@ -44,6 +44,8 @@ await pg.goto(SITE + '/', { waitUntil: 'load' });
 await pg.waitForTimeout(1500);
 await pg.screenshot({ path: `${OUT}/1-start.png` });
 await pg.click('#useExample');
+await pg.waitForSelector('#sWish [data-tab="text"]', { state: 'visible' });
+await pg.click('#sWish [data-tab="text"]');   // phones: own words are on the second tab
 await pg.waitForSelector('#wishText', { state: 'visible' });
 await pg.fill('#wishText', 'Helles skandinavisches Wohnzimmer mit beigem Sofa und Holz-Couchtisch');
 await pg.click('#wishSend');
