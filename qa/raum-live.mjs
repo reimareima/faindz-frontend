@@ -27,7 +27,7 @@ async function run(name, engine, opts, full) {
   await pg.tap('[data-a="next"]'); await pg.waitForTimeout(800);
   await pg.waitForFunction(() => document.querySelectorAll('.sty img[src^="data:image/jpeg"]').length >= 8, null, { timeout: 30000 }).then(() => ok(true, `${name}: Stil-Bilder geladen`)).catch(() => ok(false, `${name}: Stil-Bilder fehlen`));
   if (!full) { ok(errors.length === 0, `${name}: keine JS-Fehler ${errors.join(' | ')}`); await b.close(); return; }
-  const wish = 'Ich arbeite von zuhause, grünes Sofa, die Wand salbeigrün und ein Klavier';
+  const wish = 'Ich arbeite von zuhause, grünes Sofa, die Wand salbeigrün und ein Kratzbaum für die Katze';
   await pg.fill('#wish', wish);
   await pg.tap('[data-a="next"]');
   const t0 = Date.now();
