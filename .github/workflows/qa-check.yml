@@ -16,4 +16,4 @@ jobs:
       - name: Daten auf den Test-Branch legen
         run: |
           git config user.name "faindz-qa"; git config user.email "qa@faindz.de"
-          git add -f qa/out && git commit -qm "Prototyp-Daten [daten]" && git push -q origin HEAD:qa-check
+          git add -f qa/out2 && git commit -qm "Prototyp-Daten [daten]" && git push -q origin HEAD:qa-check
