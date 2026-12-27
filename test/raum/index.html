@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faindz Raum-Editor (Prototyp)</title>
+<meta name="claude:search" content="Prototyp eines Raum-Editors für Faindz auf dem Handy. Man gibt die Maße eines Zimmers ein, schiebt Fenster und Tür an die richtige Stelle, sagt was man braucht (Fernseher, Arbeitsplatz, Budget, Farbe) und bekommt den Raum als drehbare 3D-Szene, eingerichtet nach Laufwegen, Tür und Tageslicht, mit echten Möbeln aus Partnershops, die man im Raum antippen, tauschen und verschieben kann.">
+<meta name="robots" content="noindex,nofollow">
+<script>if (/faindz\.de$/.test(location.hostname) && !location.pathname.endsWith('/')) location.replace(location.pathname + '/' + location.search);</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/src.js"></script>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#171513;--mut:#625a51;--line:#e6dfd5;--acc:#a3154a;--soft:#f5f1eb;--ok:#2f6b3a;--warn:#9a5b00}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1{margin:0;font:300 34px/1.06 Fraunces,Georgia,serif;letter-spacing:-.025em}
+h2{margin:0;font:400 23px/1.15 Fraunces,Georgia,serif;letter-spacing:-.01em}
+.sm{font-size:12.5px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 20px 12px}
+.logo{font:400 25px/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.steps{display:flex;gap:6px}.steps i{width:22px;height:4px;border-radius:2px;background:#e9e3da;transition:background .3s}.steps i.on{background:var(--acc)}
+.main{flex:1;padding-bottom:116px}
+.pad{padding:18px 20px 24px;display:flex;flex-direction:column;gap:20px}
+.lead{margin:8px 0 0;color:var(--mut);font-size:15px}
+.lbl{font-size:14px;font-weight:600;margin:0}
+/* step 1 */
+.presets{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}.presets::-webkit-scrollbar{display:none}
+.presets button{flex:none;height:34px;padding:0 13px;border-radius:17px;border:1px solid var(--line);background:#fff;font-size:13px}
+.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dim{background:var(--soft);border-radius:16px;padding:12px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.dim small{font-size:12px;color:var(--mut)}.dim b{font-size:20px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.pm{display:flex;gap:6px}.pm button{width:44px;height:38px;border-radius:12px;border:0;background:#fff;font-size:19px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.plan{background:var(--soft);border-radius:20px;height:330px;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+.plan .room{position:absolute;background:#fff}
+.op{position:absolute;border:0;padding:0;touch-action:none;background:transparent}
+.op.sel{outline:3px solid var(--acc);outline-offset:3px;border-radius:3px}
+.tool{display:flex;gap:8px;flex-wrap:wrap}.tool button{height:42px;padding:0 14px;border-radius:13px;border:1px solid var(--ink);background:#fff;font-size:14px}
+.tool button.del{border-color:var(--line);color:var(--acc)}
+/* step 2 */
+.styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sty{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0 0 12px;border-radius:18px;text-align:left;background:#fff;border:1px solid var(--line);overflow:hidden}
+.sty[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.sty .ph{width:100%;align-self:stretch;aspect-ratio:1/0.82;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:#f4f1ec;margin-bottom:6px}
+.sty .ph img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
+.sty b{font-size:16px;padding:0 12px}.sty span{font-size:12.5px;color:var(--mut);line-height:1.35;padding:0 12px}
+.needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.need{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:#fff;text-align:left;font-size:14px;line-height:1.25}
+.need[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.need svg{flex:none}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{height:38px;padding:0 12px 0 6px;border-radius:19px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;gap:7px;font-size:13px}
+.sw i{width:26px;height:26px;border-radius:13px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.sw[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.budget{display:flex;flex-direction:column;gap:8px}
+.budget .row{display:flex;justify-content:space-between;align-items:baseline}
+.budget b{font:400 24px/1 Fraunces,Georgia,serif}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+textarea{border:1px solid var(--line);border-radius:16px;padding:12px;font:inherit;font-size:16px;resize:none;width:100%;background:#fff}
+.heard{display:flex;flex-wrap:wrap;gap:6px;min-height:0}
+.heard span{font-size:12.5px;padding:5px 10px;border-radius:12px;background:#eef3ee;color:var(--ok)}
+.heard span.no{background:#f7efe4;color:var(--warn)}
+/* step 3 */
+.stage{height:min(62vh,470px);min-height:380px;position:relative;overflow:hidden;background:linear-gradient(180deg,#f3eee7,#e4dbcf)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.tabs{position:absolute;left:12px;top:12px;display:flex;gap:2px;z-index:3;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;padding:3px}
+.tabs button{height:34px;padding:0 12px;border-radius:17px;border:0;font-size:13px;font-weight:500;background:transparent}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hint3{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;font-size:12px;color:#3f3933;background:rgba(255,255,255,.82);padding:7px 11px;border-radius:12px;width:max-content;max-width:calc(100% - 24px)}
+.movebar{position:absolute;left:12px;right:12px;bottom:12px;z-index:4;display:flex;gap:8px;align-items:center;background:rgba(23,21,19,.92);color:#fff;padding:8px 8px 8px 14px;border-radius:16px;font-size:13px}
+.movebar span{flex:1}.movebar button{height:38px;padding:0 14px;border-radius:11px;border:0;background:#fff;color:var(--ink);font-weight:500}
+.movebar button.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.pins{position:absolute;inset:0;pointer-events:none;z-index:2}
+.photo-btn{position:absolute;right:12px;top:12px;z-index:3;height:40px;padding:0 14px 0 12px;border-radius:20px;border:0;background:var(--acc);color:#fff;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:7px;box-shadow:0 4px 14px rgba(163,21,74,.3)}
+.photo{position:absolute;inset:0;z-index:6;background:#ece5da}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .4s}
+.photo.busy img{filter:blur(6px) saturate(.7) brightness(1.05)}
+.ph-wait{position:absolute;left:24px;right:24px;top:42%;transform:translateY(-50%);text-align:center;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:18px;border-radius:18px}
+.ph-wait b{font:400 22px Fraunces,Georgia,serif}.ph-wait span{font-size:13px;color:var(--mut)}
+.photo.busy .ph-wait b{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
+.ph-tag{position:absolute;left:12px;top:12px;font-size:11.5px;background:rgba(255,255,255,.85);padding:5px 9px;border-radius:10px;color:#3f3933}
+.ph-bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px}
+.ph-bar button{flex:1;height:44px;border-radius:13px;border:0;background:rgba(255,255,255,.92);font-weight:500;font-size:14px}
+.ph-bar button.solid{background:var(--ink);color:#fff}
+.pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:14px;border:2px solid #fff;padding:0;background:var(--acc);color:#fff;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:auto}
+.pin.on{background:var(--ink)}.pin.bad{background:var(--warn)}
+.load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;z-index:5;padding:0 24px;background:linear-gradient(180deg,#f3eee7,#e4dbcf)}
+.load b{font:400 23px Fraunces,Georgia,serif}
+.load ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)}
+.load li{opacity:.35;transition:opacity .3s}.load li.on{opacity:1;color:var(--ink)}
+.sum{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.sum b{font:400 30px/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.bar{height:6px;border-radius:3px;background:#eee7dd;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:3px}.bar i.over{background:var(--acc)}
+.checks{display:flex;flex-direction:column;gap:7px;margin:0;padding:14px;border-radius:18px;background:var(--soft);list-style:none;font-size:14px}
+.checks li{display:flex;gap:9px;align-items:flex-start;line-height:1.35}
+.checks svg{flex:none;margin-top:1px}
+.list{display:flex;flex-direction:column;gap:12px}
+.pc{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.pc.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pc .im{position:relative;width:88px;height:88px;border-radius:12px;background:#fff;overflow:hidden;border:0;padding:0}
+.pc .im img{width:100%;height:100%;object-fit:contain}
+.pc .im em{position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:11px;background:var(--acc);color:#fff;font:600 11px/22px Inter,sans-serif;font-style:normal;text-align:center}
+.pc .tx{display:flex;flex-direction:column;gap:3px}
+.pc .cat{font-size:12px;color:var(--mut)}
+.pc .ti{font-size:14.5px;font-weight:500;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .pr{display:flex;align-items:baseline;gap:6px;font-weight:600}
+.pc .pr s{font-weight:400;color:var(--mut);font-size:13px}
+.ok{font-size:12.5px;color:var(--ok)}
+.pc .act{display:flex;gap:6px;margin-top:4px;align-items:center}
+.btn{white-space:nowrap;height:36px;padding:0 12px;border-radius:10px;background:var(--ink);color:#fff;font-size:13px;display:inline-flex;align-items:center;text-decoration:none;font-weight:500;border:0}
+.btn2{white-space:nowrap;height:36px;padding:0 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:13px;display:inline-flex;align-items:center}
+.gone{display:flex;flex-wrap:wrap;gap:6px}.gone button{height:34px;padding:0 12px;border-radius:17px;border:1px dashed #cbc2b6;background:#fff;font-size:13px}
+.legal{font-size:11.5px;color:var(--mut);line-height:1.45;margin:0}
+/* sheet */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;transform:translateY(110%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+.sheet.open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.sheet .in{max-width:480px;margin:0 auto;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.16);padding:10px 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-height:72vh;overflow-y:auto}
+.grab{width:40px;height:5px;border-radius:3px;background:#ddd5ca;margin:0 auto 2px}
+.sh-top{display:grid;grid-template-columns:76px minmax(0,1fr) 36px;gap:12px;align-items:center}
+.sh-top img{width:76px;height:76px;object-fit:contain;border-radius:12px;border:1px solid var(--line)}
+.sh-top .x{width:36px;height:36px;border-radius:18px;border:0;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.alts{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 4px;scroll-snap-type:x mandatory}.alts::-webkit-scrollbar{display:none}
+.alt{flex:none;width:128px;scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;background:#fff;padding:8px;display:flex;flex-direction:column;gap:4px;text-align:left}
+.alt[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.alt img{width:100%;aspect-ratio:1;object-fit:contain}
+.alt b{font-size:13.5px}.alt span{font-size:12px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.sh-act{display:flex;gap:8px}.sh-act>*{flex:1;justify-content:center;height:44px}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #efe9e1;padding:12px 20px max(14px,env(safe-area-inset-bottom))}
+.foot div{max-width:440px;margin:0 auto;display:flex;gap:10px}
+.foot button{height:54px;border-radius:16px;font-size:16px}
+.back{padding:0 18px;border:1px solid var(--line);background:#fff}
+.next{flex:1;border:0;background:var(--acc);color:#fff;font-weight:500}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><span class="logo">Faindz</span><span class="steps" id="steps" aria-label="Schritt 1 von 3"><i class="on"></i><i></i><i></i></span></header>
+  <main class="main" id="main"></main>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="false" aria-label="Möbelstück"><div class="in" id="sheetIn"></div></div>
+<div class="foot"><div id="foot"></div></div>
+<p class="vh" aria-live="polite" id="live"></p>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script>
+{
+'use strict';
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const m2 = v => v.toFixed(2).replace('.', ',');
+const cm = v => Math.round(v * 100) + ' cm';
+const euro = v => typeof v === 'number' ? v.toLocaleString('de-DE', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €' : '';
+const SHOP = { otto: 'OTTO', ikea: 'IKEA', hoeffner: 'Höffner', lampenwelt: 'Lampenwelt', teppichde: 'teppich.de', rugvista: 'Rugvista', casamoro: 'Casa Moro' };
+const WALL = { A: 'hinten', B: 'rechts', C: 'vorne', D: 'links' };
+const ICON = {
+  ok: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f6b3a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  warn: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a5b00" stroke-width="2" stroke-linecap="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>',
+  tv: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="11" rx="1.5"/><path d="M9 20h6"/></svg>',
+  desk: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 9h18M5 9v10M19 9v10M13 9v5h6"/><rect x="8" y="3" width="6" height="4" rx=".5"/></svg>',
+  chair: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 11V6a2 2 0 012-2h8a2 2 0 012 2v5"/><path d="M4 11h16v5H4zM6 16v4M18 16v4"/></svg>',
+  shelf: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M5 9h14M5 15h14M8 5v4M10 5v4M15 11v4"/></svg>',
+  eck: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 8h18v5h-6v7H3z"/></svg>',
+  plant: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 15h8l-1 6H9z"/><path d="M12 15V8M12 10c-3 0-5-2-5-5 3 0 5 2 5 5zM12 8c0-3 2-5 5-5 0 3-2 5-5 5z"/></svg>'
+};
+const STY = {
+  japandi: { name: 'Japandi', desc: 'Helles Holz, Leinen, ruhig', floor: '#c9a77c', wall: '#efe9e0', wood: '#b8895a', base: { sofa: '#e4ddcf', chair: '#cdbb9f', table: '#b88d5f', rug: '#e8dfcf', media: '#c29a6c', lamp: '#f3ead9', pendant: '#f6efe2', plant: '#6f8460', art: '#d9cdb8', desk: '#c9a174', shelf: '#c29a6c' } },
+  skandi: { name: 'Skandi', desc: 'Weiß, Grau, Eiche, freundlich', floor: '#dcc6a2', wall: '#f5f3ef', wood: '#d6b98d', base: { sofa: '#bfc5ca', chair: '#d7d2c8', table: '#dcc39c', rug: '#f0ede6', media: '#f2efe9', lamp: '#f6f4f0', pendant: '#ffffff', plant: '#5f8a5e', art: '#cfd6da', desk: '#f2efe9', shelf: '#f2efe9' } },
+  dunkel: { name: 'Dunkel & warm', desc: 'Tiefes Grün, Nussbaum, Messing', floor: '#6e4a31', wall: '#d6c7b5', wood: '#5b3a27', base: { sofa: '#2e4a3e', chair: '#9a5a32', table: '#5b3a27', rug: '#8c3d2f', media: '#4f3324', lamp: '#d9b56a', pendant: '#d9b56a', plant: '#4f6b45', art: '#6b5a44', desk: '#5b3a27', shelf: '#4f3324' } },
+  retro: { name: 'Retro', desc: 'Cord, runde Formen, 70er', floor: '#a9784b', wall: '#efe2cc', wood: '#7a4d2c', base: { sofa: '#bf6e2c', chair: '#d08a3a', table: '#7a4d2c', rug: '#d8b25c', media: '#8a5a33', lamp: '#efe0c0', pendant: '#d9772f', plant: '#6a7f3f', art: '#d39a4a', desk: '#7a4d2c', shelf: '#8a5a33' } }
+};
+const COLORS = { '': ['Passend zum Stil', 'conic-gradient(#e4ddcf 0 25%,#bfc5ca 0 50%,#2e4a3e 0 75%,#bf6e2c 0)'], beige: ['Beige', '#e2d6c2'], grau: ['Grau', '#a9adb1'], gruen: ['Grün', '#4f6e57'], blau: ['Blau', '#3d5a7a'], braun: ['Cognac', '#9a5a32'], rosa: ['Rosa', '#d9a9a6'], samt: ['Samt', 'linear-gradient(135deg,#2e4a3e,#5b7f6e)'], cord: ['Cord', 'repeating-linear-gradient(90deg,#bf6e2c 0 3px,#a95f24 3px 5px)'], boucle: ['Bouclé', 'radial-gradient(circle at 30% 30%,#fff,#e9e3d7)'] };
+const NAMES = { sofa: 'Sofa', ecksofa: 'Ecksofa', chair: 'Sessel', table: 'Couchtisch', rug: 'Teppich', board: 'Sideboard', tv: 'TV-Board', lamp: 'Stehleuchte', pendant: 'Pendelleuchte', plant: 'Pflanze', plant2: 'Pflanze', art: 'Wandbild', desk: 'Schreibtisch', shelf: 'Regal' };
+const OPT_DEF = { tv: true, chair: true, desk: false, shelf: false, eck: false, plants: false };
+const DEF = { step: 1, W: 4.5, L: 4.5, H: 2.6, wall: 'A', style: 'japandi', opts: { ...OPT_DEF }, color: '', budget: 0, text: '', pick: {}, removed: [], moved: {},
+  open: [{ id: 1, wall: 'A', type: 'window', t: 0.5 }, { id: 2, wall: 'B', type: 'window', t: 0.45 }, { id: 3, wall: 'C', type: 'door', t: 0.2 }] };
+let S = JSON.parse(JSON.stringify(DEF));
+try { const s = JSON.parse(localStorage.getItem('faindz-raum-v2') || 'null'); if (s && s.W && Array.isArray(s.open)) S = { ...S, ...s, opts: { ...OPT_DEF, ...(s.opts || {}) }, step: Math.min(s.step || 1, 2) }; } catch (e) {}
+const save = () => { try { localStorage.setItem('faindz-raum-v2', JSON.stringify(S)); } catch (e) {} };
+let INTRO = false, nid = Math.max(3, ...S.open.map(o => o.id)) + 1, DATA = null, stamp = '', SEL = null, MOVE = null;
+const tint = {}, IMG = {}, PACKS = {};
+// product photos come in one file per style, so the page needs only a few files
+const PIX = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const pic = f => IMG[f] || (/^https:\/\//.test(f || '') ? f : PIX);
+function pack(name) {
+  if (PACKS[name]) return PACKS[name];
+  return PACKS[name] = fetch('pack/' + name + '.json').then(r => r.json()).then(m => { Object.assign(IMG, m); document.querySelectorAll('img[data-f]').forEach(el => { if (IMG[el.dataset.f]) el.src = IMG[el.dataset.f]; }); if (S.step === 3 && RES && !MOVE && RES.P.some(p => p.ch.prod && m[p.ch.prod.img])) render(true); }).catch(() => { delete PACKS[name]; });
+}
+const len = w => (w === 'A' || w === 'C') ? S.W : S.L;
+const OW = o => o.type === 'door' ? 0.9 : 1.2;
+const at = o => { const l = len(o.wall), h = OW(o) / 2 + 0.1; return Math.min(l - h, Math.max(h, o.t * l)); };
+
+// ================= reading the wish text =================
+const B = '(?<![a-zäöüß])', E = '(?:e|es|er|en|em|n|s)?(?![a-zäöüß])';
+const rx = s => new RegExp(B + '(?:' + s + ')' + E, 'i');
+const KW = { desk: 'schreibtisch|homeoffice|home office|arbeitsplatz|arbeitsecke|büroecke|arbeiten', tv: 'tv|fernseh|fernseher|fernsehen|glotze', shelf: 'regal|bücherregal|bücher|bücherwand', eck: 'ecksofa|l-sofa|eckcouch|wohnlandschaft', chair: 'sessel|lesesessel|leseecke', plants: 'pflanzen|grünpflanzen|dschungel|urban jungle', rug: 'teppich', art: 'bild|wandbild|bilder|poster|kunst', lamp: 'stehlampe|stehleuchte', pendant: 'deckenlampe|pendelleuchte|hängelampe', table: 'couchtisch', sofa: 'sofa|couch' };
+const COLKW = { gruen: 'grün|gruen|olive|salbei|smaragd', grau: 'grau|anthrazit', blau: 'blau|petrol|navy', beige: 'beige|creme|sand|natur|hell', braun: 'braun|cognac|camel|rost', rosa: 'rosa|pink|rose|altrosa', samt: 'samt|velours', cord: 'cord', boucle: 'bouclé|boucle|teddy' };
+const NEG = rx('kein|keine|keinen|ohne|weg|raus|nicht|brauch keinen|brauche keine|lass|nie');
+function readText(text) {
+  const r = { add: new Set(), remove: new Set(), color: '', budget: 0, cheap: false, light: 0, cozy: false, minimal: false, heard: [], miss: [] };
+  const t = String(text || '').toLowerCase().trim(); if (!t) return r;
+  const bm = t.match(/(\d{1,2}[.\s]?\d{3}|\d{3,5})\s*(?:€|euro|eur)\b|(?:budget|bis|max(?:imal)?\.?|unter|höchstens)\s*(?:von\s*)?(?:ca\.?\s*)?(\d{1,2}[.\s]?\d{3}|\d{3,5})/);
+  if (bm) { r.budget = +(bm[1] || bm[2]).replace(/[.\s]/g, ''); r.heard.push('Budget ' + euro(r.budget)); }
+  const SPLIT = /[,;!?\n]+|\.(?!\d)|\s(?:und|aber|sowie|plus|außerdem)\s/i, orig = String(text).trim().split(SPLIT);
+  const parts = t.split(SPLIT);
+  for (let pi = 0; pi < parts.length; pi++) {
+    const raw = parts[pi], own = (orig[pi] || raw).trim();
+    const c = raw.trim(); if (!c) continue;
+    let hit = !!(bm && c.includes(bm[1] || bm[2]));
+    const neg = NEG.test(c);
+    const found = Object.keys(KW).filter(k => rx(KW[k]).test(c) && !(k === 'sofa' && rx(KW.eck).test(c)) && !(k === 'table' && /schreibtisch/.test(c)));
+    for (const k of found) {
+      if (k === 'sofa') { if (neg) { r.miss.push('Ohne Sofa geht die Sitzecke nicht'); hit = true; } continue; }
+      if (neg) { r.remove.add(k); r.heard.push('Ohne ' + (k === 'plants' ? 'Pflanzen' : k === 'eck' ? 'Ecksofa' : NAMES[k])); }
+      else if (['desk', 'tv', 'shelf', 'eck', 'chair', 'plants'].includes(k)) { r.add.add(k); r.heard.push({ desk: 'Arbeitsplatz', tv: 'Fernseher', shelf: 'Regal', eck: 'Ecksofa', chair: 'Sessel', plants: 'Mehr Pflanzen' }[k]); }
+      hit = true;
+    }
+    const col = Object.keys(COLKW).find(x => rx(COLKW[x]).test(c));
+    if (col && !neg && (found.some(k => k === 'sofa' || k === 'eck') || !found.length) && !(col === 'beige' && /\bhell/.test(c) && !found.length)) { r.color = col; r.heard.push('Sofa ' + COLORS[col][0].toLowerCase()); hit = true; }
+    if (rx('günstig|billig|preiswert|sparen|wenig geld|nicht so teuer|nicht teuer|kleines budget|student').test(c)) { r.cheap = true; r.heard.push('Möglichst günstig'); hit = true; }
+    if (rx('hell|heller|freundlich|luftig|lichtdurchflutet').test(c) && !col) { r.light = 1; r.heard.push('Heller'); hit = true; }
+    if (rx('dunkler|düster|edel|moody|abends').test(c)) { r.light = -1; r.heard.push('Dunkler'); hit = true; }
+    if (rx('gemütlich|kuschelig|warm|wärmer|hyggelig|cozy|heimelig').test(c)) { r.cozy = true; r.heard.push('Gemütliches Licht'); hit = true; }
+    if (rx('minimal|minimalistisch|schlicht|weniger deko|aufgeräumt|clean|reduziert').test(c)) { r.minimal = true; r.heard.push('Schlicht, wenig Deko'); hit = true; }
+    if (rx('kind|kinder|baby|hund|katze|haustier').test(c)) { r.heard.push('Kinder/Tiere: robuste Stoffe beim Shop prüfen'); hit = true; }
+    if (!hit) r.miss.push(own.charAt(0).toUpperCase() + own.slice(1));
+  }
+  r.heard = [...new Set(r.heard)];
+  return r;
+}
+// what the room will get: the switches, changed by the text
+function wishes() {
+  const ai = S.ai && S.ai.text === S.text && S.ai.r ? S.ai.r : null;
+  if (ai) {
+    const o = { ...S.opts };
+    ai.add.forEach(k => { if (k in o) o[k] = true; }); ai.remove.forEach(k => { if (k in o) o[k] = false; });
+    const rm = new Set([...S.removed, ...ai.remove.filter(k => !(k in o))]);
+    if (ai.minimal) rm.add('art');
+    return { o, rm, color: ai.color || S.color, budget: S.budget || ai.budget, cheap: ai.cheap, light: ai.light, cozy: ai.cozy, heard: ai.heard, miss: ai.cannot, wallColor: ai.wall_color, floor: ai.floor, extras: (S.ai.extras || []).filter(x => x.results && x.results.length), ai: true };
+  }
+  const r = readText(S.text), o = { ...S.opts };
+  r.add.forEach(k => o[k] = true); r.remove.forEach(k => { if (k in o) o[k] = false; });
+  const rm = new Set([...S.removed, ...[...r.remove].filter(k => !(k in o))]);
+  if (r.minimal) rm.add('art');
+  return { o, rm, color: r.color || S.color, budget: S.budget || r.budget, cheap: r.cheap, light: r.light, cozy: r.cozy, heard: r.heard, miss: r.miss };
+}
+
+// ================= products =================
+const KINDDIM = { sofa: [1.6, 2.6], ecksofa: [2.2, 3.0], board: [0.8, 2.2], tv: [1.0, 2.2], desk: [0.8, 1.6], shelf: [0.5, 1.2] };
+function poolFor(kind, slot, wi) {
+  if (/^x\d$/.test(kind)) { const x = (wi.extras || [])[+kind[1]]; return x ? x.results : []; }
+  if (!DATA) return [];
+  const st = DATA[S.style] || {};
+  let raw = [];
+  if (kind === 'sofa' && wi.color && DATA.farbe) raw = Object.values(DATA.farbe[kind + '_' + wi.color] || {}).flat();
+  if (!raw.length) raw = (st[kind] && st[kind][slot] && st[kind][slot].length) ? st[kind][slot] : Object.values(st[kind] || {}).flat();
+  // leave out what is not really that kind of piece, and rugs whose size is not sure
+  raw = raw.filter(p => !/unterstell|paidi|kinder|klappsofa|höhenverstell.*sessel|sessel.*höhenverstell|cuddy u|u-form|office chairs|ohne rahmen/i.test(p.title));
+  if (kind === 'rug') { const f = raw.filter(p => p.size === 'fit'); if (f.length) raw = f; }
+  // a sofa or board that is clearly too wide for this spot does not count
+  const lim = KINDDIM[kind];
+  if (lim && slot && /(\d+) cm/.test(slot)) { const want = +slot.match(/(\d+) cm/)[1] / 100; raw = raw.filter(p => !p.dims || !p.dims.w || p.dims.w / 100 <= want + 0.15); }
+  const pr = raw.map(p => p.price).sort((a, b) => a - b), med = pr[pr.length >> 1] || 0;
+  let pool = med ? raw.filter(p => p.price <= med * 2.2) : raw;
+  if (wi.cheap) pool = [...pool].sort((a, b) => a.price - b.price);
+  return pool;
+}
+function choose(id, kind, slot, wi) {
+  const pool = poolFor(kind, slot, wi), key = id + '|' + kind + '|' + slot;
+  let k = S.pick[key]; if (k == null) k = AUTO[key] ?? (id === 'plant2' ? 1 : 0);
+  return { pool, prod: pool.length ? pool[Math.min(k, pool.length - 1)] : null, key, k: Math.min(k, Math.max(0, pool.length - 1)) };
+}
+let AUTO = {};
+const pdim = (p, k, def) => { const v = p && p.dims && p.dims[k]; return v ? v / 100 : def; };
+const clampK = (kind, v) => { const l = KINDDIM[kind]; return l ? Math.min(l[1], Math.max(l[0], v)) : v; };
+
+// ================= the room planner =================
+// wall frame: point "a" metres along the wall, "o" metres out from it
+function onWall(wall, a, o) { return wall === 'A' ? { x: a, z: o, rot: 0 } : wall === 'C' ? { x: a, z: S.L - o, rot: Math.PI } : wall === 'D' ? { x: o, z: a, rot: Math.PI / 2 } : { x: S.W - o, z: a, rot: -Math.PI / 2 }; }
+function rectOn(wall, a, o, w, d) { const p = onWall(wall, a, o); return (wall === 'A' || wall === 'C') ? { x0: p.x - w / 2, x1: p.x + w / 2, z0: p.z - d / 2, z1: p.z + d / 2 } : { x0: p.x - d / 2, x1: p.x + d / 2, z0: p.z - w / 2, z1: p.z + w / 2 }; }
+const OPP = { A: 'C', C: 'A', B: 'D', D: 'B' };
+const SIDES = { A: ['D', 'B'], C: ['B', 'D'], B: ['A', 'C'], D: ['C', 'A'] };
+const hitR = (a, b, m = 0) => a.x0 < b.x1 + m && a.x1 > b.x0 - m && a.z0 < b.z1 + m && a.z1 > b.z0 - m;
+const inside = r => r.x0 >= -0.001 && r.z0 >= -0.001 && r.x1 <= S.W + 0.001 && r.z1 <= S.L + 0.001;
+// zones that must stay free: the door swing and the way in
+function doorZones() {
+  return S.open.filter(o => o.type === 'door').map(o => {
+    const c = at(o), w = OW(o);
+    return { swing: rectOn(o.wall, c, (w + 0.1) / 2, w + 0.1, w + 0.1), path: rectOn(o.wall, c, 0.65, 0.9, 1.3), wall: o.wall, c };
+  });
+}
+// spans of a wall that a piece may use (tall pieces keep clear of windows)
+function wallFree(wall, a0, a1, tall, mg = 0.05) {
+  return !S.open.some(o => o.wall === wall && (o.type === 'door' || tall) && a1 > at(o) - OW(o) / 2 - (o.type === 'door' ? 0.05 : mg) && a0 < at(o) + OW(o) / 2 + (o.type === 'door' ? 0.05 : mg));
+}
+const winOn = (wall, a0, a1) => S.open.some(o => o.wall === wall && o.type === 'window' && a1 > at(o) - OW(o) / 2 && a0 < at(o) + OW(o) / 2);
+// best centre on a wall for a piece of width w, near the wished centre
+function spotOn(wall, w, tall, want, taken, depth, mg) {
+  const l = len(wall); let best = null, bd = 1e9;
+  for (let c = w / 2 + 0.02; c <= l - w / 2 - 0.02 + 1e-6; c += 0.05) {
+    if (!wallFree(wall, c - w / 2, c + w / 2, tall, mg)) continue;
+    const r = rectOn(wall, c, depth / 2 + 0.01, w, depth);
+    if (taken.some(t => hitR(r, t, 0.03))) continue;
+    const d = Math.abs(c - (want ?? l / 2));
+    if (d < bd) { bd = d; best = c; }
+  }
+  return best;
+}
+// can you walk from the door to a spot, with at least 60 cm of room?
+function reach(blocks, targets) {
+  const g = 0.1, nx = Math.ceil(S.W / g), nz = Math.ceil(S.L / g), grid = new Uint8Array(nx * nz), half = 0.28;
+  for (const b of blocks) for (let i = Math.max(0, Math.floor((b.x0 - half) / g)); i < Math.min(nx, Math.ceil((b.x1 + half) / g)); i++) for (let j = Math.max(0, Math.floor((b.z0 - half) / g)); j < Math.min(nz, Math.ceil((b.z1 + half) / g)); j++) grid[i * nz + j] = 1;
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const x = (i + .5) * g, z = (j + .5) * g; if (x < half || z < half || x > S.W - half || z > S.L - half) grid[i * nz + j] = 1; }
+  const doors = doorZones(); if (!doors.length) return targets.map(() => true);
+  const q = [], seen = new Uint8Array(nx * nz);
+  doors.forEach(d => { const p = onWall(d.wall, d.c, 0.45); const i = Math.floor(p.x / g), j = Math.floor(p.z / g); if (i >= 0 && j >= 0 && i < nx && j < nz) { q.push(i * nz + j); seen[i * nz + j] = 1; grid[i * nz + j] = 0; } });
+  while (q.length) { const c = q.pop(), i = (c / nz) | 0, j = c % nz; for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx || b >= nz) continue; const k = a * nz + b; if (!seen[k] && !grid[k]) { seen[k] = 1; q.push(k); } } }
+  return targets.map(t => { for (let i = Math.max(0, Math.floor(t.x0 / g)); i < Math.min(nx, Math.ceil(t.x1 / g)); i++) for (let j = Math.max(0, Math.floor(t.z0 / g)); j < Math.min(nz, Math.ceil(t.z1 / g)); j++) if (seen[i * nz + j]) return true; return false; });
+}
+function plan(wi) {
+  const W = S.W, L = S.L, dz = doorZones(), keep = dz.flatMap(d => [d.swing, d.path]);
+  let best = null;
+  for (const sw of ['A', 'C', 'D', 'B']) {
+    const sl = len(sw), ol = len(sw === 'A' || sw === 'C' ? 'B' : 'A');   // ol: depth of the room seen from the sofa
+    const sizes = wi.o.eck ? ['ca. 250 cm breit'] : ['ca. 240 cm breit', 'ca. 210 cm breit', 'ca. 180 cm breit'];
+    for (const slot of sizes) {
+      const kind = wi.o.eck ? 'ecksofa' : 'sofa';
+      const ch = choose('sofa', kind, slot, wi);
+      const sw0 = wi.o.eck ? clampK('ecksofa', pdim(ch.prod, 'w', 2.5)) : clampK('sofa', pdim(ch.prod, 'w', +slot.match(/\d+/)[0] / 100));
+      if (sw0 > sl - 0.3) continue;
+      const sd = 0.92, chaise = wi.o.eck ? 1.6 : 0;
+      const cs = new Set();
+      const c0 = spotOn(sw, sw0, false, sl / 2, keep, sd); if (c0 != null) cs.add(+c0.toFixed(2));
+      if (wi.o.tv) { const a = spotOn(OPP[sw], 1.4, true, sl / 2, keep, 0.44, 0.25); if (a != null) { const c1 = spotOn(sw, sw0, false, a, keep, sd); if (c1 != null) cs.add(+c1.toFixed(2)); } }
+      for (const c of cs) for (const flip of wi.o.eck ? [1, -1] : [1]) {
+        const r = lay(sw, c, sw0, sd, chaise, flip, ch, slot, kind, wi, dz, keep, ol);
+        if (r && (!best || r.score < best.score)) best = r;
+      }
+    }
+  }
+  return best;
+}
+// one complete layout with the sofa on wall sw, centred at c
+function lay(sw, c, sw0, sd, chaise, flip, sofaCh, slot, kind, wi, dz, keep, depthRoom) {
+  const P = [], taken = [...keep], notes = [], good = [];
+  let score = 0;
+  // big rooms: the sofa moves out from the wall, so the TV is not too far away
+  let off = 0.06;
+  if (wi.o.tv) { const spare = depthRoom - (chaise ? 1.6 : sd) - 0.44 - (chaise ? 2.4 : 3.2); if (spare >= 0.95) off = Math.min(spare, 1.4); }
+  const sofaR = rectOn(sw, c, sd / 2 + off, sw0, sd);
+  const add = (p, r, block = true) => { p.rect = r; P.push(p); if (block) taken.push(r); return p; };
+  const sofa = add({ id: 'sofa', kind, slot, ch: sofaCh, w: sw0, d: sd, ...onWall(sw, c, sd / 2 + off), wall: sw, eck: !!chaise, flip, off }, sofaR);
+  if (chaise) {
+    // the chaise reaches into the room on one end
+    const ca = c + flip * (sw0 / 2 - 0.46), cr = rectOn(sw, ca, chaise / 2 + off, 0.92, chaise);
+    if (!inside(cr) || keep.some(k => hitR(cr, k))) return null;
+    taken.push(cr); sofa.chaiseRect = cr;
+  }
+  score += winOn(sw, c - sw0 / 2, c + sw0 / 2) ? 1.2 : 0;          // a solid wall behind the sofa is nicer
+  score -= sw0 * 0.6;                                              // a bigger sofa is better, if it fits
+  const front = sd + off;                                          // sofa front, metres from its wall
+  if (off > 0.5) good.push(`Sofa steht ${m2(off)} m vor der Wand: Fernseher in guter Entfernung, dahinter ist ein Laufweg`);
+  const tvWall = OPP[sw], tl = len(tvWall);
+  // media on the opposite wall, centred on the sofa if possible
+  const want = (sw === 'A' || sw === 'C') === (tvWall === 'A' || tvWall === 'C') ? c : null;
+  const mKind = wi.o.tv ? 'tv' : 'board';
+  let media = null, mediaD = 0.42;
+  if (!wi.rm.has('media') && !wi.rm.has(mKind)) {
+    const roomD = depthRoom;
+    for (const slotM of (mKind === 'tv' ? ['ca. 180 cm breit', 'ca. 140 cm breit'] : ['ca. 200 cm breit', 'ca. 160 cm breit', 'ca. 120 cm breit'])) {
+      const mc = choose('media', mKind, slotM, wi), mw = clampK(mKind, pdim(mc.prod, 'w', +slotM.match(/\d+/)[0] / 100));
+      if (mw > Math.min(tl - 0.2, sw0 + 0.3)) continue;
+      const a = spotOn(tvWall, mw, mKind === 'tv', want ?? tl / 2, taken, mediaD + 0.02, mKind === 'tv' ? 0.27 : 0.05);
+      if (a == null) continue;
+      // keep 1,6 m and more between sofa front and media front for table and the way through
+      if (roomD - front - (mediaD + 0.02) < (chaise ? 1.0 : 1.5)) break;
+      const r = rectOn(tvWall, a, mediaD / 2 + 0.02, mw, mediaD);
+      if (wi.o.tv && winOn(tvWall, a - mw / 2 - 0.25, a + mw / 2 + 0.25)) { score += 4; continue; }
+      media = add({ id: 'media', kind: mKind, slot: slotM, ch: mc, w: mw, d: mediaD, ...onWall(tvWall, a, mediaD / 2 + 0.02), wall: tvWall, tv: wi.o.tv }, r);
+      if (want != null) score += Math.abs(a - want) * 0.8;
+      break;
+    }
+    if (!media) { score += wi.o.tv ? 6 : 1.5; notes.push(wi.o.tv ? 'Fernseher: Gegenüber vom Sofa ist kein Platz ohne Fenster dahinter.' : 'Sideboard: gegenüber ist kein Platz.'); }
+    else if (wi.o.tv) {
+      const dist = depthRoom - front - (mediaD + 0.02) + 0.3;
+      good.push(`Fernseher nicht vor dem Fenster, ${m2(dist)} m vom Sofa`);
+      if (dist > 3.6) score += (dist - 3.6) * 1.5;
+      if (winOn(sw, c - sw0 / 2, c + sw0 / 2)) { score += 0.8; }
+    }
+  }
+  // coffee table in front of the sofa
+  const tc = choose('table', 'table', 'Ø 80 cm', wi), round = !tc.prod || /rund|ø/i.test(tc.prod.title) || pdim(tc.prod, 'dia', 0);
+  const tw = round ? Math.min(0.9, Math.max(0.6, pdim(tc.prod, 'dia', pdim(tc.prod, 'w', 0.8)))) : Math.min(1.2, pdim(tc.prod, 'w', 1.0)), td = round ? tw : Math.min(0.7, pdim(tc.prod, 'd', 0.6));
+  const tAlong = chaise ? c - flip * 0.35 : c, tOut = front + 0.42 + td / 2;
+  const tableR = rectOn(sw, tAlong, tOut, tw, td);
+  let table = null;
+  if (!wi.rm.has('table')) {
+    if (inside(tableR) && !taken.some(t => hitR(tableR, t, 0.02)) && (!media || Math.abs((sw === 'A' || sw === 'C' ? (media.rect.z0 + media.rect.z1) / 2 : (media.rect.x0 + media.rect.x1) / 2) - (sw === 'A' || sw === 'C' ? (tableR.z0 + tableR.z1) / 2 : (tableR.x0 + tableR.x1) / 2)) > td / 2 + mediaD / 2 + 0.55)) table = add({ id: 'table', kind: 'table', slot: 'Ø 80 cm', ch: tc, w: tw, d: td, round, ...onWall(sw, tAlong, tOut), wall: sw }, tableR);
+    else { score += 3; notes.push('Couchtisch: zu wenig Platz, der Laufweg geht vor.'); }
+  }
+  // rug: front legs of the sofa stand on it
+  if (!wi.rm.has('rug')) {
+    for (const slotR of ['200x300', '160x230']) {
+      const rc = choose('rug', 'rug', slotR, wi), rw = slotR === '200x300' ? 3.0 : 2.3, rd = slotR === '200x300' ? 2.0 : 1.6;
+      const sl2 = len(sw), ra = Math.min(sl2 - rw / 2 - 0.16, Math.max(rw / 2 + 0.16, tAlong));
+      if (Math.abs(ra - tAlong) > rw / 2 - 0.4) continue;
+      const rOut = front - 0.22 + rd / 2, rr = rectOn(sw, ra, rOut, rw, rd);
+      if (rr.x0 < 0.15 || rr.z0 < 0.15 || rr.x1 > S.W - 0.15 || rr.z1 > S.L - 0.15) continue;
+      if (media && hitR(rr, media.rect, 0.08)) continue;
+      add({ id: 'rug', kind: 'rug', slot: slotR, ch: rc, w: rw, d: rd, ...onWall(sw, ra, rOut), wall: sw }, rr, false);
+      break;
+    }
+    if (!P.some(p => p.id === 'rug')) score += 1.5;
+  }
+  // armchair beside the table, facing it; on the side away from the door
+  const sideOf = s => onWall(sw, c + s * (sw0 / 2 + 0.55), 0);
+  const doorDist = s => Math.min(...dz.map(d => { const p = sideOf(s); const q = onWall(d.wall, d.c, 0.5); return Math.hypot(p.x - q.x, p.z - q.z); }), 99);
+  const sidesOrder = [1, -1].filter(s => !chaise || s !== flip).sort((a, b) => doorDist(b) - doorDist(a));
+  let chairSide = 0;
+  if (wi.o.chair && !wi.rm.has('chair')) {
+    const cc = choose('chair', 'chair', 'ca. 80 cm breit', wi), cw = Math.min(0.9, Math.max(0.6, pdim(cc.prod, 'w', 0.78))), cd = 0.8;
+    let placed = false;
+    for (const s of sidesOrder) {
+      const a = (table ? tAlong : c) + s * ((table ? tw / 2 : sw0 / 2) + 0.18 + cd / 2), o = tOut;
+      const p = onWall(sw, a, o), r = (sw === 'A' || sw === 'C') ? { x0: p.x - cd / 2, x1: p.x + cd / 2, z0: p.z - cw / 2, z1: p.z + cw / 2 } : { x0: p.x - cw / 2, x1: p.x + cw / 2, z0: p.z - cd / 2, z1: p.z + cd / 2 };
+      if (!inside(r) || taken.some(t => hitR(r, t, 0.04))) continue;
+      // turn the chair towards the table
+      const toward = Math.atan2(onWall(sw, tAlong, o).x - p.x, onWall(sw, tAlong, o).z - p.z);
+      add({ id: 'chair', kind: 'chair', slot: 'ca. 80 cm breit', ch: cc, w: cw, d: cd, x: p.x, z: p.z, rot: toward }, r);
+      chairSide = s; placed = true; break;
+    }
+    if (!placed) { score += 1.5; notes.push('Sessel: neben dem Tisch ist kein Platz frei.'); }
+  }
+  // floor lamp at the sofa end without the chair
+  if (!wi.rm.has('lamp')) {
+    const lc = choose('lamp', 'lamp', 'any', wi);
+    for (const s of [-chairSide || -1, chairSide || 1]) {
+      const a = c + s * (sw0 / 2 + 0.25), lo = off + 0.24, r = rectOn(sw, a, lo, 0.4, 0.4);
+      if (!inside(r) || taken.some(t => hitR(r, t, 0.02))) continue;
+      add({ id: 'lamp', kind: 'lamp', slot: 'any', ch: lc, w: 0.4, d: 0.4, ...onWall(sw, a, lo), arc: lc.prod && /bogen/i.test(lc.prod.title) }, r);
+      break;
+    }
+  }
+  // desk: on a free wall, best at a window for daylight
+  if (wi.o.desk && !wi.rm.has('desk')) {
+    const dc = choose('desk', 'desk', 'ca. 120 cm breit', wi), dw = clampK('desk', pdim(dc.prod, 'w', 1.2)), dd = 0.6;
+    let bestD = null;
+    for (const w of [...SIDES[sw], tvWall, sw]) {
+      const l = len(w);
+      for (let a = dw / 2 + 0.05; a <= l - dw / 2 - 0.05; a += 0.05) {
+        if (!wallFree(w, a - dw / 2, a + dw / 2, false)) continue;
+        const r = rectOn(w, a, dd / 2 + 0.02, dw, dd), zone = rectOn(w, a, dd + 0.02 + 0.4, dw * 0.8, 0.8);
+        if (!inside(zone) || taken.some(t => hitR(r, t, 0.03) || hitR(zone, t, 0.02))) continue;
+        const win = winOn(w, a - dw / 2, a + dw / 2) || S.open.some(o => o.wall === w && o.type === 'window' && Math.abs(at(o) - a) < dw / 2 + OW(o) / 2 + 0.5);
+        const s = (win ? -2 : 0) + Math.abs(a - l / 2) * 0.2 + (w === sw || w === tvWall ? 1 : 0);
+        if (!bestD || s < bestD.s) bestD = { w, a, r, zone, s, win };
+      }
+    }
+    if (bestD) { add({ id: 'desk', kind: 'desk', slot: 'ca. 120 cm breit', ch: dc, w: dw, d: dd, ...onWall(bestD.w, bestD.a, dd / 2 + 0.02), wall: bestD.w }, bestD.r); taken.push(bestD.zone); if (bestD.win) good.push('Schreibtisch am Fenster, gutes Tageslicht'); }
+    else { score += 3; notes.push('Arbeitsplatz: keine freie Wand mit Platz für Tisch und Stuhl.'); }
+  }
+  // shelf: a wall stretch without windows
+  if (wi.o.shelf && !wi.rm.has('shelf')) {
+    const sc = choose('shelf', 'shelf', 'ca. 80 cm breit', wi), shw = clampK('shelf', pdim(sc.prod, 'w', 0.8)), shd = 0.35;
+    let placed = false;
+    for (const w of [...SIDES[sw], tvWall]) {
+      const a = spotOn(w, shw, true, null, taken, shd + 0.02);
+      if (a == null) continue;
+      const r = rectOn(w, a, shd / 2 + 0.02, shw, shd);
+      add({ id: 'shelf', kind: 'shelf', slot: 'ca. 80 cm breit', ch: sc, w: shw, d: shd, ...onWall(w, a, shd / 2 + 0.02), wall: w }, r); placed = true; break;
+    }
+    if (!placed) { score += 2; notes.push('Regal: keine Wand ohne Fenster und Tür frei.'); }
+  }
+  // extra pieces the wish asked for (found live by the search)
+  (wi.extras || []).forEach((x, i) => {
+    const id = 'x' + i; if (wi.rm.has(id)) return;
+    const xc = choose(id, id, 'any', wi), xw = Math.min(2.6, Math.max(0.3, +x.w || 1)), xd = Math.min(1.2, Math.max(0.2, +x.d || 0.5)), xh = Math.min(2.3, Math.max(0.2, +x.h || 1));
+    for (const w of [...SIDES[sw], tvWall, sw]) {
+      const a = spotOn(w, xw, xh > 0.9, null, taken, xd + 0.02);
+      if (a == null) continue;
+      add({ id, kind: id, slot: 'any', ch: xc, extra: true, name: x.name, w: xw, d: xd, h: xh, ...onWall(w, a, xd / 2 + 0.02), wall: w }, rectOn(w, a, xd / 2 + 0.02, xw, xd));
+      return;
+    }
+    score += 2; notes.push(`${x.name}: an den Wänden ist kein Platz mehr frei.`);
+  });
+  // plants in free corners, near a window if possible
+  const corners = [[0.32, 0.32], [S.W - 0.32, 0.32], [0.32, S.L - 0.32], [S.W - 0.32, S.L - 0.32]].map(([x, z]) => ({ x, z, r: { x0: x - 0.25, x1: x + 0.25, z0: z - 0.25, z1: z + 0.25 }, win: S.open.some(o => o.type === 'window' && Math.hypot(onWall(o.wall, at(o), 0).x - x, onWall(o.wall, at(o), 0).z - z) < 1.6) })).sort((a, b) => b.win - a.win);
+  const nPl = wi.rm.has('plant') ? 0 : wi.o.plants ? 2 : 1;
+  for (let i = 0, n = 0; i < corners.length && n < nPl; i++) {
+    const k = corners[i]; if (taken.some(t => hitR(k.r, t, 0.02))) continue;
+    const id = n ? 'plant2' : 'plant', pc = choose(id, 'plant', 'any', wi);
+    add({ id, kind: 'plant', slot: 'any', ch: pc, w: 0.5, d: 0.5, x: k.x, z: k.z, rot: 0, type: pc.prod ? (/palme|palm/i.test(pc.prod.title) ? 'palm' : /monstera/i.test(pc.prod.title) ? 'monstera' : /olive/i.test(pc.prod.title) ? 'olive' : 'ficus') : 'ficus' }, k.r); n++;
+  }
+  // art: above the sofa, else above a board without TV, else a free side wall
+  if (!wi.rm.has('art')) {
+    const ac = choose('art', 'art', 'any', wi);
+    let aw = Math.min(1.2, sw0 * 0.55);
+    const spots = off > 0.5 ? [] : [{ w: sw, a: c, y: 1.5 }];
+    if (media && !media.tv) spots.push({ w: media.wall, a: onWall(media.wall, 0, 0) && (media.wall === 'A' || media.wall === 'C' ? media.x : media.z), y: 1.45 });
+    for (const w of SIDES[sw]) spots.push({ w, a: len(w) / 2, y: 1.5 });
+    for (const w of [sw, ...SIDES[sw]]) for (let a = aw / 2 + 0.3; a < len(w) - aw / 2 - 0.3; a += 0.25) spots.push({ w, a, y: 1.5 });
+    for (const s of [...spots, ...spots.map(x => ({ ...x, small: 1 }))]) {
+      aw = s.small ? 0.7 : Math.min(1.2, sw0 * 0.55);
+      if (winOn(s.w, s.a - aw / 2 - 0.1, s.a + aw / 2 + 0.1) || !wallFree(s.w, s.a - aw / 2, s.a + aw / 2, true)) continue;
+      if (P.some(p => p.id === 'shelf' && p.wall === s.w && Math.abs((s.w === 'A' || s.w === 'C' ? p.x : p.z) - s.a) < aw / 2 + p.w / 2)) continue;
+      add({ id: 'art', kind: 'art', slot: 'any', ch: ac, w: aw, h: s.small ? 0.5 : 0.7, wall: s.w, a: s.a, y: s.y, ...onWall(s.w, s.a, 0.03) }, null, false); break;
+    }
+  }
+  if (!wi.rm.has('lamp') && !P.some(p => p.id === 'lamp')) score += 0.5;
+  if (!wi.rm.has('art') && !P.some(p => p.id === 'art')) score += 0.5;
+  if (table && !wi.rm.has('pendant')) add({ id: 'pendant', kind: 'pendant', slot: 'any', ch: choose('pendant', 'pendant', 'any', wi), w: 0.45, d: 0.45, x: table.x, z: table.z, rot: 0 }, null, false);
+  // the way in: door to the sofa, the chair and the desk
+  const blocks = P.filter(p => p.rect && p.id !== 'rug').map(p => p.rect).concat(sofa.chaiseRect ? [sofa.chaiseRect] : []);
+  const sofaSide = s => { const a = c + s * (sw0 / 2 + 0.3); return rectOn(sw, a, front / 2 + 0.3, 0.25, front + 0.4); };
+  const tg = [{ n: 'Sofa', r: sofaSide(-1), r2: sofaSide(1) }];
+  const okS = reach(blocks, [tg[0].r, tg[0].r2]);
+  if (!okS[0] && !okS[1]) { score += 20; notes.push('Zum Sofa kommt man nur eng vorbei.'); }
+  const deskP = P.find(p => p.id === 'desk');
+  if (deskP) { const z = rectOn(deskP.wall, deskP.wall === 'A' || deskP.wall === 'C' ? deskP.x : deskP.z, 1.15, 0.5, 0.3); if (!reach(blocks, [z])[0]) { score += 6; notes.push('Zum Schreibtisch ist der Weg eng.'); } }
+  if (dz.length) good.unshift('Tür geht frei auf, Laufweg mind. 60 cm');
+  return { score, P, notes, good, sw, c };
+}
+
+// ================= state of the result =================
+let RES = null;
+function compute() {
+  const wi = wishes();
+  AUTO = {};
+  let r = plan(wi);
+  if (!r) return { wi, P: [], notes: ['Der Raum ist zu klein für ein Sofa mit Laufweg. Mach ihn etwas größer.'], good: [], total: 0 };
+  // budget: cheaper choices first, then fewer extras
+  const total = () => r.P.reduce((s, p) => s + (p.ch.prod ? p.ch.prod.price : 0), 0);
+  const dropped = [];
+  if (wi.budget && total() > wi.budget) {
+    // swap the piece that saves the most for its cheapest option, one at a time
+    for (let it = 0; it < 14 && total() > wi.budget; it++) {
+      let best = null;
+      for (const p of r.P) {
+        if (S.pick[p.ch.key] != null || !p.ch.prod) continue;
+        let ci = 0; p.ch.pool.forEach((q, i) => { if (q.price < p.ch.pool[ci].price) ci = i; });
+        const save = p.ch.prod.price - p.ch.pool[ci].price;
+        if (save > 0.5 && (!best || save > best.save)) best = { key: p.ch.key, ci, save };
+      }
+      if (!best) break;
+      AUTO[best.key] = best.ci; r = plan(wi) || r;
+    }
+    const order = ['art', 'plant2', 'pendant', 'shelf', 'plant', 'lamp', 'chair', 'rug'];
+    const full = r, fullTotal = total(), ids = [];
+    for (const id of order) { if (total() <= wi.budget) break; if (r.P.some(p => p.id === id)) { dropped.push(NAMES[id]); ids.push(id); wi.rm.add(id); r = plan(wi) || r; } }
+    // if even leaving things out does not reach the budget, keep the whole room and say so
+    if (total() > wi.budget) { ids.forEach(id => wi.rm.delete(id)); dropped.length = 0; r = full; r.notes = [...r.notes, `Unter ${euro(wi.budget)} gibt es mit diesen Shops keine komplette Einrichtung. Die günstigste kostet ${euro(Math.round(fullTotal))}, alle Stücke sind schon die günstigsten.`]; }
+  }
+  // pieces the user moved by hand
+  r.P.forEach(p => { const mv = S.moved[p.id]; if (mv) { Object.assign(p, mv); p.rect = p.rect && footprint(p); p.moved = true; } });
+  const notes = [...r.notes];
+  if (dropped.length) notes.push('Für dein Budget weggelassen: ' + dropped.join(', ') + '.');
+  // after moving by hand: check again
+  const bad = new Set(), dz = doorZones();
+  const solid = r.P.filter(p => p.rect && p.id !== 'rug');
+  solid.forEach((p, i) => { solid.forEach((q, j) => { if (j > i && hitR(p.rect, q.rect, -0.01) && (p.moved || q.moved)) { bad.add(p.id); bad.add(q.id); } }); if (p.moved && dz.some(d => hitR(p.rect, d.swing, -0.01))) bad.add(p.id); if (p.moved && !inside(p.rect)) bad.add(p.id); });
+  if (bad.size) notes.unshift([...bad].map(id => label(r.P.find(p => p.id === id))).join(', ') + ' stößt an oder steht im Weg.');
+  return { wi, P: r.P.map((p, i) => ({ ...p, n: i + 1, bad: bad.has(p.id) })), notes, good: bad.size ? r.good.filter(g => !g.startsWith('Tür')) : r.good, total: Math.round(total()) };
+}
+function footprint(p) {
+  const q = Math.abs(Math.round(p.rot / (Math.PI / 2))) % 2 === 1;   // turned 90°
+  const w = q ? p.d : p.w, d = q ? p.w : p.d;
+  return { x0: p.x - w / 2, x1: p.x + w / 2, z0: p.z - d / 2, z1: p.z + d / 2 };
+}
+const label = p => p.extra ? p.name : NAMES[p.id === 'media' ? p.kind : p.kind === 'ecksofa' ? 'ecksofa' : p.id];
+
+// colour of a piece: from a cut-out product photo, else the style colour
+function learnTints(list, done) {
+  // only photos that are here; each one once
+  const todo = list.filter(p => p.ch.prod && IMG[p.ch.prod.img] && !(p.ch.prod.img in tint) && !['art', 'rug'].includes(p.id));
+  let left = todo.length, learned = false; if (!left) return;
+  todo.forEach(p => {
+    const f = p.ch.prod.img; tint[f] = null;
+    const im = new Image(); im.src = IMG[f];
+    im.onload = im.onerror = () => {
+      try {
+        const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 32, 32);
+        const d = x.getImageData(0, 0, 32, 32).data; let r = 0, g = 0, b = 0, n = 0, white = 0;
+        for (let i = 0; i < d.length; i += 4) { const cx = (i / 4) % 32, cy = (i / 4 / 32) | 0; if (d[i] > 232 && d[i + 1] > 232 && d[i + 2] > 232) { white++; continue; } if (cx < 6 || cx > 25 || cy < 6 || cy > 25) continue; r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+        if (n > 30 && white > 1024 * 0.2) { tint[f] = `rgb(${Math.round(r / n)},${Math.round(g / n)},${Math.round(b / n)})`; learned = true; }
+      } catch (e) {}
+      if (--left === 0 && learned) done && done();
+    };
+  });
+}
+const COLHEX = { beige: '#e2d6c2', grau: '#a9adb1', gruen: '#4f6e57', blau: '#3d5a7a', braun: '#9a5a32', rosa: '#d9a9a6', samt: '#3c5a4c', cord: '#a86a3a', boucle: '#ece6da' };
+const colorOf = p => (p.ch.prod && tint[p.ch.prod.img]) || ((p.id === 'sofa') && RES && RES.wi.color && COLHEX[RES.wi.color]) || STY[S.style].base[p.id === 'plant2' ? 'plant' : p.id === 'media' ? 'media' : p.id] || STY[S.style].wood;
+
+// ================= step 1 =================
+let planGeo = null;
+function step1() {
+  const sp = 250 / Math.max(S.W, S.L), pw = S.W * sp, ph = S.L * sp, T = 10;
+  planGeo = { sp };
+  const pre = [['Klein', 3.2, 3.8], ['Mittel', 4.5, 4.5], ['Lang', 3.6, 5.6], ['Groß', 5.5, 6]].map(([n, w, l]) => `<button data-a="preset" data-w="${w}" data-l="${l}">${n} · ${m2(w).replace(',00', '')} × ${m2(l).replace(',00', '')} m</button>`).join('');
+  const dims = [['W', 'Breite'], ['L', 'Länge'], ['H', 'Höhe']].map(([k, l]) => `<div class="dim"><small>${l}</small><b>${m2(S[k])} m</b><div class="pm"><button data-a="dim" data-k="${k}" data-d="-1" aria-label="${l} kleiner">−</button><button data-a="dim" data-k="${k}" data-d="1" aria-label="${l} größer">+</button></div></div>`).join('');
+  const walls = [['A', -T, -T, pw + 2 * T, T], ['C', -T, ph, pw + 2 * T, T], ['D', -T, 0, T, ph], ['B', pw, 0, T, ph]].map(([w, x, y, a, b]) =>
+    `<button data-a="wall" data-w="${w}" aria-label="Wand ${WALL[w]}, ${m2(len(w))} m" aria-pressed="${S.wall === w}" style="position:absolute;left:${x}px;top:${y}px;width:${a}px;height:${b}px;border:0;padding:0;background:${S.wall === w ? '#a3154a' : '#2f2a25'}"></button>`).join('');
+  const ops = S.open.map(o => {
+    const l = OW(o) * sp, hz = o.wall === 'A' || o.wall === 'C', c = at(o) * sp - l / 2, door = o.type === 'door';
+    const col = door ? '#ffffff' : '#a9cfe2', name = (door ? 'Tür' : 'Fenster') + ' an Wand ' + WALL[o.wall];
+    const arc = door ? `<span aria-hidden="true" style="position:absolute;pointer-events:none;width:${l}px;height:${l}px;border:1px dashed #b9b0a4;${hz ? `left:${c}px;top:${o.wall === 'A' ? 0 : ph - l}px` : `top:${c}px;left:${o.wall === 'D' ? 0 : pw - l}px`};border-radius:${{ A: '0 0 100% 0', C: '0 100% 0 0', D: '0 0 100% 0', B: '0 0 0 100%' }[o.wall]}"></span>` : '';
+    const grip = 26, pos = hz ? `left:${c}px;top:${(o.wall === 'A' ? -T : ph) - (grip - T) / 2}px;width:${l}px;height:${grip}px` : `top:${c}px;left:${(o.wall === 'D' ? -T : pw) - (grip - T) / 2}px;height:${l}px;width:${grip}px`;
+    return arc + `<button class="op${S.sel === o.id ? ' sel' : ''}" data-op="${o.id}" aria-label="${name}. Ziehen zum Verschieben, antippen zum Auswählen" style="${pos}"><span aria-hidden="true" style="position:absolute;${hz ? `left:0;right:0;top:${(grip - T) / 2}px;height:${T}px` : `top:0;bottom:0;left:${(grip - T) / 2}px;width:${T}px`};background:${col};box-shadow:inset 0 0 0 2px #2f2a25"></span></button>`;
+  }).join('');
+  const lab = 'position:absolute;font-size:12px;font-weight:600;color:#2f2a25;background:#f5f1eb;padding:1px 5px;border-radius:4px;white-space:nowrap;pointer-events:none;';
+  const sel = S.open.find(o => o.id === S.sel);
+  const tool = sel
+    ? `<p class="lbl">${sel.type === 'door' ? 'Tür' : 'Fenster'} an Wand ${WALL[sel.wall]} · ${m2(at(sel) - OW(sel) / 2)} m Abstand zur ${sel.wall === 'A' || sel.wall === 'C' ? 'linken' : 'oberen'} Ecke</p><div class="tool">${sel.wall === 'A' || sel.wall === 'C' ? '<button data-a="nudge" data-d="-1" aria-label="10 cm nach links">← 10 cm</button><button data-a="nudge" data-d="1" aria-label="10 cm nach rechts">10 cm →</button>' : '<button data-a="nudge" data-d="-1" aria-label="10 cm nach oben">↑ 10 cm</button><button data-a="nudge" data-d="1" aria-label="10 cm nach unten">10 cm ↓</button>'}<button data-a="flip">${sel.type === 'door' ? 'Zum Fenster machen' : 'Zur Tür machen'}</button><button class="del" data-a="rm" data-id="${sel.id}">Entfernen</button></div>`
+    : `<p class="lbl">Wand ${WALL[S.wall]} · ${m2(len(S.wall))} m</p><div class="tool"><button data-a="add" data-t="window">+ Fenster</button><button data-a="add" data-t="door">+ Tür</button></div>`;
+  return `<div class="pad"><div><h1>Wie sieht dein Raum aus?</h1><p class="lead">Maße eingeben, dann Fenster und Tür dorthin ziehen, wo sie wirklich sind. Danach plant Faindz Laufwege und Möbel.</p></div>
+  <div class="presets" aria-label="Schnellauswahl">${pre}</div>
+  <div class="dims">${dims}</div>
+  <div class="plan" id="plan"><div class="room" id="room" style="left:calc(50% - ${pw / 2}px);top:${(310 - ph) / 2 + 10}px;width:${pw}px;height:${ph}px">${walls}${ops}
+    <span style="${lab}left:${pw / 2 - 26}px;top:${-T - 24}px">${m2(S.W)} m</span><span style="${lab}left:${pw + T + 4}px;top:${ph / 2 - 10}px">${m2(S.L)} m</span>
+    <span style="position:absolute;pointer-events:none;font:300 22px Fraunces,Georgia,serif;color:#8a8278;left:${pw / 2 - 32}px;top:${ph / 2 - 14}px">${(S.W * S.L).toFixed(1).replace('.', ',')} m²</span></div></div>
+  <p class="sm" style="margin:-10px 0 0">Blau = Fenster, weiß = Tür. Ziehen verschiebt, auch auf eine andere Wand. Wand antippen, um dort etwas hinzuzufügen.</p>
+  <div style="display:flex;flex-direction:column;gap:10px">${tool}</div></div>`;
+}
+let drag = null;
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.op'); if (!b || S.step !== 1) return;
+  e.preventDefault(); drag = { id: +b.dataset.op, x: e.clientX, y: e.clientY, moved: false };
+});
+document.addEventListener('pointermove', e => {
+  if (!drag || !planGeo) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+  drag.moved = true;
+  const room = $('room'); if (!room) return;
+  const r = room.getBoundingClientRect(), x = (e.clientX - r.left) / planGeo.sp, y = (e.clientY - r.top) / planGeo.sp;
+  const d = { A: Math.abs(y), C: Math.abs(y - S.L), D: Math.abs(x), B: Math.abs(x - S.W) };
+  const wall = Object.keys(d).sort((a, b) => d[a] - d[b])[0];
+  const o = S.open.find(o => o.id === drag.id); if (!o) return;
+  o.wall = wall; o.t = Math.min(1, Math.max(0, ((wall === 'A' || wall === 'C') ? x : y) / len(wall)));
+  // two openings must not overlap
+  S.open.filter(q => q !== o && q.wall === wall).forEach(q => { const gap = (OW(o) + OW(q)) / 2 + 0.1; if (Math.abs(at(q) - at(o)) < gap) o.t = (at(q) + (at(o) < at(q) ? -gap : gap)) / len(wall); });
+  S.wall = wall; S.sel = o.id;
+  $('main').innerHTML = step1();
+});
+const dragEnd = () => { if (!drag) return; if (!drag.moved) S.sel = S.sel === drag.id ? null : drag.id; drag = null; S.moved = {}; save(); render(); };
+document.addEventListener('pointerup', dragEnd); document.addEventListener('pointercancel', dragEnd);
+
+// ================= step 2 =================
+function step2() {
+  const st = Object.keys(STY).map(k => {
+    const d = DATA && DATA[k]; const ims = d ? ['sofa', 'chair', 'lamp', 'table'].map(c => Object.values(d[c] || {}).flat()[0]).filter(Boolean) : [];
+    return `<button class="sty" data-a="style" data-s="${k}" aria-pressed="${S.style === k}"><span class="ph" aria-hidden="true">${ims.map(p => `<img src="${pic(p.img)}" data-f="${esc(p.img)}" alt="" loading="lazy">`).join('')}</span><b>${STY[k].name}</b><span>${STY[k].desc}</span></button>`;
+  }).join('');
+  const N = [['tv', 'Fernseher', ICON.tv], ['chair', 'Sessel zum Lesen', ICON.chair], ['desk', 'Arbeitsplatz', ICON.desk], ['shelf', 'Bücherregal', ICON.shelf], ['eck', 'Ecksofa', ICON.eck], ['plants', 'Mehr Pflanzen', ICON.plant]];
+  const needs = N.map(([k, n, ic]) => `<button class="need" data-a="opt" data-k="${k}" aria-pressed="${!!S.opts[k]}">${ic}${n}</button>`).join('');
+  const sw = Object.entries(COLORS).map(([k, [n, bg]]) => `<button class="sw" data-a="color" data-c="${k}" aria-pressed="${S.color === k}"><i style="background:${bg}"></i>${n}</button>`).join('');
+  return `<div class="pad"><div><h1>Was brauchst du?</h1><p class="lead">${m2(S.W)} × ${m2(S.L)} m · ${S.open.filter(o => o.type === 'window').length} Fenster · ${S.open.filter(o => o.type === 'door').length} Tür</p></div>
+  <section style="display:flex;flex-direction:column;gap:10px"><p class="lbl">Stil</p><div class="styles">${st}</div></section>
+  <section style="display:flex;flex-direction:column;gap:10px"><p class="lbl">Das soll rein</p><div class="needs">${needs}</div></section>
+  <section style="display:flex;flex-direction:column;gap:10px"><p class="lbl">Sofa</p><div class="swatches">${sw}</div></section>
+  <section class="budget"><div class="row"><p class="lbl">Budget</p><b id="bval">${S.budget ? 'bis ' + euro(S.budget) : 'Egal'}</b></div>
+    <input type="range" id="budget" min="0" max="8000" step="250" value="${S.budget}" aria-label="Budget"><span class="sm">Ganz links: kein Limit. Faindz nimmt dann zuerst günstigere Stücke und lässt zuletzt Deko weg.</span></section>
+  <section style="display:flex;flex-direction:column;gap:10px"><label class="lbl" for="wish">Noch etwas? In deinen Worten</label>
+    <textarea id="wish" rows="2" placeholder="z. B. gemütlich, keine Bilder, Platz zum Arbeiten">${esc(S.text)}</textarea><div class="heard" id="heard" aria-live="polite">${heardChips()}</div></section></div>`;
+}
+function heardChips() { const r = readText(S.text); if (LIVE && S.text.trim()) return '<span>Faindz liest deinen Wunsch beim Einrichten genau</span>' + r.heard.map(h => `<span>✓ ${esc(h)}</span>`).join(''); return r.heard.map(h => `<span>✓ ${esc(h)}</span>`).join('') + r.miss.map(h => `<span class="no">Noch nicht verstanden: ${esc(h)}</span>`).join(''); }
+
+// ================= step 3: 3D =================
+let R = null;
+const loader = new THREE.TextureLoader(), texCache = {};
+const tex = (src, crop) => { if (src === PIX) return null; const k = src + (crop || ''); if (texCache[k]) return texCache[k]; const t = loader.load(src, () => R && R.draw()); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; if (crop) { t.repeat.set(crop, crop); t.offset.set((1 - crop) / 2, (1 - crop) / 2); } return texCache[k] = t; };
+function woodTexture(base) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512; const g = c.getContext('2d'), col = new THREE.Color(base);
+  for (let i = 0; i < 8; i++) {
+    const k = 0.9 + ((i * 37) % 11) / 55, cc = col.clone().multiplyScalar(k);
+    g.fillStyle = '#' + cc.getHexString(); g.fillRect(i * 64, 0, 64, 512);
+    for (let j = 0; j < 40; j++) { g.strokeStyle = `rgba(0,0,0,${0.03 + (j % 5) * 0.008})`; g.beginPath(); const x = i * 64 + ((j * 13) % 64); g.moveTo(x, 0); g.bezierCurveTo(x + 4, 170, x - 4, 340, x + 2, 512); g.stroke(); }
+    g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(i * 64, 0, 1.5, 512); g.fillRect(i * 64, ((i * 211) % 512), 64, 1.5);
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t;
+}
+function rugTexture(base) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), col = new THREE.Color(base);
+  g.fillStyle = '#' + col.getHexString(); g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 3000; i++) { const v = (Math.sin(i * 12.9898) * 43758.5453) % 1; g.fillStyle = `rgba(${v > 0 ? 255 : 0},${v > 0 ? 255 : 0},${v > 0 ? 255 : 0},0.05)`; g.fillRect((i * 37) % 256, (i * 91) % 256, 2, 2); }
+  g.strokeStyle = 'rgba(0,0,0,.12)'; g.lineWidth = 6; g.strokeRect(10, 10, 236, 236);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+}
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: new THREE.Color(c), roughness: o.r ?? 0.85, metalness: o.m ?? 0, ...(o.extra || {}) });
+function add(g, geo, material, x, y, z, opt = {}) { const me = new THREE.Mesh(geo, material); me.position.set(x, y, z); me.castShadow = opt.cast !== false; me.receiveShadow = true; g.add(me); return me; }
+function soft(w, h, d, r = 0.05) {
+  const s = new THREE.Shape(), x = -w / 2, y = -h / 2; r = Math.min(r, w / 2, h / 2);
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  const b = Math.min(r, d / 3), g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b * 0.9, bevelSegments: 3, curveSegments: 6 });
+  g.translate(0, 0, -(d - 2 * b) / 2); return g;
+}
+const light = (S2) => !!(S2 && S2.cozy);
+function model(p, wi) {
+  const g = new THREE.Group(), c = colorOf(p), wood = STY[S.style].wood, dark = mat('#2b2520', { r: .5, m: .3 });
+  const fab = mat(c, { r: .95 }), fab2 = mat(new THREE.Color(c).multiplyScalar(1.07), { r: .95 }), t = (p.ch.prod && p.ch.prod.title) || '';
+  switch (p.id) {
+    case 'sofa': {
+      const w = p.w, d = p.d, n = w > 2.05 ? 3 : 2, cw = (w - 0.36) / n;
+      add(g, soft(w, 0.24, d, .04), fab, 0, 0.22, 0);
+      for (let i = 0; i < n; i++) add(g, soft(cw - 0.02, 0.14, d - 0.28, .06), fab2, -w / 2 + 0.18 + cw * (i + .5), 0.41, 0.08);
+      add(g, soft(w, 0.46, 0.22, .07), fab, 0, 0.55, -d / 2 + 0.11);
+      for (let i = 0; i < n; i++) add(g, soft(cw - 0.03, 0.36, 0.16, .07), fab2, -w / 2 + 0.18 + cw * (i + .5), 0.6, -d / 2 + 0.28);
+      if (p.eck) {
+        // chaise: p.flip says which end, in the sofa's own left/right
+        const s = p.flip * (p.rot === Math.PI || p.rot === -Math.PI / 2 ? -1 : 1), cd = 1.6, cx = s * (w / 2 - 0.46);
+        add(g, soft(0.92, 0.24, cd - d + 0.08, .04), fab, cx, 0.22, d / 2 + (cd - d) / 2 - 0.04);
+        add(g, soft(0.72, 0.14, cd - d - 0.02, .06), fab2, cx - s * 0.04, 0.41, d / 2 + (cd - d) / 2 - 0.06);
+        add(g, soft(0.18, 0.4, cd, .07), fab, s * (w / 2 - 0.09), 0.38, (cd - d) / 2);
+        add(g, soft(0.18, 0.4, d, .07), fab, -s * (w / 2 - 0.09), 0.38, 0);
+      } else [-1, 1].forEach(s => add(g, soft(0.18, 0.4, d, .07), fab, s * (w / 2 - 0.09), 0.38, 0));
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => add(g, new THREE.CylinderGeometry(0.02, 0.015, 0.1, 10), dark, a * (w / 2 - 0.08), 0.05, b * (d / 2 - 0.08)));
+      break;
+    }
+    case 'chair': {
+      const wing = /ohren/i.test(t), sw = p.w - 0.12;
+      add(g, soft(sw, 0.14, 0.62, .05), fab2, 0, 0.44, 0.04);
+      add(g, soft(sw, wing ? 0.7 : 0.5, 0.12, .05), fab, 0, wing ? 0.82 : 0.72, -0.3);
+      if (wing) [-1, 1].forEach(s => add(g, soft(0.1, 0.5, 0.3, .04), fab, s * (sw / 2 - 0.02), 0.95, -0.18));
+      const wm = mat(wood, { r: .6 });
+      [-1, 1].forEach(s => { add(g, soft(0.08, 0.22, 0.7, .03), fab, s * (sw / 2 + 0.02), 0.52, 0); add(g, new THREE.CylinderGeometry(0.018, 0.014, 0.37, 8), wm, s * (sw / 2 - 0.02), 0.185, 0.26); add(g, new THREE.CylinderGeometry(0.018, 0.014, 0.37, 8), wm, s * (sw / 2 - 0.02), 0.185, -0.28); });
+      add(g, soft(sw + 0.04, 0.12, 0.66, .03), fab, 0, 0.42, 0);
+      break;
+    }
+    case 'table': {
+      const tm = mat(c, { r: .45 });
+      if (p.round) { add(g, new THREE.CylinderGeometry(p.w / 2, p.w / 2, 0.035, 48), tm, 0, 0.42, 0); add(g, new THREE.CylinderGeometry(0.07, 0.12, 0.4, 24), tm, 0, 0.2, 0); add(g, new THREE.CylinderGeometry(0.22, 0.24, 0.02, 32), tm, 0, 0.01, 0); }
+      else { add(g, new THREE.BoxGeometry(p.w, 0.035, p.d), tm, 0, 0.42, 0); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => add(g, new THREE.BoxGeometry(0.04, 0.4, 0.04), dark, a * (p.w / 2 - 0.06), 0.2, b * (p.d / 2 - 0.06))); }
+      break;
+    }
+    case 'media': {
+      const bm = mat(c, { r: .55 }), w = p.w, h = p.tv ? 0.48 : 0.62, top = 0.12 + h;
+      add(g, new THREE.BoxGeometry(w, h, p.d), bm, 0, 0.12 + h / 2, 0);
+      const doors = Math.max(2, Math.round(w / 0.5));
+      for (let i = 1; i < doors; i++) add(g, new THREE.BoxGeometry(0.006, h - 0.06, 0.005), mat('#000', { extra: { transparent: true, opacity: .25 } }), -w / 2 + (w / doors) * i, 0.12 + h / 2, p.d / 2 + 0.002, { cast: false });
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => add(g, new THREE.CylinderGeometry(0.018, 0.012, 0.12, 10), dark, a * (w / 2 - 0.06), 0.06, b * (p.d / 2 - 0.06)));
+      if (p.tv) {
+        // a 55" screen, 1,23 m wide
+        const tw = 1.23, th = 0.71, scr = new THREE.MeshStandardMaterial({ color: '#0d0e10', roughness: .2, metalness: .5 });
+        add(g, new THREE.BoxGeometry(tw, th, 0.03), scr, 0, top + 0.06 + th / 2, -p.d / 2 + 0.12);
+        add(g, new THREE.BoxGeometry(0.36, 0.015, 0.16), dark, 0, top + 0.008, -p.d / 2 + 0.14);
+        add(g, new THREE.BoxGeometry(0.05, 0.07, 0.03), dark, 0, top + 0.04, -p.d / 2 + 0.12);
+      } else { add(g, new THREE.CylinderGeometry(0.07, 0.05, 0.26, 20), mat('#e8e2d8', { r: .4 }), w / 2 - 0.25, top + 0.13, 0); add(g, new THREE.BoxGeometry(0.3, 0.05, 0.22), mat('#7d4b3a'), -w / 2 + 0.3, top + 0.025, 0); }
+      break;
+    }
+    case 'desk': {
+      const tm = mat(c, { r: .5 }), w = p.w, metal = mat('#2b2724', { r: .4, m: .5 });
+      add(g, new THREE.BoxGeometry(w, 0.03, p.d), tm, 0, 0.74, 0);
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => add(g, new THREE.BoxGeometry(0.035, 0.72, 0.035), metal, a * (w / 2 - 0.05), 0.36, b * (p.d / 2 - 0.05)));
+      add(g, new THREE.BoxGeometry(0.5, 0.31, 0.02), new THREE.MeshStandardMaterial({ color: '#1a1b1e', roughness: .3 }), 0.1, 1.06, -0.16);
+      add(g, new THREE.BoxGeometry(0.04, 0.14, 0.04), metal, 0.1, 0.82, -0.18);
+      add(g, new THREE.BoxGeometry(0.34, 0.012, 0.12), mat('#dcd8d2', { r: .6 }), 0.1, 0.762, 0.08);
+      const ch = new THREE.Group(), seat = mat('#3a3633', { r: .9 });
+      add(ch, soft(0.48, 0.07, 0.46, .03), seat, 0, 0.47, 0); add(ch, soft(0.46, 0.5, 0.06, .03), seat, 0, 0.8, 0.22);
+      add(ch, new THREE.CylinderGeometry(0.025, 0.025, 0.36, 10), metal, 0, 0.27, 0);
+      for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5, l = add(ch, new THREE.BoxGeometry(0.3, 0.025, 0.035), metal, Math.cos(a) * 0.15, 0.06, Math.sin(a) * 0.15); l.rotation.y = -a; }
+      ch.position.set(0, 0, p.d / 2 + 0.25); ch.rotation.y = Math.PI + 0.2; g.add(ch);
+      break;
+    }
+    case 'shelf': {
+      const sm = mat(c, { r: .6 }), w = p.w, h = 1.85, dd = p.d;
+      [-1, 1].forEach(s => add(g, new THREE.BoxGeometry(0.025, h, dd), sm, s * (w / 2 - 0.0125), h / 2, 0));
+      add(g, new THREE.BoxGeometry(w, h, 0.01), sm, 0, h / 2, -dd / 2 + 0.005);
+      for (let i = 0; i < 5; i++) add(g, new THREE.BoxGeometry(w, 0.022, dd), sm, 0, 0.04 + i * (h - 0.06) / 4, 0);
+      const bc = ['#7d4b3a', '#3e5a6b', '#c9b48a', '#5c6b4d', '#2f2f35', '#b7695a', '#e2dccf'];
+      for (let r = 0; r < 4; r++) { let x = -w / 2 + 0.04, k = r * 3; const y0 = 0.05 + r * (h - 0.06) / 4, end = w / 2 - 0.06 - (r % 2 ? 0.25 : 0.05);
+        while (x < end) { const bw = 0.025 + ((k * 7) % 4) * 0.008, bh = 0.2 + ((k * 5) % 5) * 0.025; add(g, new THREE.BoxGeometry(bw, bh, dd * 0.75), mat(bc[k % bc.length], { r: .8 }), x + bw / 2, y0 + bh / 2 + 0.012, 0.01); x += bw + 0.004; k++; } }
+      break;
+    }
+    case 'lamp': {
+      add(g, new THREE.CylinderGeometry(0.15, 0.16, 0.025, 32), dark, 0, 0.012, 0);
+      const glow = new THREE.MeshStandardMaterial({ color: new THREE.Color(c), emissive: new THREE.Color('#ffd9a0'), emissiveIntensity: .6, roughness: .9, side: THREE.DoubleSide });
+      let ly = 1.5, lx = 0, lz = 0;
+      if (p.arc) {
+        const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 0.02, 0), new THREE.Vector3(0, 2.2, 0.2), new THREE.Vector3(0, 1.8, 1.1));
+        add(g, new THREE.TubeGeometry(curve, 30, 0.012, 8), mat('#c9a55a', { r: .3, m: .8 }), 0, 0, 0);
+        add(g, new THREE.SphereGeometry(0.17, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), glow, 0, 1.62, 1.1, { cast: false }).rotation.x = Math.PI;
+        ly = 1.55; lz = 1.1;
+      } else {
+        add(g, new THREE.CylinderGeometry(0.012, 0.012, 1.42, 12), dark, 0, 0.72, 0);
+        add(g, /papier|paper|reis/i.test(t) ? new THREE.SphereGeometry(0.2, 28, 18) : new THREE.CylinderGeometry(0.15, 0.22, 0.3, 36, 1, true), glow, 0, 1.5, 0, { cast: false });
+      }
+      const pl = new THREE.PointLight('#ffcf8f', wi.cozy ? 1.0 : 0.5, 3.8, 2); pl.position.set(lx, ly - 0.05, lz); g.add(pl);
+      break;
+    }
+    case 'pendant': {
+      const y = S.H - 0.66, glow = new THREE.MeshStandardMaterial({ color: new THREE.Color(c), emissive: new THREE.Color('#ffdcaa'), emissiveIntensity: .7, roughness: .9, side: THREE.DoubleSide });
+      add(g, new THREE.CylinderGeometry(0.004, 0.004, S.H - y, 6), dark, 0, (S.H + y) / 2, 0, { cast: false });
+      const shape = /kugel|glas|bollique|ball/i.test(t) ? new THREE.SphereGeometry(0.16, 40, 24) : /metall|retro|bamyum/i.test(t) ? new THREE.ConeGeometry(0.19, 0.19, 40, 1, true) : new THREE.SphereGeometry(0.18, 40, 24);
+      add(g, shape, glow, 0, y, 0, { cast: false });
+      const pl = new THREE.PointLight('#ffd49a', wi.cozy ? 1.05 : 0.6, 4.5, 2); pl.position.set(0, y - 0.15, 0); g.add(pl);
+      break;
+    }
+    case 'plant': case 'plant2': {
+      add(g, new THREE.CylinderGeometry(0.19, 0.15, 0.4, 28), mat('#d8d0c4', { r: .7 }), 0, 0.2, 0);
+      add(g, new THREE.CylinderGeometry(0.17, 0.17, 0.02, 24), mat('#4a3a2c'), 0, 0.39, 0, { cast: false });
+      const lm = mat(c, { r: .8, extra: { flatShading: true, side: THREE.DoubleSide } }), stem = mat('#6b5440');
+      if (p.type === 'palm' || p.type === 'monstera') {
+        const n = p.type === 'palm' ? 9 : 7;
+        for (let i = 0; i < n; i++) {
+          const a = i / n * Math.PI * 2 + i * 0.3, len2 = p.type === 'palm' ? 0.75 : 0.45, tilt = 0.6 + (i % 3) * 0.2;
+          const leaf = new THREE.Mesh(p.type === 'palm' ? new THREE.PlaneGeometry(0.16, len2, 1, 4) : new THREE.CircleGeometry(0.2, 10), lm);
+          leaf.castShadow = true; const pivot = new THREE.Group(); pivot.position.set(0, p.type === 'palm' ? 0.9 : 0.75, 0); pivot.rotation.y = a; leaf.position.set(0, len2 / 2, 0); leaf.rotation.x = 0.2; pivot.rotation.z = tilt; pivot.add(leaf); g.add(pivot);
+          add(g, new THREE.CylinderGeometry(0.008, 0.012, p.type === 'palm' ? 0.55 : 0.4, 5), stem, 0, p.type === 'palm' ? 0.65 : 0.58, 0);
+        }
+      } else {
+        add(g, new THREE.CylinderGeometry(0.018, 0.025, 0.75, 8), stem, 0, 0.75, 0);
+        const sz = p.type === 'olive' ? 0.75 : 1;
+        [[0, 1.2, 0, .3], [.17, 1.05, .08, .22], [-.16, 1.07, -.06, .22], [.05, 1.38, -.1, .2], [-.08, .95, .14, .18], [.13, 1.3, .12, .17], [-.12, 1.3, .05, .16]].forEach(([x, y, z, r]) => add(g, new THREE.IcosahedronGeometry(r * sz, 1), lm, x, y, z));
+      }
+      break;
+    }
+  }
+  if (p.extra) {
+    const xm = mat(c, { r: .6 });
+    add(g, soft(p.w, p.h - 0.06, p.d, .03), xm, 0, 0.06 + (p.h - 0.06) / 2, 0);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => add(g, new THREE.BoxGeometry(0.04, 0.06, 0.04), dark, a * (p.w / 2 - 0.05), 0.03, b * (p.d / 2 - 0.05)));
+  }
+  g.rotation.y = p.rot || 0; g.position.set(p.x, 0, p.z);
+  return g;
+}
+function rugMesh(p) {
+  const tx = (p.ch.prod && IMG[p.ch.prod.img]) ? tex(pic(p.ch.prod.img), 0.56) : rugTexture(colorOf(p));
+  const geo = new THREE.BoxGeometry(p.w, 0.012, p.d);
+  const me = new THREE.Mesh(geo, tx ? new THREE.MeshStandardMaterial({ map: tx, roughness: 1 }) : mat(colorOf(p), { r: 1 }));
+  me.position.set(p.x, 0.006, p.z); me.rotation.y = p.rot || 0; me.receiveShadow = true; return me;
+}
+function artMesh(p) {
+  const g = new THREE.Group(), w = p.w, h = p.h;
+  add(g, new THREE.BoxGeometry(w + 0.05, h + 0.05, 0.03), mat('#1f1b17', { r: .5 }), 0, 0, 0.015);
+  add(g, new THREE.PlaneGeometry(w, h), (p.ch.prod && IMG[p.ch.prod.img]) ? new THREE.MeshStandardMaterial({ map: tex(pic(p.ch.prod.img), 0.78), roughness: .7 }) : mat(colorOf(p)), 0, 0, 0.032, { cast: false });
+  const q = onWall(p.wall, p.a, 0.05); g.position.set(q.x, p.y, q.z); g.rotation.y = q.rot;
+  return g;
+}
+function buildWall(w, wallMat, frameMat) {
+  const g = new THREE.Group(), l = len(w), H = S.H, T = 0.1;
+  const along = o => (w === 'C' || w === 'D') ? l - at(o) : at(o);
+  const ops = S.open.filter(o => o.wall === w).map(o => ({ o, a: along(o) - OW(o) / 2, b: along(o) + OW(o) / 2, lo: o.type === 'door' ? 0 : 0.85, hi: o.type === 'door' ? 2.05 : 2.15 })).sort((p, q) => p.a - q.a);
+  const piece = (a, b, lo, hi) => { if (b - a < 0.01 || hi - lo < 0.01) return; add(g, new THREE.BoxGeometry(b - a, hi - lo, T), wallMat, (a + b) / 2, (lo + hi) / 2, -T / 2); };
+  let x = 0;
+  ops.forEach(p => { piece(x, p.a, 0, H); piece(p.a, p.b, 0, p.lo); piece(p.a, p.b, p.hi, H); x = p.b; });
+  piece(x, l, 0, H);
+  add(g, new THREE.BoxGeometry(l, 0.07, 0.015), frameMat, l / 2, 0.035, 0.008, { cast: false });
+  ops.forEach(p => {
+    const cx = (p.a + p.b) / 2, wd = p.b - p.a, ht = p.hi - p.lo, cy = (p.lo + p.hi) / 2;
+    if (p.o.type === 'window') {
+      [[wd, .05, cx, p.lo + .025], [wd, .05, cx, p.hi - .025], [.05, ht, p.a + .025, cy], [.05, ht, p.b - .025, cy], [.035, ht, cx, cy]].forEach(([a, b, xx, yy]) => add(g, new THREE.BoxGeometry(a, b, .07), frameMat, xx, yy, -T / 2, { cast: false }));
+      add(g, new THREE.BoxGeometry(wd + .08, .03, .16), frameMat, cx, p.lo - .015, .02, { cast: false });
+      const glass = new THREE.Mesh(new THREE.PlaneGeometry(wd - .08, ht - .08), new THREE.MeshStandardMaterial({ color: '#cfe6f2', transparent: true, opacity: .18, roughness: .05, metalness: .1 }));
+      glass.position.set(cx, cy, -T / 2); g.add(glass);
+    } else {
+      [[.06, ht, p.a + .03, cy], [.06, ht, p.b - .03, cy], [wd, .06, cx, p.hi - .03]].forEach(([a, b, xx, yy]) => add(g, new THREE.BoxGeometry(a, b, .12), frameMat, xx, yy, -T / 2, { cast: false }));
+      add(g, new THREE.BoxGeometry(wd - .12, ht - .06, .04), mat('#f4f1ec', { r: .6 }), cx, (p.lo + p.hi - .06) / 2, -T + .02);
+      add(g, new THREE.CylinderGeometry(.012, .012, .14, 10), mat('#b9b2a6', { r: .3, m: .8 }), p.b - .16, 1.05, -T + .06, { cast: false }).rotation.z = Math.PI / 2;
+    }
+  });
+  if (w === 'C') { g.rotation.y = Math.PI; g.position.set(S.W, 0, S.L); }
+  if (w === 'B') { g.rotation.y = -Math.PI / 2; g.position.set(S.W, 0, 0); }
+  if (w === 'D') { g.rotation.y = Math.PI / 2; g.position.set(0, 0, S.L); }
+  return g;
+}
+const PINY = { rug: 0.05, sofa: 1.0, table: 0.6, chair: 1.05, media: 0.95, lamp: 1.85, pendant: null, plant: 1.6, plant2: 1.6, art: null, desk: 1.25, shelf: 2.0 };
+function makeScene() {
+  const stage = $('stage'); if (!stage) return;
+  const cw = stage.clientWidth, chh = stage.clientHeight;
+  if (!R) {
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.85;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    R = { renderer, camera: new THREE.PerspectiveCamera(42, 1, 0.05, 60), view: '3d', draw: () => {}, objs: {}, yaw: 0, pitch: 0 };
+    R.controls = new THREE.OrbitControls(R.camera, renderer.domElement);
+    R.controls.enableDamping = true; R.controls.dampingFactor = .08; R.controls.enablePan = false;
+    R.controls.minPolarAngle = 0.15; R.controls.maxPolarAngle = 1.38;
+    R.controls.addEventListener('change', () => R.draw());
+    bindCanvas(renderer.domElement);
+  }
+  const { renderer, camera } = R;
+  stage.prepend(renderer.domElement);
+  renderer.setSize(cw, chh, false); camera.aspect = cw / chh; camera.updateProjectionMatrix();
+  const scene = new THREE.Scene(); R.scene = scene;
+  const W = S.W, L = S.L, H = S.H, st = STY[S.style], wi = RES.wi;
+  const shade = c => { const x = new THREE.Color(c); return wi.light > 0 ? x.lerp(new THREE.Color('#ffffff'), .38) : wi.light < 0 ? x.lerp(new THREE.Color('#1c1510'), .35) : x; };
+  const floorC = () => { const x = shade(st.floor); return wi.floor > 0 ? x.lerp(new THREE.Color('#e9d8bd'), .5) : wi.floor < 0 ? x.lerp(new THREE.Color('#3b2618'), .5) : x; };
+  scene.add(new THREE.HemisphereLight(wi.cozy ? '#ffeedd' : '#fff4e6', '#8f7a62', wi.cozy ? 0.36 : 0.44));
+  // sun through the biggest window side
+  const wins = S.open.filter(o => o.type === 'window'), sw = wins[0] ? onWall(wins[0].wall, at(wins[0]), -3) : { x: W * 0.8, z: -L };
+  const sun = new THREE.DirectionalLight('#ffe9cc', wi.cozy ? 1.1 : 1.5);
+  sun.position.set(sw.x + 1, H * 2.6, sw.z); sun.target.position.set(W / 2, 0, L / 2); scene.add(sun.target);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
+  const sc = sun.shadow.camera, ext = Math.max(W, L) * 1.3; sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.near = 0.5; sc.far = 40; scene.add(sun);
+  const fill = new THREE.DirectionalLight('#f3f6ff', 0.2); fill.position.set(W * 1.5, H * 2, L * 2); scene.add(fill);
+  const ft = woodTexture('#' + floorC().getHexString()); ft.repeat.set(W / 1.4, L / 1.4);
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(W, 0.04, L), new THREE.MeshStandardMaterial({ map: ft, roughness: .55 }));
+  floor.position.set(W / 2, -0.02, L / 2); floor.receiveShadow = true; floor.name = 'floor'; scene.add(floor); R.floor = floor;
+  const wm = new THREE.MeshStandardMaterial({ color: wi.wallColor && /^#[0-9a-f]{6}$/i.test(wi.wallColor) ? new THREE.Color(wi.wallColor) : shade(st.wall), roughness: .95 }), fm = mat('#f7f5f1', { r: .5 });
+  R.walls = {}; ['A', 'B', 'C', 'D'].forEach(w => { const g = buildWall(w, wm, fm); R.walls[w] = g; scene.add(g); });
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, L), mat('#f7f4ef', { r: 1 })); ceil.rotation.x = Math.PI / 2; ceil.position.set(W / 2, H, L / 2); ceil.visible = false; scene.add(ceil); R.ceil = ceil;
+  R.objs = {};
+  RES.P.forEach(p => {
+    const o = p.id === 'rug' ? rugMesh(p) : p.id === 'art' ? artMesh(p) : model(p, wi);
+    o.userData.id = p.id; scene.add(o); R.objs[p.id] = o;
+  });
+  highlight();
+  setView(R.view, true);
+  let raf = 0;
+  R.draw = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  function frame() {
+    raf = 0;
+    let moving = false;
+    if (R.glide) { const k = Math.min(1, (performance.now() - R.glide.t0) / 1400), e = 1 - Math.pow(1 - k, 3); camera.position.lerpVectors(R.glide.from, R.glide.to, e); if (k >= 1) R.glide = null; moving = true; }
+    if (R.view !== 'walk') moving = R.controls.update() || moving;
+    else if (R.walkTo) { const p = camera.position, d = R.walkTo.clone().sub(p); if (d.length() < 0.02) R.walkTo = null; else { p.add(d.multiplyScalar(0.12)); moving = true; } applyLook(); }
+    const cp = camera.position;
+    if (R.view === '3d') { R.walls.A.visible = cp.z > 0.2; R.walls.C.visible = cp.z < L - 0.2; R.walls.D.visible = cp.x > 0.2; R.walls.B.visible = cp.x < W - 0.2; }
+    else Object.values(R.walls).forEach(w => w.visible = true);
+    if (R.view === 'top') { R.walls.A.visible = R.walls.C.visible = R.walls.B.visible = R.walls.D.visible = true; }
+    // tall pieces at a wall that is hidden would stand in the way of the view: show them see-through
+    RES.P.forEach(p => {
+      if (!['plant', 'plant2', 'shelf', 'lamp'].includes(p.id)) return;
+      const o = R.objs[p.id]; if (!o) return;
+      const near = R.view === '3d' && ((!R.walls.A.visible && p.z < 0.7) || (!R.walls.C.visible && p.z > L - 0.7) || (!R.walls.D.visible && p.x < 0.7) || (!R.walls.B.visible && p.x > W - 0.7));
+      if (!!o.userData.faded === near) return;
+      o.userData.faded = near;
+      o.traverse(m => { if (!m.isMesh) return; if (!m.userData.solidMat) m.userData.solidMat = m.material; if (near) { m.material = m.userData.solidMat.clone(); m.material.transparent = true; m.material.opacity = 0.22; m.material.depthWrite = false; m.castShadow = false; } else { m.material = m.userData.solidMat; m.castShadow = true; } });
+    });
+    renderer.render(scene, camera);
+    pins();
+    if (moving) R.draw();
+  }
+  R.draw();
+}
+// the camera looks at the sofa from where the TV stands
+function home() {
+  const sofa = RES.P.find(p => p.id === 'sofa'), W = S.W, L = S.L, H = S.H, k = Math.max(W, L);
+  const dir = sofa ? { A: [0, 1], C: [0, -1], D: [1, 0], B: [-1, 0] }[sofa.wall] : [0, 1];
+  const side = [dir[1], -dir[0]];
+  return new THREE.Vector3(W / 2 + dir[0] * k * 0.98 + side[0] * k * 0.48, H * 1.95, L / 2 + dir[1] * k * 0.98 + side[1] * k * 0.48);
+}
+function setView(v, keep) {
+  if (!keep) R.glide = null; R.view = v; const c = R.controls, cam = R.camera, W = S.W, L = S.L;
+  R.ceil.visible = v === 'walk';
+  c.enabled = v !== 'walk';
+  if (v === '3d') { if (!keep || !R.placed) { const to = home(); if (INTRO && !matchMedia('(prefers-reduced-motion: reduce)').matches) { INTRO = false; R.glide = { from: new THREE.Vector3(W / 2 + 0.01, Math.max(W, L) * 2.4, L / 2 + 0.02), to, t0: performance.now() }; cam.position.copy(R.glide.from); } else cam.position.copy(to); R.placed = true; } c.target.set(W / 2, 0.55, L / 2); c.minDistance = 2.5; c.maxDistance = Math.max(W, L) * 3; c.maxPolarAngle = 1.38; cam.fov = 42; }
+  if (v === 'top') { cam.position.set(W / 2, Math.max(W, L) * 2.3, L / 2 + 0.01); c.target.set(W / 2, 0, L / 2); cam.fov = 42; R.placed = false; }
+  if (v === 'walk') {
+    // standing in the doorway, eyes at 1,60 m, looking at the sofa
+    const d = doorZones()[0], start = d ? onWall(d.wall, d.c, 0.6) : { x: S.W / 2, z: S.L - 0.6 }, sofa = RES.P.find(p => p.id === 'sofa');
+    cam.position.set(start.x, 1.6, start.z); cam.fov = 62;
+    const tg = sofa ? new THREE.Vector3(sofa.x, 0.8, sofa.z) : new THREE.Vector3(W / 2, 1, L / 2);
+    R.yaw = Math.atan2(-(tg.x - start.x), -(tg.z - start.z)); R.pitch = -0.12; applyLook(); R.placed = false;
+  }
+  cam.updateProjectionMatrix();
+  if (v !== 'walk') c.update();
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === v)));
+  const h = $('hint3'); if (h) h.textContent = v === 'walk' ? 'Wischen zum Umschauen, auf den Boden tippen zum Hingehen' : v === 'top' ? 'Draufsicht · Möbel antippen' : 'Drehen mit einem Finger, zoomen mit zwei · Möbel antippen';
+  R.draw();
+}
+function applyLook() { const cam = R.camera; cam.rotation.order = 'YXZ'; cam.rotation.set(R.pitch, R.yaw, 0); }
+function bindCanvas(el) {
+  let down = null;
+  el.addEventListener('pointerdown', e => {
+    down = { x: e.clientX, y: e.clientY, yaw: R.yaw, pitch: R.pitch, t: Date.now() };
+    if (MOVE) { const hit = floorHit(e); if (hit) { MOVE.grab = true; R.controls.enabled = false; } }
+  });
+  el.addEventListener('pointermove', e => {
+    if (!down) return;
+    if (MOVE && MOVE.grab) { const hit = floorHit(e); if (hit) moveTo(hit); return; }
+    if (R.view === 'walk') { R.yaw = down.yaw + (e.clientX - down.x) * 0.006; R.pitch = Math.max(-0.9, Math.min(0.6, down.pitch + (e.clientY - down.y) * 0.004)); applyLook(); R.draw(); }
+  });
+  el.addEventListener('pointerup', e => {
+    const d = down; down = null;
+    if (MOVE && MOVE.grab) { MOVE.grab = false; R.controls.enabled = R.view !== 'walk'; return; }
+    if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 7) return;
+    const id = pickAt(e);
+    if (id && !MOVE) return openSheet(id);
+    if (R.view === 'walk') { const hit = floorHit(e); if (hit) { const x = Math.min(S.W - 0.3, Math.max(0.3, hit.x)), z = Math.min(S.L - 0.3, Math.max(0.3, hit.z)); R.walkTo = new THREE.Vector3(x, 1.6, z); R.draw(); } }
+  });
+  el.addEventListener('pointercancel', () => { down = null; if (MOVE) MOVE.grab = false; });
+}
+function ray(e) { const r = R.renderer.domElement.getBoundingClientRect(), rc = new THREE.Raycaster(); rc.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: -(e.clientY - r.top) / r.height * 2 + 1 }, R.camera); return rc; }
+function pickAt(e) { const hits = ray(e).intersectObjects(Object.values(R.objs), true); for (const h of hits) { let o = h.object; while (o && !o.userData.id) o = o.parent; if (o) return o.userData.id; } return null; }
+function floorHit(e) { const p = new THREE.Vector3(); return ray(e).ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) ? p : null; }
+function pins() {
+  const box = $('pins'); if (!box || !R) return;
+  const cw = R.renderer.domElement.clientWidth, chh = R.renderer.domElement.clientHeight, v = new THREE.Vector3();
+  RES.P.forEach(p => {
+    const el = box.querySelector(`[data-id="${p.id}"]`); if (!el) return;
+    const o = R.objs[p.id];
+    if (R.view === 'walk' || PHOTO.on || !o || PINY[p.id] === null || (MOVE && MOVE.id !== p.id)) { el.style.display = 'none'; return; }
+    if (p.id === 'rug') v.set(p.rect ? p.rect.x0 + 0.35 : p.x, 0.05, p.rect ? p.rect.z1 - 0.35 : p.z); else v.set(o.position.x, PINY[p.id] ?? (p.h || 1) + 0.15, o.position.z);
+    v.project(R.camera);
+    el.style.display = v.z > 1 ? 'none' : '';
+    el.style.left = ((v.x + 1) / 2 * cw) + 'px'; el.style.top = ((1 - v.y) / 2 * chh) + 'px';
+  });
+}
+function highlight() {
+  if (!R || !R.objs) return;
+  Object.entries(R.objs).forEach(([id, o]) => o.traverse(m => { if (m.isMesh && m.material && m.material.emissive && !m.userData.glow0) m.userData.glow0 = m.material.emissive.clone(); if (m.isMesh && m.userData.glow0) { const on = id === SEL; m.material = m.userData.mat0 || (m.userData.mat0 = m.material); if (on) { m.material = m.userData.mat0.clone(); m.material.emissive = new THREE.Color('#3a1020'); m.material.emissiveIntensity = 0.35; } } }));
+  Object.values(R.objs).forEach(o => { o.userData.faded = null; });
+  R.draw();
+}
+
+// ---- move a piece by hand ----
+function startMove(id) {
+  const p = RES.P.find(q => q.id === id); if (!p || id === 'art' || id === 'pendant') return;
+  MOVE = { id, grab: false, start: { x: p.x, z: p.z, rot: p.rot } }; closeSheet();
+  if (R.view === 'walk') setView('3d');
+  drawStageUi(); R.draw();
+}
+function moveTo(hit) {
+  const p = RES.P.find(q => q.id === MOVE.id), o = R.objs[MOVE.id]; if (!p || !o) return;
+  let x = Math.min(S.W - 0.2, Math.max(0.2, hit.x)), z = Math.min(S.L - 0.2, Math.max(0.2, hit.z)), rot = p.rot;
+  // close to a wall: back against it
+  const half = p.d / 2 + 0.03, dist = { A: z, C: S.L - z, D: x, B: S.W - x }, wall = Object.keys(dist).sort((a, b) => dist[a] - dist[b])[0];
+  if (dist[wall] < half + 0.35 && !['table', 'rug', 'plant', 'plant2', 'lamp', 'chair'].includes(p.id)) { const q = onWall(wall, wall === 'A' || wall === 'C' ? x : z, half); x = q.x; z = q.z; rot = q.rot; }
+  p.x = x; p.z = z; p.rot = rot; o.position.x = x; o.position.z = z; o.rotation.y = rot;
+  if (p.id === 'table') { const pd = R.objs.pendant, pp = RES.P.find(q => q.id === 'pendant'); if (pd && pp && !S.moved.pendant) { pd.position.x = x; pd.position.z = z; pp.x = x; pp.z = z; } }
+  R.draw();
+}
+function endMove(keep) {
+  if (!MOVE) return;
+  const p = RES.P.find(q => q.id === MOVE.id);
+  if (keep && p) { S.moved[MOVE.id] = { x: p.x, z: p.z, rot: p.rot }; if (MOVE.id === 'table') S.moved.pendant = { x: p.x, z: p.z, rot: 0 }; }
+  MOVE = null; save(); render(true);
+}
+
+
+// ================= AI (only on faindz.de, where the proxy accepts the page) =================
+const LIVE = /(^|\.)faindz\.de$/.test(location.hostname) || !!window.__faindzLive;
+const PROXY = 'https://reima-proxy-production.up.railway.app';
+const SEE_MODEL = 'gemini-3.5-flash', IMG_MODEL = 'gemini-nano-banana-2.1';
+const withRef = l => /tradedoubler\.com\/click/.test(l) ? (/epi\(/.test(l) ? l : l.replace('url(', 'epi(proto)url(')) : /awin1\.com/.test(l) && !/[?&]clickref=/.test(l) ? l + (l.includes('?') ? '&' : '?') + 'clickref=proto' : l;
+async function gemini(model, parts, cfg, ms) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms || 60000);
+  try {
+    const r = await fetch(PROXY + '/gemini', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal, body: JSON.stringify({ model, body: { contents: [{ parts }], generationConfig: cfg } }) });
+    if (r.status === 429) throw new Error('limit');
+    if (r.status >= 500) throw new Error('busy');
+    if (!r.ok) throw new Error('gemini ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+const OPT_KEYS = ['tv', 'chair', 'desk', 'shelf', 'eck', 'plants'], RM_KEYS = ['rug', 'art', 'lamp', 'pendant', 'table', 'media', 'plant'];
+// the wish in the person's words -> what the planner can do with it
+async function askAI(text) {
+  const prompt = `You help an interior app that plans a living room of ${m2(S.W)} x ${m2(S.L)} m. The person wrote (German): "${text}"
+The app can only do these things:
+- switch on/off: "tv" (TV on a lowboard), "chair" (armchair), "desk" (work place), "shelf" (bookshelf), "eck" (corner sofa instead of a sofa), "plants" (a second plant)
+- leave out: "rug", "art" (wall picture), "lamp" (floor lamp), "pendant" (ceiling lamp), "table" (coffee table), "media" (TV board or sideboard), "plant"
+- sofa colour/material, one of: beige, grau, gruen, blau, braun, rosa, samt, cord, boucle
+- budget in euro for everything, "cheap", lighter (1) or darker (-1) room, cozy light, minimal decoration
+- wall colour as a hex colour if the person asks for a wall colour, floor lighter (1) or darker (-1)
+- up to 3 extra pieces of furniture the person wants that are not in the list above and that can be bought (e.g. piano, dining table, bed, aquarium, cat tree). For each: German name, a German shop search phrase, and typical size in metres (w = width along the wall, d = depth, h = height).
+Return JSON:
+{"add":[...],"remove":[...],"color":null|"key","budget":null|number,"cheap":bool,"light":-1|0|1,"cozy":bool,"minimal":bool,"wall_color":null|"#rrggbb","floor":-1|0|1,
+"extras":[{"name":"Klavier","query":"Klavier schwarz","w":1.5,"d":0.6,"h":1.2}],
+"heard":["short German phrases, one per thing you understood, e.g. \\"Arbeitsplatz\\", \\"Sofa grün\\", \\"Klavier dazu\\""],
+"cannot":["short German phrases for wishes the app cannot do, e.g. \\"Dachschräge: geht im Plan noch nicht\\""]}
+Only use the keys listed. Everything the person did not mention: leave out, false, 0 or null.`;
+  const j = await gemini(SEE_MODEL, [{ text: prompt }], { responseMimeType: 'application/json', temperature: 0, thinkingConfig: { thinkingLevel: 'minimal' } }, 15000);
+  const txt = (j?.candidates?.[0]?.content?.parts || []).filter(p => p.text && !p.thought).map(p => p.text).join('');
+  const o = JSON.parse(txt), str = v => String(v ?? '').slice(0, 80);
+  const COLS = Object.keys(COLORS).filter(Boolean);
+  return {
+    add: (o.add || []).filter(k => OPT_KEYS.includes(k)), remove: (o.remove || []).filter(k => OPT_KEYS.includes(k) || RM_KEYS.includes(k)),
+    color: COLS.includes(o.color) ? o.color : '', budget: Math.max(0, Math.min(50000, Math.round(+o.budget || 0))), cheap: !!o.cheap,
+    light: [-1, 0, 1].includes(o.light) ? o.light : 0, cozy: !!o.cozy, minimal: !!o.minimal,
+    wall_color: /^#[0-9a-f]{6}$/i.test(o.wall_color || '') ? o.wall_color : null, floor: [-1, 0, 1].includes(o.floor) ? o.floor : 0,
+    extras: (o.extras || []).slice(0, 3).filter(x => x && x.name && x.query).map(x => ({ name: str(x.name), query: str(x.query), w: +x.w || 1, d: +x.d || 0.5, h: +x.h || 1 })),
+    heard: (o.heard || []).slice(0, 8).map(str), cannot: (o.cannot || []).slice(0, 5).map(str)
+  };
+}
+async function searchExtra(x) {
+  try {
+    const r = await fetch(PROXY + '/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: x.query }) });
+    const d = r.ok ? await r.json() : {};
+    return (d.results || []).filter(p => p.link && p.image && typeof p.price === 'number').slice(0, 6).map(p => ({ title: p.title, price: p.price, oldPrice: p.oldPrice || 0, shop: p.shop, link: withRef(p.link), img: p.image, size: p.size || null, dims: null }));
+  } catch (e) { return []; }
+}
+// product clicks show up in the click log like on the rest of faindz
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[rel~="sponsored"]'); if (!a || !LIVE) return;
+  try { fetch(PROXY + '/click', { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ shop: a.dataset.shop || '', where: 'raum', q: '', title: a.dataset.title || '' }) }); } catch (er) {}
+}, true);
+
+// ---- photo of the planned room ----
+const PHOTO = { on: false, busy: false, url: '', key: '', err: '' };
+const layoutKey = () => JSON.stringify([S.W, S.L, S.style, RES && RES.P.map(p => [p.id, p.ch.prod && p.ch.prod.link, +p.x.toFixed(2), +p.z.toFixed(2)])]);
+function nearestAR(w, h) { const L = [['1:1', 1], ['4:5', .8], ['3:4', .75], ['2:3', .667], ['9:16', .5625], ['5:4', 1.25], ['4:3', 1.333], ['3:2', 1.5], ['16:9', 1.778]]; const r = w / h; return L.sort((a, b) => Math.abs(a[1] - r) - Math.abs(b[1] - r))[0][0]; }
+async function makePhoto() {
+  if (!R || PHOTO.busy || !RES) return;
+  PHOTO.busy = true; PHOTO.on = true; PHOTO.err = ''; PHOTO.from = R.view; drawStageUi();
+  try {
+    // an interior photographer stands in the doorway at eye level
+    if (R.view !== 'walk') setView('walk');
+    const cv = R.renderer.domElement;
+    R.renderer.setClearColor(0xeee7dc, 1); R.renderer.render(R.scene, R.camera);
+    const shot = cv.toDataURL('image/jpeg', 0.9); R.renderer.setClearColor(0x000000, 0);
+    PHOTO.shot = shot; drawStageUi();
+    const refs = RES.P.filter(p => p.ch.prod && IMG[p.ch.prod.img] && ['sofa', 'chair', 'table', 'rug', 'media', 'lamp', 'desk', 'shelf', 'art', 'pendant'].includes(p.id)).slice(0, 8);
+    const wi = RES.wi;
+    const prompt = `Image 1 is a simple 3D layout render of a room, made by an interior planning app, seen from the doorway at eye level. Turn it into ONE photorealistic interior photograph from exactly the same camera position, angle and lens.
+KEEP EXACTLY: the room shape, walls, windows and door at the same places, the floor area, and the position, size and orientation of every piece of furniture. Nothing moves, nothing is added or removed except small decoration.
+REPLACE each simplified 3D piece with the real product shown in its reference image (shape, colour, material, legs and details as in the product photo).
+Light: natural daylight through the windows, soft realistic shadows${wi.cozy ? ', warm evening lamp light' : ''}. Walls ${wi.wallColor ? 'in the colour ' + wi.wallColor : 'as in the render'}, wooden floor as in the render.
+A few small natural touches are fine (a throw, cushions, books, a vase). Style: high-end interior magazine photo, believable, not a 3D render. No text, no people, no watermark.`;
+    const parts = [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: shot.split(',')[1] } }];
+    refs.forEach((p, i) => { const u = IMG[p.ch.prod.img]; parts.push({ text: `Image ${i + 2}: the ${label(p)} in the room — ${p.ch.prod.title}` }, { inline_data: { mime_type: 'image/jpeg', data: u.split(',')[1] } }); });
+    const j = await gemini(IMG_MODEL, parts, { responseModalities: ['Image'], imageConfig: { aspectRatio: nearestAR(cv.width, cv.height) } }, 90000);
+    const ip = (j?.candidates?.[0]?.content?.parts || []).find(x => x.inline_data || x.inlineData), d = ip && (ip.inline_data || ip.inlineData);
+    if (!d || !d.data) throw new Error('noimage');
+    PHOTO.url = `data:${d.mime_type || d.mimeType || 'image/png'};base64,${d.data}`; PHOTO.key = layoutKey();
+  } catch (e) {
+    PHOTO.err = e.message === 'limit' ? 'Gerade sind es zu viele Anfragen. Bitte in einer Minute nochmal.' : e.name === 'AbortError' ? 'Das Foto hat zu lange gedauert. Bitte nochmal versuchen.' : 'Das Foto hat nicht geklappt. Bitte nochmal versuchen.';
+  }
+  PHOTO.busy = false; drawStageUi();
+}
+function closePhoto() { PHOTO.on = false; PHOTO.err = ''; if (R && PHOTO.from && PHOTO.from !== R.view) setView(PHOTO.from); drawStageUi(); }
+
+// ================= step 3 page =================
+function step3() {
+  if (!RES) return '<div class="stage"></div>';
+  const P = RES.P, wi = RES.wi, total = RES.total;
+  const cards = P.map(p => {
+    const pr = p.ch.prod;
+    if (!pr) return `<div class="pc" id="pc-${p.id}"><span class="im" style="background:${colorOf(p)}"></span><div class="tx"><span class="cat">${label(p)}</span><span class="ti">${DATA ? 'Gerade kein passendes Stück' : 'Produkte laden …'}</span></div></div>`;
+    const dims = p.id === 'rug' ? cm(p.d).replace(' cm', '') + ' × ' + cm(p.w) : p.round ? 'Ø ' + cm(p.w) : (p.w && (p.extra || ['sofa', 'media', 'table', 'chair', 'desk', 'shelf'].includes(p.id)) ? 'ca. ' + cm(p.w) + ' breit' : '');
+    return `<div class="pc${SEL === p.id ? ' on' : ''}" id="pc-${p.id}">
+      <button class="im" data-a="sheet" data-id="${p.id}" aria-label="${label(p)} im Raum zeigen und tauschen"><img src="${pic(pr.img)}" data-f="${esc(pr.img)}" alt="" loading="lazy"><em>${p.n}</em></button>
+      <div class="tx"><span class="cat">${label(p)} · ${esc(SHOP[pr.shop] || pr.shop)}</span><span class="ti">${esc(pr.title)}</span>
+        <span class="pr">${euro(pr.price)}${pr.oldPrice > pr.price ? `<s>${euro(pr.oldPrice)}</s>` : ''}</span>${dims ? `<span class="${pr.size === 'fit' ? 'ok' : 'sm'}">${pr.size === 'fit' ? 'Maße passen · ' : 'Geplant mit '}${dims}</span>` : ''}
+        <div class="act"><a class="btn" href="${esc(pr.link)}" data-shop="${esc(pr.shop)}" data-title="${esc(pr.title)}" target="_blank" rel="sponsored noopener">Zum Shop</a>${p.ch.pool.length > 1 ? `<button class="btn2" data-a="sheet" data-id="${p.id}">${p.ch.pool.length - 1} Alternativen</button>` : ''}</div></div></div>`;
+  }).join('');
+  const pinsH = P.map(p => `<button class="pin${SEL === p.id ? ' on' : ''}${p.bad ? ' bad' : ''}" data-a="sheet" data-id="${p.id}" data-id2="${p.id}" aria-label="${label(p)}" ${PINY[p.id] === null ? 'hidden' : ''}>${p.n}</button>`).join('').replace(/data-id2="[^"]*" /g, '');
+  const checks = (wi.ai && wi.heard.length ? `<li>${ICON.ok}<span>Dein Wunsch: ${esc(wi.heard.join(', '))}</span></li>` : '') + RES.good.map(g => `<li>${ICON.ok}<span>${esc(g)}</span></li>`).join('') + RES.notes.map(n => `<li>${ICON.warn}<span>${esc(n)}</span></li>`).join('') + wi.miss.map(n => `<li>${ICON.warn}<span>Noch nicht verstanden: „${esc(n)}“</span></li>`).join('');
+  const gone = [...S.removed].map(id => `<button data-a="restore" data-id="${id}">+ ${NAMES[id] || (wi.extras && wi.extras[+id.slice(1)] ? wi.extras[+id.slice(1)].name : 'Stück')} zurück</button>`).join('');
+  const bud = wi.budget ? `<div class="bar" aria-hidden="true"><i class="${total > wi.budget ? 'over' : ''}" style="width:${Math.min(100, total / wi.budget * 100)}%"></i></div><span class="sm">${total <= wi.budget ? 'Noch ' + euro(wi.budget - total) + ' bis zu deinem Budget von ' + euro(wi.budget) : 'Über dem Budget von ' + euro(wi.budget)}</span>` : '';
+  return `<div class="stage" id="stage"><div class="pins" id="pins">${pinsH}</div>
+    <div class="tabs" role="group" aria-label="Ansicht"><button data-a="view" data-v="3d" aria-pressed="true">3D</button><button data-a="view" data-v="top" aria-pressed="false">Von oben</button><button data-a="view" data-v="walk" aria-pressed="false">Umschauen</button></div>
+    <div id="stageUi"></div></div>
+  <div class="pad" style="gap:16px">
+    <div class="sum"><div><h2>Dein Raum in ${STY[S.style].name}</h2><span class="sm">${P.length} Stücke für ${m2(S.W)} × ${m2(S.L)} m</span></div><div style="text-align:right;flex:none"><span class="sm">Zusammen</span><br><b>${total ? euro(total) : '…'}</b></div></div>
+    ${bud}
+    <ul class="checks" aria-label="Raum-Check">${checks}</ul>
+    ${Object.keys(S.moved).length ? '<button class="btn2" data-a="reset" style="align-self:flex-start">Verschobene Möbel zurücksetzen</button>' : ''}
+    <div class="list">${cards}</div>
+    ${gone ? `<div class="gone">${gone}</div>` : ''}
+    <p class="legal">Anzeige: Links zu Partnershops. Kaufst du darüber, bekommen wir eine Provision, der Preis bleibt für dich gleich. Preise ${esc(stamp)}, bitte beim Shop prüfen. Die 3D-Möbel zeigen Größe, Platz und Farbe, nicht jedes Detail.</p>
+  </div>`;
+}
+function drawStageUi() {
+  const ui = $('stageUi'); if (!ui) return;
+  if (PHOTO.on) {
+    const img = PHOTO.url && !PHOTO.busy ? PHOTO.url : PHOTO.shot;
+    ui.innerHTML = `<div class="photo${PHOTO.busy ? ' busy' : ''}">${img ? `<img src="${img}" alt="${PHOTO.busy ? '' : 'KI-Foto deines eingerichteten Raums'}">` : ''}
+      ${PHOTO.busy ? '<div class="ph-wait"><b>Faindz macht ein Foto</b><span>Echte Möbel, echtes Licht · ca. 20 Sekunden</span></div>' : ''}
+      ${PHOTO.err ? `<div class="ph-wait"><b>Kein Foto</b><span>${esc(PHOTO.err)}</span></div>` : ''}
+      ${!PHOTO.busy && PHOTO.url && !PHOTO.err ? '<span class="ph-tag">KI-Foto · Details können vom Produkt abweichen</span>' : ''}
+      <div class="ph-bar"><button data-a="photoClose">Zurück zum 3D</button>${PHOTO.busy ? '' : '<button class="solid" data-a="photoAgain">Neues Foto</button>'}</div></div>`;
+    pins(); return;
+  }
+  ui.innerHTML = MOVE ? `<div class="movebar"><span>${label(RES.P.find(p => p.id === MOVE.id))}: mit dem Finger auf dem Boden ziehen</span><button class="ghost" data-a="moveno">Abbrechen</button><button data-a="moveok">Fertig</button></div>`
+    : `${LIVE ? '<button class="photo-btn" data-a="photo"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Als Foto</button>' : ''}<span class="hint3" id="hint3">Drehen mit einem Finger, zoomen mit zwei · Möbel antippen</span>`;
+  pins();
+}
+function openSheet(id) {
+  const p = RES.P.find(q => q.id === id); if (!p) return;
+  SEL = id; highlight();
+  document.querySelectorAll('.pc').forEach(e => e.classList.toggle('on', e.id === 'pc-' + id));
+  const pr = p.ch.prod, pool = p.ch.pool;
+  const alts = pool.map((q, i) => `<button class="alt" data-a="alt" data-id="${id}" data-k="${i}" aria-pressed="${i === p.ch.k}"><img src="${pic(q.img)}" data-f="${esc(q.img)}" alt="" loading="lazy"><b>${euro(q.price)}</b><span>${esc(SHOP[q.shop] || q.shop)} · ${esc(q.title)}</span></button>`).join('');
+  $('sheetIn').innerHTML = `<div class="grab" aria-hidden="true"></div>
+    <div class="sh-top">${pr ? `<img src="${pic(pr.img)}" data-f="${esc(pr.img)}" alt="">` : '<span></span>'}<div><span class="sm">${label(p)}${pr ? ' · ' + esc(SHOP[pr.shop] || pr.shop) : ''}</span><div style="font-weight:500;line-height:1.3">${pr ? esc(pr.title) : 'Kein Produkt'}</div><b>${pr ? euro(pr.price) : ''}</b></div><button class="x" data-a="close" aria-label="Schließen"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#171513" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    ${pool.length > 1 ? `<p class="lbl" style="margin:0">Passt auch hier hin</p><div class="alts">${alts}</div>` : ''}
+    <div class="sh-act">${pr ? `<a class="btn" href="${esc(pr.link)}" data-shop="${esc(pr.shop)}" data-title="${esc(pr.title)}" target="_blank" rel="sponsored noopener">Zum Shop</a>` : ''}${id !== 'art' && id !== 'pendant' && id !== 'rug' ? `<button class="btn2" data-a="move" data-id="${id}">Verschieben</button>` : ''}${id !== 'sofa' ? `<button class="btn2" data-a="remove" data-id="${id}">Entfernen</button>` : ''}</div>`;
+  $('sheet').classList.add('open');
+  $('live').textContent = label(p) + ' ausgewählt';
+}
+function closeSheet() { $('sheet').classList.remove('open'); SEL = null; highlight(); document.querySelectorAll('.pc.on').forEach(e => e.classList.remove('on')); }
+
+// ================= flow =================
+let loadT = 0, RUN = 0;
+function render(keepCam) {
+  const st = $('steps'); st.setAttribute('aria-label', 'Schritt ' + S.step + ' von 3'); [...st.children].forEach((i, k) => i.className = k < S.step ? 'on' : '');
+  if (S.step === 3) RES = compute();
+  $('main').innerHTML = S.step === 1 ? step1() : S.step === 2 ? step2() : step3();
+  $('foot').innerHTML = (S.step > 1 ? '<button class="back" data-a="back">Zurück</button>' : '') + `<button class="next" data-a="next">${S.step === 1 ? 'Weiter' : S.step === 2 ? 'Raum einrichten' : 'Wünsche ändern'}</button>`;
+  if (S.step === 3 && PHOTO.on && !PHOTO.busy && PHOTO.key !== layoutKey()) { PHOTO.on = false; PHOTO.url = ''; }
+  if (S.step === 3) { if (RES.wi.color) pack('farbe'); if (R && !keepCam) R.placed = false; makeScene(); drawStageUi(); learnTints(RES.P, () => { if (S.step === 3 && !MOVE) render(true); }); }
+}
+function go(n) {
+  closeSheet(); MOVE = null;
+  S.step = n; save();
+  if (n === 3) {
+    $('main').innerHTML = `<div class="stage"><div class="load"><b>Faindz plant deinen Raum</b><ol><li class="on">Tür, Fenster und Laufwege prüfen</li><li>Sofa und Blickrichtung festlegen</li><li>Passende Stücke aus 7 Shops wählen</li></ol></div></div>`;
+    [...$('steps').children].forEach((i, k) => i.className = k < 3 ? 'on' : '');
+    $('foot').innerHTML = '';
+    const lis = () => [...document.querySelectorAll('.load li')];
+    const needAI = LIVE && S.text.trim() && !(S.ai && S.ai.text === S.text);
+    if (needAI) $('main').querySelector('ol').insertAdjacentHTML('afterbegin', '<li class="on">Deinen Wunsch lesen</li>');
+    clearTimeout(loadT); const t0 = Date.now(), run = ++RUN;
+    const work = needAI ? (async () => {
+      const text = S.text;
+      try {
+        const r = await askAI(text), extras = r.extras.map(x => ({ ...x, results: [] }));
+        await Promise.all(extras.map(async x => { x.results = await searchExtra(x); }));
+        extras.filter(x => !x.results.length).forEach(x => r.cannot.push(x.name + ': gerade nichts Passendes in den Shops gefunden'));
+        S.ai = { text, r, extras }; save();
+      } catch (e) { S.ai = null; }
+    })() : Promise.resolve();
+    setTimeout(() => lis()[needAI ? 2 : 1]?.classList.add('on'), 450); setTimeout(() => lis()[needAI ? 3 : 2]?.classList.add('on'), 900);
+    work.then(() => { if (run !== RUN) return; loadT = setTimeout(() => { if (S.step !== 3) return; if (R) R.view = '3d'; INTRO = true; render(); }, Math.max(0, 1350 - (Date.now() - t0))); });
+    scrollTo(0, 0); return;
+  }
+  render(); scrollTo(0, 0);
+}
+const clamp = (v, a, b) => Math.round(Math.min(b, Math.max(a, v)) * 10) / 10;
+const LIM = { W: [2.6, 8], L: [2.6, 8], H: [2.2, 3.5] };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const d = b.dataset, sel = S.open.find(o => o.id === S.sel);
+  switch (d.a) {
+    case 'dim': S[d.k] = clamp(S[d.k] + 0.1 * d.d, ...LIM[d.k]); S.moved = {}; break;
+    case 'preset': S.W = +d.w; S.L = +d.l; S.moved = {}; break;
+    case 'wall': S.wall = d.w; S.sel = null; break;
+    case 'add': { const o = { id: nid++, wall: S.wall, type: d.t, t: 0.5 }; S.open.push(o); S.sel = o.id; const same = S.open.filter(q => q !== o && q.wall === o.wall); for (const t of [0.5, 0.25, 0.75, 0.15, 0.85]) { o.t = t; if (!same.some(q => Math.abs(at(q) - at(o)) < (OW(o) + OW(q)) / 2 + 0.1)) break; } S.moved = {}; break; }
+    case 'rm': S.open = S.open.filter(o => o.id != d.id); S.sel = null; S.moved = {}; break;
+    case 'nudge': if (sel) { sel.t = Math.min(1, Math.max(0, (at(sel) + 0.1 * d.d) / len(sel.wall))); S.moved = {}; } break;
+    case 'flip': if (sel) { sel.type = sel.type === 'door' ? 'window' : 'door'; S.moved = {}; } break;
+    case 'style': S.style = d.s; S.pick = {}; break;
+    case 'opt': S.opts[d.k] = !S.opts[d.k]; if (d.k === 'eck' && S.opts.eck) S.opts.chair = S.opts.chair; S.moved = {}; break;
+    case 'color': S.color = d.c; S.pick = {}; if (d.c) pack('farbe'); break;
+    case 'view': if (R && !MOVE) { if (PHOTO.on) { PHOTO.on = false; drawStageUi(); } setView(d.v); } return;
+    case 'photo': return makePhoto();
+    case 'photoAgain': return makePhoto();
+    case 'photoClose': return closePhoto();
+    case 'sheet': return openSheet(d.id);
+    case 'close': return closeSheet();
+    case 'alt': { const p = RES.P.find(q => q.id === d.id); if (p) { S.pick[p.ch.key] = +d.k; save(); const keepSel = d.id; render(true); openSheet(keepSel); } return; }
+    case 'move': return startMove(d.id);
+    case 'moveok': return endMove(true);
+    case 'moveno': { const p = RES.P.find(q => q.id === MOVE.id); if (p) Object.assign(p, MOVE.start); return endMove(false); }
+    case 'remove': { const id = d.id === 'media' ? 'media' : d.id; if (!S.removed.includes(id)) S.removed.push(id); delete S.moved[id]; closeSheet(); save(); return render(true); }
+    case 'restore': S.removed = S.removed.filter(x => x !== d.id); save(); return render(true);
+    case 'reset': S.moved = {}; save(); return render(true);
+    case 'back': return go(S.step - 1);
+    case 'next': return go(S.step < 3 ? S.step + 1 : 2);
+  }
+  save(); render();
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'wish') { S.text = e.target.value; save(); const h = $('heard'); if (h) h.innerHTML = heardChips(); }
+  if (e.target.id === 'budget') { S.budget = +e.target.value; save(); $('bval').textContent = S.budget ? 'bis ' + euro(S.budget) : 'Egal'; }
+});
+addEventListener('resize', () => { if (S.step === 3 && R && $('stage')) { const st = $('stage'); R.renderer.setSize(st.clientWidth, st.clientHeight, false); R.camera.aspect = st.clientWidth / st.clientHeight; R.camera.updateProjectionMatrix(); R.draw(); } });
+window.__faindz = { S: () => S, res: () => RES, compute, readText, go: n => go(n) };
+
+render();
+fetch('products.json').then(r => r.json()).then(j => {
+  DATA = j.data; stamp = 'vom ' + new Date(j.at).toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric', year: 'numeric' });
+  render();
+  pack(S.style).then(() => ['japandi', 'skandi', 'dunkel', 'retro'].forEach(k => pack(k)));
+  if (S.color) pack('farbe');
+}).catch(() => {});
+}
+</script>
+</body>
+</html>
