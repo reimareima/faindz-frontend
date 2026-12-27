@@ -11,11 +11,11 @@ jobs:
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -y
-      - run: npm i --no-save playwright@1.49 && (npx playwright install --with-deps chromium || (sleep 20 && sudo apt-get update -y && npx playwright install --with-deps chromium))
-      - run: node qa/live-models.mjs
+      - run: node qa/complex-compare.mjs
+        env:
+          TARGET: https://reima-proxy-67275a6ce313fe63.up.railway.app
       - name: Ergebnis auf den Test-Branch legen
         if: always()
         run: |
           git config user.name "faindz-qa"; git config user.email "qa@faindz.de"
-          git add -f qa/out5 && git commit -qm "Live-Check Modelle [daten]" && git push -q origin HEAD:qa-check
+          git add -f qa/out6 && git commit -qm "Vergleich verschachtelte Suchen [daten]" && git push -q origin HEAD:qa-check
