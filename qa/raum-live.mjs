@@ -24,12 +24,13 @@ async function run(name, engine, opts, full) {
   ok(await pg.locator('meta[name=robots][content*=noindex]').count() === 1, `${name}: noindex gesetzt`);
   await pg.waitForFunction(() => window.__faindz && document.querySelector('[data-a="next"]'));
   await pg.screenshot({ path: `${OUT}/${name}-1.png` });
+  if (full) { await pg.tap('[data-a="preset"][data-w="5.5"]'); await pg.waitForTimeout(300); }
   await pg.tap('[data-a="next"]'); await pg.waitForTimeout(800);
   await pg.waitForFunction(() => document.querySelectorAll('.sty img[src^="data:image/jpeg"]').length >= 8, null, { timeout: 30000 }).then(() => ok(true, `${name}: Stil-Bilder geladen`)).catch(() => ok(false, `${name}: Stil-Bilder fehlen`));
   if (!full) { ok(errors.length === 0, `${name}: keine JS-Fehler ${errors.join(' | ')}`); await b.close(); return; }
   const probe = await pg.evaluate(async () => { const out = {}; for (const q of ['Kratzbaum', 'Esstisch rund Holz', 'Klavier']) { const r = await fetch('https://reima-proxy-production.up.railway.app/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: q }) }); const d = await r.json().catch(() => ({})); out[q] = { status: r.status, n: (d.results || []).length, keys: Object.keys(d), first: (d.results || []).slice(0, 3).map(p => [p.title, p.price, !!p.image, !!p.link]) }; } return out; });
   console.log('QA PROBE', JSON.stringify(probe)); rep.probe = probe;
-  const wish = 'Ich arbeite von zuhause, grünes Sofa, die Wand salbeigrün und ein Kratzbaum für die Katze';
+  const wish = 'Ich arbeite von zuhause, grünes Sofa, die Wand salbeigrün und ein runder Esstisch für vier';
   await pg.fill('#wish', wish);
   await pg.tap('[data-a="next"]');
   const t0 = Date.now();
@@ -43,6 +44,7 @@ async function run(name, engine, opts, full) {
   ok(r.ids.some(i => i.startsWith('x')), `${name}: Extra-Stück drin: ${r.ids.filter(i => i.startsWith('x')).join(' / ')}`);
   ok(r.color === 'gruen', `${name}: Sofa grün`);
   await pg.screenshot({ path: `${OUT}/${name}-3d.png` });
+  await pg.tap('[data-v="top"]'); await pg.waitForTimeout(1500); await pg.screenshot({ path: `${OUT}/${name}-top.png` }); await pg.tap('[data-v="3d"]'); await pg.waitForTimeout(800);
   await pg.screenshot({ path: `${OUT}/${name}-3d-full.png`, fullPage: true });
   const hrefs = await pg.$$eval('a[rel~="sponsored"]', l => l.map(a => a.href));
   ok(hrefs.length >= 5 && hrefs.every(h => /clickref=proto|epi\(proto\)|epi%28proto%29/.test(h)), `${name}: ${hrefs.length} Shop-Links, alle mit Ref`);
